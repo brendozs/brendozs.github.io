@@ -1,0 +1,249 @@
+@import "tailwindcss";
+
+:root {
+  --page: #eceaea;
+  --frame: #000000;
+  --card: #cecece;
+  --hi: #e6e6e6;
+  --fg: #111111;
+  --mut: #4a4a4a;
+  --switch: #676767;
+  --switch-fg: #ffffff;
+  --line: rgba(136, 136, 136, 0.4);
+}
+
+:root[data-t="dark"] {
+  --page: #09090b;
+  --frame: #000000;
+  --card: #1c1c1e;
+  --hi: #27272a;
+  --fg: #f1f1ec;
+  --mut: #a1a1a8;
+  --switch: #d4d4d4;
+  --switch-fg: #111111;
+  --line: rgba(161, 161, 168, 0.28);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--page);
+  color: var(--fg);
+  font-family: var(--font-ibm-plex-mono), "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  font-size: 14px;
+  line-height: 1.45;
+  padding: 12px;
+  margin: 0;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.bx-wrap {
+  container: bx / inline-size;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.bx {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  background: var(--frame);
+  padding: 8px;
+  border-radius: 28px;
+}
+
+.bx-card {
+  background: var(--card);
+  border-radius: 18px;
+  padding: 14px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  transition: filter 0.15s ease, transform 0.15s ease, background-color 0.2s ease;
+}
+
+button.bx-card,
+a.bx-card {
+  cursor: pointer;
+  text-decoration: none;
+}
+
+button.bx-card:hover,
+a.bx-card:hover {
+  filter: brightness(1.03);
+}
+
+button.bx-card:active,
+a.bx-card:active {
+  transform: scale(0.992);
+}
+
+.bx-w2 {
+  grid-column: span 2;
+}
+
+.bx-w4 {
+  grid-column: span 2;
+}
+
+.bx-light {
+  background: radial-gradient(circle at 80% 20%, var(--hi), var(--card));
+}
+
+.bx-muted {
+  font-size: 12px;
+  color: var(--mut);
+}
+
+.bx-h1 {
+  font-weight: 400;
+  font-size: 22px;
+  line-height: 1.4;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.bx-h2 {
+  font-weight: 400;
+  font-size: 16px;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.bx-hero {
+  min-height: 300px;
+}
+
+.bx-go {
+  margin-top: auto;
+  align-self: flex-end;
+  width: 34px;
+  height: 34px;
+  border-radius: 9999px;
+  border: 1px solid var(--line);
+  display: grid;
+  place-items: center;
+  font-size: 17px;
+  flex: none;
+  transition: transform 0.15s ease;
+}
+
+button.bx-card:hover .bx-go,
+a.bx-card:hover .bx-go {
+  transform: translate(1px, -1px);
+}
+
+.bx-switch {
+  background: var(--switch);
+  color: var(--switch-fg);
+  justify-content: space-between;
+  min-height: 140px;
+}
+
+.bx-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  margin-right: 6px;
+  flex: none;
+}
+
+.bx-stack-btn {
+  min-width: 52px;
+  height: 52px;
+  padding: 0 10px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 500;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.bx-stack-btn:hover {
+  background: var(--hi);
+}
+
+.bx-stack-btn[data-active="true"] {
+  background: var(--fg);
+  color: var(--card);
+  border-color: var(--fg);
+}
+
+.bx-pill-btn {
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: inherit;
+  border-radius: 9999px;
+  padding: 5px 10px;
+  font: 12px inherit;
+  cursor: pointer;
+}
+
+.bx-pill-btn:hover {
+  background: var(--hi);
+}
+
+.bx-input {
+  width: 100%;
+  border: 1px solid var(--line);
+  background: var(--hi);
+  color: var(--fg);
+  border-radius: 12px;
+  padding: 8px 12px;
+  font: 13px inherit;
+  outline: none;
+}
+
+.bx-input:focus {
+  border-color: var(--fg);
+}
+
+.bx-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  z-index: 50;
+}
+
+.bx-modal {
+  width: min(92vw, 460px);
+  max-height: 90vh;
+  overflow-y: auto;
+  border: 6px solid #000000;
+  border-radius: 24px;
+  background: var(--hi);
+  color: var(--fg);
+  padding: 20px;
+}
+
+@container bx (min-width: 640px) {
+  .bx {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .bx-hero {
+    grid-row: span 2;
+  }
+  .bx-h1 {
+    font-size: 26px;
+  }
+  .bx-w4 {
+    grid-column: span 4;
+  }
+}
