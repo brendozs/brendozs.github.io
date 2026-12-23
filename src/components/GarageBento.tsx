@@ -23,6 +23,8 @@ const AVATAR_STYLES = [
   { bg: "#fee2e2", fg: "#7f1d1d", face: "◕ ᴗ ◕" },
 ];
 
+const DESKTOP_SLOTS = 4;
+
 function normalizeUrl(url: string): string {
   const trimmed = url.trim();
   if (/^https?:\/\//i.test(trimmed)) return trimmed;
@@ -30,34 +32,31 @@ function normalizeUrl(url: string): string {
 }
 
 export function GarageBento() {
-  // Tema claro/escuro
   const [theme, setTheme] = useState<"light" | "dark">("light");
-
-  // Relógio ao vivo
   const [dayText, setDayText] = useState("");
   const [clockText, setClockText] = useState("");
 
-  // GitHub state
+  // GitHub
   const [username, setUsername] = useState(siteConfig.githubUsername);
   const [userDraft, setUserDraft] = useState(siteConfig.githubUsername);
-  const [showUserEditor, setShowUserEditor] = useState(false);
+  const [showControls, setShowControls] = useState(false);
   const [data, setData] = useState<GitHubPortfolioData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  // Avatar mode: 0 = foto real do GitHub, >0 = estilos minimalistas locais
+  // Avatar (0 = foto real do GitHub, >0 = estilos minimalistas)
   const [avatarMode, setAvatarMode] = useState(0);
 
-  // Filtros
+  // Filtros + paginação para manter 100vh no desktop sem scroll
   const [search, setSearch] = useState("");
   const [selectedLang, setSelectedLang] = useState<string>("all");
   const [sortBy, setSortBy] = useState<SortMode>("updated");
   const [showForks, setShowForks] = useState(false);
+  const [page, setPage] = useState(0);
 
-  // Modal do projeto selecionado
+  // Modal de detalhe
   const [selectedRepo, setSelectedRepo] = useState<GitHubRepo | null>(null);
 
-  // Inicializa tema salvo + query string ?user=
   useEffect(() => {
     try {
       const savedTheme = localStorage.getItem("gp_theme");
@@ -77,7 +76,6 @@ export function GarageBento() {
     void loadGitHub(targetUser, false);
   }, []);
 
-  // Relógio ao vivo
   useEffect(() => {
     const tick = () => {
       const now = new Date();
@@ -91,15 +89,16 @@ export function GarageBento() {
     return () => clearInterval(id);
   }, []);
 
-  // Fechar modal com ESC
   useEffect(() => {
-    if (!selectedRepo) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setSelectedRepo(null);
+      if (e.key === "Escape") {
+        setSelectedRepo(null);
+        setShowControls(false);
+      }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [selectedRepo]);
+  }, []);
 
   function toggleTheme() {
     const next = theme === "dark" ? "light" : "dark";
@@ -123,10 +122,14 @@ export function GarageBento() {
       setUsername(result.user.login);
       setUserDraft(result.user.login);
       setSelectedLang("all");
+      setPage(0);
       setAvatarMode(0);
 
       const url = new URL(window.location.href);
-      if (result.user.login.toLowerCase() === siteConfig.githubUsername.toLowerCase()) {
+      if (
+        result.user.login.toLowerCase() ===
+        siteConfig.githubUsername.toLowerCase()
+      ) {
         url.searchParams.delete("user");
       } else {
         url.searchParams.set("user", result.user.login);
@@ -134,22 +137,18 @@ export function GarageBento() {
       window.history.replaceState({}, "", url.toString());
     } catch (err) {
       setError(
-        err instanceof Error
-          ? err.message
-          : "Erro ao conectar com o GitHub."
+        err instanceof Error ? err.message : "Erro ao conectar com o GitHub."
       );
     } finally {
       setLoading(false);
     }
   }
 
-  // Repositórios visíveis (respeitando forks)
   const visibleRepos = useMemo(() => {
     if (!data) return [];
     return data.repos.filter((repo) => (showForks ? true : !repo.fork));
   }, [data, showForks]);
 
-  // Resumo de situação para o card "Situação"
   const situationSummary = useMemo(() => {
     if (visibleRepos.length === 0) {
       return {
@@ -197,7 +196,6 @@ export function GarageBento() {
     };
   }, [visibleRepos, data?.totalStars]);
 
-  // Stack extraída automaticamente dos repositórios do GitHub
   const detectedStack = useMemo(() => {
     const counts = new Map<string, number>();
     for (const repo of visibleRepos) {
@@ -208,7 +206,6 @@ export function GarageBento() {
     return Array.from(counts.entries()).sort((a, b) => b[1] - a[1]);
   }, [visibleRepos]);
 
-  // Repositórios filtrados e ordenados
   const filteredRepos = useMemo(() => {
     const q = search.trim().toLowerCase();
     return visibleRepos
@@ -235,21 +232,106 @@ export function GarageBento() {
       });
   }, [visibleRepos, search, selectedLang, sortBy]);
 
+  // Paginação fixa em 4 slots no Bento 4x4 (mantém 100vh no desktop sem scroll)
+  const totalPages = Math.max(1, Math.ceil(filteredRepos.length / DESKTOP_SLOTS));
+  const safePage = Math.min(page, totalPages - 1);
+  const pageRepos = filteredRepos.slice(
+    safePage * DESKTOP_SLOTS,
+    safePage * DESKTOP_SLOTS + DESKTOP_SLOTS
+  );
+
+  // Preenche os 4 slots fixos de projeto do grid 4x4 (1 na linha 2 + 3 na linha 3)
+  const slots: Array<GitHubRepo | null> = Array.from(
+    { length: DESKTOP_SLOTS },
+    (_, i) => pageRepos[i] ?? null
+  );
+
   const currentFallbackAvatar =
     AVATAR_STYLES[(avatarMode - 1) % AVATAR_STYLES.length];
+
+  function renderProjectSlot(repo: GitHubRepo | null, slotIndex: number) {
+    const isFeaturedSlot = slotIndex === 0;
+
+    if (!repo) {
+      return (
+        <a
+          key={`empty-${slotIndex}`}
+          href="https://github.com/new"
+          target="_blank"
+          rel="noopener noreferrer"
+          className={`bx-card bx-slot ${isFeaturedSlot ? "bx-light" : ""}`}
+        >
+          <small className="bx-muted">
+            {loading ? "Sincronizando..." : "Espaço na garagem"}
+          </small>
+          <h2 className="bx-h2">{loading ? "Carregando" : "Vaga livre"}</h2>
+          <small className="bx-muted truncate">
+            {loading ? `@${username}` : "Novo projeto no GitHub"}
+          </small>
+          <span className="bx-go" aria-hidden="true">
+            +
+          </span>
+        </a>
+      );
+    }
+
+    const note = siteConfig.repoNotes[repo.name];
+    const status = inferRepoStatus(repo, note);
+    const meta = STATUS_META[status];
+
+    return (
+      <button
+        key={repo.id}
+        type="button"
+        onClick={() => setSelectedRepo(repo)}
+        className={`bx-card bx-slot ${
+          isFeaturedSlot || note?.highlight ? "bx-light" : ""
+        }`}
+      >
+        <small className="bx-muted flex w-full items-center justify-between gap-2">
+          <span className="flex items-center truncate">
+            <i className="bx-dot" style={{ backgroundColor: meta.color }} />
+            <span className="truncate">{note?.statusLabel ?? meta.label}</span>
+          </span>
+          {repo.stargazers_count > 0 && (
+            <span className="shrink-0">
+              ★ {formatCompactNumber(repo.stargazers_count)}
+            </span>
+          )}
+        </small>
+
+        <h2 className="bx-h2 truncate">{repo.name}</h2>
+
+        <small className="bx-muted line-clamp-2">
+          {note?.nextStep ||
+            repo.description ||
+            `${repo.language ? `${repo.language} · ` : ""}${formatRelativeDate(repo.pushed_at || repo.updated_at)}`}
+        </small>
+
+        <div className="mt-auto flex w-full items-end justify-between gap-2 pt-1">
+          <small className="bx-muted truncate">{repo.language || "—"}</small>
+          <span className="bx-go" aria-hidden="true">
+            ↗
+          </span>
+        </div>
+      </button>
+    );
+  }
 
   return (
     <div className="bx-wrap">
       <main className="bx">
-        {/* 1. HERO (2 cols x 2 rows no desktop) */}
+        {/* LINHA 1-2, COL 1-2: HERO */}
         <section className="bx-card bx-w2 bx-hero">
           <div className="flex items-start justify-between gap-2">
-            <span className="text-[26px] font-medium tracking-[-0.15em]">
+            <span className="text-[clamp(20px,2vw,26px)] font-medium tracking-[-0.15em]">
               {siteConfig.brand}
             </span>
             <div className="text-right">
-              <div className="text-xs">{dayText || "\u00A0"}</div>
-              <div className="text-2xl leading-tight">{clockText || "--:--"}</div>
+              <div className="bx-muted">{dayText || "\u00A0"}</div>
+              <div className="text-[clamp(18px,1.8vw,24px)] leading-tight">
+                {clockText || "--:--"}
+              </div>
             </div>
           </div>
 
@@ -257,13 +339,12 @@ export function GarageBento() {
             {siteConfig.headline}
           </h1>
 
-          {/* Rodapé GitHub status + troca rápida */}
-          <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
-            <small className="bx-muted uppercase">
+          <div className="mt-1 flex flex-wrap items-center justify-between gap-2">
+            <small className="bx-muted truncate uppercase">
               {loading
                 ? `GITHUB · CONECTANDO @${username}...`
                 : error
-                  ? `GITHUB · ERRO AO CONECTAR`
+                  ? `GITHUB · ERRO`
                   : `GITHUB · @${data?.user.login ?? username} · ${visibleRepos.length} ${visibleRepos.length === 1 ? "APP" : "APPS"}`}
             </small>
 
@@ -271,9 +352,9 @@ export function GarageBento() {
               <button
                 type="button"
                 className="bx-pill-btn"
-                onClick={() => setShowUserEditor((v) => !v)}
+                onClick={() => setShowControls(true)}
               >
-                {showUserEditor ? "Fechar" : "Trocar @"}
+                Filtrar / @
               </button>
               <button
                 type="button"
@@ -286,40 +367,11 @@ export function GarageBento() {
               </button>
             </div>
           </div>
-
-          {showUserEditor && (
-            <form
-              className="mt-2 flex gap-1.5"
-              onSubmit={(e) => {
-                e.preventDefault();
-                setShowUserEditor(false);
-                void loadGitHub(userDraft, true);
-              }}
-            >
-              <input
-                type="text"
-                className="bx-input"
-                value={userDraft}
-                onChange={(e) => setUserDraft(e.target.value)}
-                placeholder="usuario-github"
-                aria-label="Usuário do GitHub"
-              />
-              <button type="submit" className="bx-pill-btn shrink-0 px-3">
-                Ir
-              </button>
-            </form>
-          )}
-
-          {error && (
-            <small className="text-xs text-red-600 dark:text-red-400">
-              {error}
-            </small>
-          )}
         </section>
 
-        {/* 2. AVATAR */}
+        {/* LINHA 1, COL 3: AVATAR */}
         <section
-          className="bx-card relative min-h-[190px] items-center justify-center overflow-hidden !p-0"
+          className="bx-card relative items-center justify-center overflow-hidden !p-0"
           style={{
             background:
               avatarMode === 0 ? "var(--hi)" : currentFallbackAvatar.bg,
@@ -334,18 +386,16 @@ export function GarageBento() {
             />
           ) : (
             <div
-              className="flex h-full w-full flex-col items-center justify-center gap-2 p-4 text-center"
+              className="flex h-full w-full flex-col items-center justify-center gap-1.5 p-3 text-center"
               style={{
                 color:
-                  avatarMode === 0
-                    ? "var(--mut)"
-                    : currentFallbackAvatar.fg,
+                  avatarMode === 0 ? "var(--mut)" : currentFallbackAvatar.fg,
               }}
             >
-              <span className="text-3xl font-medium tracking-widest">
+              <span className="text-2xl font-medium tracking-widest">
                 {avatarMode === 0 ? "G/P" : currentFallbackAvatar.face}
               </span>
-              <small className="text-xs opacity-75">
+              <small className="text-[11px] opacity-75">
                 @{data?.user.login ?? username}
               </small>
             </div>
@@ -362,40 +412,71 @@ export function GarageBento() {
           </button>
         </section>
 
-        {/* 3. SITUAÇÃO */}
+        {/* LINHA 1, COL 4: SITUAÇÃO */}
         <section className="bx-card justify-between">
-          <div>
+          <div className="min-w-0">
             <small className="bx-muted">Situação</small>
-            <h2 className="bx-h2 mt-1 flex items-center">
+            <h2 className="bx-h2 mt-1 flex items-center truncate">
               <i
                 className="bx-dot"
                 style={{ backgroundColor: situationSummary.dot }}
               />
-              {situationSummary.headline}
+              <span className="truncate">{situationSummary.headline}</span>
             </h2>
-            <small className="bx-muted mt-1 block">
-              {situationSummary.sub}
+            <small className="bx-muted mt-1 block truncate">
+              {error || situationSummary.sub}
             </small>
           </div>
-          {data?.user.html_url && (
-            <a
-              href={data.user.html_url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="bx-muted mt-2 inline-block underline underline-offset-4"
-            >
-              github.com/{data.user.login} ↗
-            </a>
-          )}
+
+          <div className="flex items-center justify-between gap-2 pt-1">
+            {data?.user.html_url ? (
+              <a
+                href={data.user.html_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="bx-muted truncate underline underline-offset-4"
+              >
+                @{data.user.login} ↗
+              </a>
+            ) : (
+              <span />
+            )}
+
+            {totalPages > 1 && (
+              <div className="flex shrink-0 items-center gap-1">
+                <button
+                  type="button"
+                  className="bx-pill-btn !px-2"
+                  disabled={safePage === 0}
+                  onClick={() => setPage((p) => Math.max(0, p - 1))}
+                  aria-label="Página anterior"
+                >
+                  ‹
+                </button>
+                <small className="bx-muted">
+                  {safePage + 1}/{totalPages}
+                </small>
+                <button
+                  type="button"
+                  className="bx-pill-btn !px-2"
+                  disabled={safePage >= totalPages - 1}
+                  onClick={() => setPage((p) => Math.min(totalPages - 1, p + 1))}
+                  aria-label="Próxima página"
+                >
+                  ›
+                </button>
+              </div>
+            )}
+          </div>
         </section>
 
-        {/* 4. SWITCH DE TEMA */}
+        {/* LINHA 2, COL 3: SWITCH DE TEMA */}
         <button
           type="button"
           onClick={toggleTheme}
           className="bx-card bx-switch"
         >
-          <span className="text-[28px] leading-none">
+          <span className="text-[clamp(22px,2.2vw,28px)] leading-none">
             {theme === "dark" ? "☾" : "☀"}
           </span>
           <small className="text-xs uppercase">
@@ -403,120 +484,70 @@ export function GarageBento() {
           </small>
         </button>
 
-        {/* 5. CARDS DOS PROJETOS DO GITHUB */}
-        {loading && !data ? (
-          <>
-            <div className="bx-card min-h-[140px] justify-between opacity-70">
-              <small className="bx-muted">Carregando...</small>
-              <h2 className="bx-h2">Buscando repositórios</h2>
-            </div>
-            <div className="bx-card min-h-[140px] justify-between opacity-50">
-              <small className="bx-muted">GitHub API</small>
-              <h2 className="bx-h2">@{username}</h2>
-            </div>
-          </>
-        ) : (
-          filteredRepos.map((repo, idx) => {
-            const note = siteConfig.repoNotes[repo.name];
-            const status = inferRepoStatus(repo, note);
-            const meta = STATUS_META[status];
-            const isHighlighted = note?.highlight || idx === 0;
+        {/* LINHA 2, COL 4: PROJETO SLOT #1 (DESTAQUE) */}
+        {renderProjectSlot(slots[0], 0)}
 
-            return (
-              <button
-                key={repo.id}
-                type="button"
-                onClick={() => setSelectedRepo(repo)}
-                className={`bx-card min-h-[148px] ${
-                  isHighlighted ? "bx-light" : ""
-                }`}
-              >
-                <small className="bx-muted flex items-center justify-between gap-2 w-full">
-                  <span className="flex items-center truncate">
-                    <i
-                      className="bx-dot"
-                      style={{ backgroundColor: meta.color }}
-                    />
-                    {note?.statusLabel ?? meta.label}
-                  </span>
-                  {repo.stargazers_count > 0 && (
-                    <span className="shrink-0">
-                      ★ {formatCompactNumber(repo.stargazers_count)}
-                    </span>
-                  )}
-                </small>
+        {/* LINHA 3, COL 1-3: PROJETOS SLOTS #2, #3, #4 */}
+        {renderProjectSlot(slots[1], 1)}
+        {renderProjectSlot(slots[2], 2)}
+        {renderProjectSlot(slots[3], 3)}
 
-                <h2 className="bx-h2">{repo.name}</h2>
-
-                <small className="bx-muted line-clamp-2">
-                  {note?.nextStep ||
-                    repo.description ||
-                    `${repo.language ? `${repo.language} · ` : ""}${formatRelativeDate(repo.pushed_at || repo.updated_at)}`}
-                </small>
-
-                <div className="mt-auto flex w-full items-end justify-between pt-2">
-                  <small className="bx-muted text-[11px]">
-                    {repo.language || "—"}
-                  </small>
-                  <span className="bx-go" aria-hidden="true">
-                    ↗
-                  </span>
-                </div>
-              </button>
-            );
-          })
-        )}
-
-        {/* 6. PRÓXIMA IDEIA (VAGA LIVRE) */}
+        {/* LINHA 3, COL 4: PRÓXIMA IDEIA (VAGA LIVRE) */}
         <a
           href="https://github.com/new"
           target="_blank"
           rel="noopener noreferrer"
-          className="bx-card min-h-[148px]"
+          className="bx-card bx-slot"
         >
           <small className="bx-muted">Próxima ideia</small>
           <h2 className="bx-h2">Vaga livre</h2>
-          <small className="bx-muted">Criar novo repositório no GitHub</small>
+          <small className="bx-muted truncate">
+            Criar novo repo no GitHub
+          </small>
           <span className="bx-go" aria-hidden="true">
             +
           </span>
         </a>
 
-        {/* 7. DIÁRIO (2 cols) */}
-        <section className="bx-card bx-w2 bx-light">
+        {/* LINHA 4, COL 1-2: DIÁRIO */}
+        <section className="bx-card bx-w2 bx-light justify-center">
           <small className="bx-muted">{siteConfig.diaryLabel}</small>
-          <h2 className="bx-h2">{siteConfig.diaryTitle}</h2>
-          <small className="bx-muted">{siteConfig.diaryText}</small>
+          <h2 className="bx-h2 truncate">{siteConfig.diaryTitle}</h2>
+          <small className="bx-muted line-clamp-2">{siteConfig.diaryText}</small>
         </section>
 
-        {/* 8. FERRAMENTAS / MINHA STACK (2 cols - clicável para filtrar!) */}
-        <section className="bx-card bx-w2">
+        {/* LINHA 4, COL 3-4: FERRAMENTAS / MINHA STACK */}
+        <section className="bx-card bx-w2 justify-between">
           <div className="flex items-center justify-between gap-2">
-            <div>
+            <div className="min-w-0">
               <small className="bx-muted">Ferramentas</small>
-              <h2 className="bx-h2">Minha stack</h2>
+              <h2 className="bx-h2 truncate">Minha stack</h2>
             </div>
             {selectedLang !== "all" && (
               <button
                 type="button"
                 className="bx-pill-btn"
-                onClick={() => setSelectedLang("all")}
+                onClick={() => {
+                  setSelectedLang("all");
+                  setPage(0);
+                }}
               >
-                Limpar ({selectedLang})
+                × {selectedLang}
               </button>
             )}
           </div>
 
-          <div className="mt-auto flex flex-wrap gap-1.5 pt-2">
+          <div className="mt-auto flex flex-wrap gap-1.5 pt-1">
             {detectedStack.length > 0
-              ? detectedStack.map(([lang, count]) => (
+              ? detectedStack.slice(0, 6).map(([lang, count]) => (
                   <button
                     key={lang}
                     type="button"
                     data-active={selectedLang === lang}
-                    onClick={() =>
-                      setSelectedLang((curr) => (curr === lang ? "all" : lang))
-                    }
+                    onClick={() => {
+                      setSelectedLang((curr) => (curr === lang ? "all" : lang));
+                      setPage(0);
+                    }}
                     title={`${lang} (${count} ${count === 1 ? "repo" : "repos"})`}
                     className="bx-stack-btn"
                   >
@@ -530,66 +561,129 @@ export function GarageBento() {
                 ))}
           </div>
         </section>
-
-        {/* 9. BARRA DE BUSCA E ORDENAÇÃO (integrada no Bento) */}
-        <section className="bx-card bx-w4">
-          <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
-            <input
-              type="text"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder="Buscar app por nome, descrição, linguagem ou tag..."
-              aria-label="Buscar projetos"
-              className="bx-input flex-1"
-            />
-            <div className="flex flex-wrap items-center gap-1.5">
-              {(
-                [
-                  ["updated", "Recentes"],
-                  ["stars", "Estrelas"],
-                  ["name", "A–Z"],
-                ] as const
-              ).map(([mode, label]) => (
-                <button
-                  key={mode}
-                  type="button"
-                  onClick={() => setSortBy(mode)}
-                  className="bx-pill-btn"
-                  style={
-                    sortBy === mode
-                      ? {
-                          background: "var(--fg)",
-                          color: "var(--card)",
-                          borderColor: "var(--fg)",
-                        }
-                      : undefined
-                  }
-                >
-                  {label}
-                </button>
-              ))}
-              <button
-                type="button"
-                onClick={() => setShowForks((v) => !v)}
-                className="bx-pill-btn"
-                style={
-                  showForks
-                    ? {
-                        background: "var(--fg)",
-                        color: "var(--card)",
-                        borderColor: "var(--fg)",
-                      }
-                    : undefined
-                }
-              >
-                Forks: {showForks ? "sim" : "não"}
-              </button>
-            </div>
-          </div>
-        </section>
       </main>
 
-      {/* MODAL DETALHADO DO PROJETO (mesmo visual do dialog do garagem.html) */}
+      {/* MODAL DE FILTROS & TROCA DE USUÁRIO (mantém tela principal 100vh limpa) */}
+      {showControls && (
+        <div
+          className="bx-modal-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="ctrl-title"
+          onClick={() => setShowControls(false)}
+        >
+          <div className="bx-modal" onClick={(e) => e.stopPropagation()}>
+            <small className="bx-muted">CONFIGURAÇÃO RÁPIDA</small>
+            <h2 id="ctrl-title" className="bx-h2 mt-1 text-lg">
+              GitHub & Filtros
+            </h2>
+
+            <form
+              className="mt-4 space-y-3"
+              onSubmit={(e) => {
+                e.preventDefault();
+                if (userDraft.trim() && userDraft.trim() !== username) {
+                  void loadGitHub(userDraft, true);
+                }
+                setShowControls(false);
+              }}
+            >
+              <div>
+                <small className="bx-muted mb-1 block">USUÁRIO DO GITHUB</small>
+                <div className="flex gap-1.5">
+                  <input
+                    type="text"
+                    className="bx-input"
+                    value={userDraft}
+                    onChange={(e) => setUserDraft(e.target.value)}
+                    placeholder="brendozs"
+                  />
+                  <button type="submit" className="bx-pill-btn px-3">
+                    Carregar
+                  </button>
+                </div>
+              </div>
+
+              <div>
+                <small className="bx-muted mb-1 block">BUSCAR PROJETO</small>
+                <input
+                  type="text"
+                  className="bx-input"
+                  value={search}
+                  onChange={(e) => {
+                    setSearch(e.target.value);
+                    setPage(0);
+                  }}
+                  placeholder="Nome, descrição, linguagem ou tag..."
+                />
+              </div>
+
+              <div>
+                <small className="bx-muted mb-1.5 block">ORDENAR POR</small>
+                <div className="flex flex-wrap gap-1.5">
+                  {(
+                    [
+                      ["updated", "Recentes"],
+                      ["stars", "Estrelas"],
+                      ["name", "A–Z"],
+                    ] as const
+                  ).map(([mode, label]) => (
+                    <button
+                      key={mode}
+                      type="button"
+                      onClick={() => {
+                        setSortBy(mode);
+                        setPage(0);
+                      }}
+                      className="bx-pill-btn"
+                      style={
+                        sortBy === mode
+                          ? {
+                              background: "var(--fg)",
+                              color: "var(--hi)",
+                              borderColor: "var(--fg)",
+                            }
+                          : undefined
+                      }
+                    >
+                      {label}
+                    </button>
+                  ))}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setShowForks((v) => !v);
+                      setPage(0);
+                    }}
+                    className="bx-pill-btn"
+                    style={
+                      showForks
+                        ? {
+                            background: "var(--fg)",
+                            color: "var(--hi)",
+                            borderColor: "var(--fg)",
+                          }
+                        : undefined
+                    }
+                  >
+                    Forks: {showForks ? "sim" : "não"}
+                  </button>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setShowControls(false)}
+                className="bx-pill-btn mt-4 w-full py-2.5"
+              >
+                Fechar
+              </button>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* MODAL DETALHADO DO PROJETO */}
       {selectedRepo && (
         <div
           className="bx-modal-backdrop"
