@@ -33,13 +33,15 @@ jobs:
       - name: Configurar Pages
         id: pages
         uses: actions/configure-pages@v5
-        with:
-          static_site_generator: next
 
       - name: Build estático (Next.js)
         env:
           NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
         run: npm run build
+
+      - name: Verificar utilitários Tailwind no CSS gerado
+        run: |
+          grep -q "\.h-10" out/_next/static/chunks/*.css || (echo "ERRO: Tailwind CSS não compilado!" && exit 1)
 
       - name: Upload do artefato para Pages
         uses: actions/upload-pages-artifact@v3
