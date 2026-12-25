@@ -1,18 +1,24 @@
 import type { Metadata } from "next";
-import { IBM_Plex_Mono } from "next/font/google";
+import { IBM_Plex_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import { siteConfig } from "@/config/site";
 import "./globals.css";
 
+const plusJakarta = Plus_Jakarta_Sans({
+  variable: "--font-sans-ui",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+});
+
 const ibmPlexMono = IBM_Plex_Mono({
-  variable: "--font-ibm-plex-mono",
+  variable: "--font-mono-ui",
   subsets: ["latin"],
   weight: ["400", "500"],
 });
 
 export const metadata: Metadata = {
-  title: `Garagem de Projetos — @${siteConfig.githubUsername}`,
+  title: `Portfólio — ${siteConfig.ownerName} (@${siteConfig.githubUsername})`,
   description:
-    "Portfólio em grade bento integrado ao GitHub para acompanhar projetos de apps: status, próximo passo, travas e história de cada um.",
+    "Hub de projetos, PWAs e sistemas técnicos integrado em tempo real ao GitHub.",
 };
 
 export default function RootLayout({
@@ -23,8 +29,8 @@ export default function RootLayout({
   return (
     <html
       lang="pt-BR"
-      data-t="light"
-      className={`${ibmPlexMono.variable} h-full antialiased`}
+      data-t="dark"
+      className={`${plusJakarta.variable} ${ibmPlexMono.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <body className="min-h-full">{children}</body>

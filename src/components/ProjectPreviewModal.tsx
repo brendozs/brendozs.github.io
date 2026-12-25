@@ -1,0 +1,238 @@
+"use client";
+
+import { useState } from "react";
+import type { ShowcaseProject } from "@/config/site";
+
+interface ProjectPreviewModalProps {
+  project: {
+    id: string;
+    name: string;
+    kind: "app" | "technical";
+    isPrivate: boolean;
+    language: string;
+    stackTags: string[];
+    why: string;
+    challenge: string;
+    nextStep: string;
+    showcase: ShowcaseProject;
+  };
+  onClose: () => void;
+}
+
+export function ProjectPreviewModal({
+  project,
+  onClose,
+}: ProjectPreviewModalProps) {
+  const [viewport, setViewport] = useState<"desktop" | "mobile">("desktop");
+
+  // 1. MODO TELA CHEIA COM CABEÇALHO FINO PRETO + TOGGLE DESKTOP / CELULAR
+  if (project.showcase.previewHtmlSrc) {
+    return (
+      <div
+        className="fixed inset-0 z-50 flex h-dvh w-screen flex-col bg-[#08080a] text-white"
+        role="dialog"
+        aria-modal="true"
+        aria-label={`Preview em tela cheia de ${project.name}`}
+      >
+        {/* Cabeçalho fino preto mostrando que você ainda está no portfólio */}
+        <header className="flex h-11 shrink-0 items-center justify-between gap-3 border-b border-white/10 bg-black px-3 sm:px-5">
+          <div className="flex min-w-0 items-center gap-2.5">
+            <button
+              type="button"
+              onClick={onClose}
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[11px] font-semibold text-zinc-200 transition hover:border-white/35 hover:bg-white/15 hover:text-white cursor-pointer"
+            >
+              ← Voltar ao portfólio
+            </button>
+
+            <div className="hidden min-w-0 items-center gap-2 sm:flex">
+              {project.showcase.iconSrc && (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={project.showcase.iconSrc}
+                  alt=""
+                  className="h-5 w-5 rounded-md object-cover"
+                />
+              )}
+              <span className="truncate text-xs font-bold text-white">
+                {project.name}
+              </span>
+              <span className="font-tech rounded-full border border-white/10 bg-white/5 px-2 py-0.5 text-[10px] text-zinc-400">
+                Preview · Tela inicial
+              </span>
+            </div>
+          </div>
+
+          {/* Toggle Desktop / Celular no centro */}
+          <div className="flex items-center rounded-full border border-white/12 bg-zinc-950 p-0.5">
+            <button
+              type="button"
+              onClick={() => setViewport("desktop")}
+              className={`rounded-full px-3 py-1 text-[11px] font-semibold transition cursor-pointer ${
+                viewport === "desktop"
+                  ? "bg-white text-black"
+                  : "text-zinc-400 hover:text-white"
+              }`}
+            >
+              Desktop
+            </button>
+            <button
+              type="button"
+              onClick={() => setViewport("mobile")}
+              className={`rounded-full px-3 py-1 text-[11px] font-semibold transition cursor-pointer ${
+                viewport === "mobile"
+                  ? "bg-white text-black"
+                  : "text-zinc-400 hover:text-white"
+              }`}
+            >
+              Celular
+            </button>
+          </div>
+
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Fechar preview"
+            className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/15 text-sm text-zinc-300 transition hover:border-white/40 hover:text-white cursor-pointer"
+          >
+            ×
+          </button>
+        </header>
+
+        {/* Área do Preview Real (Desktop 100% ou Moldura de Celular centralizada) */}
+        <div className="relative flex min-h-0 flex-1 items-center justify-center overflow-hidden bg-[#0a0a0d]">
+          {viewport === "desktop" ? (
+            <iframe
+              key={`${project.id}-desktop`}
+              src={project.showcase.previewHtmlSrc}
+              title={`Tela inicial Desktop — ${project.name}`}
+              className="h-full w-full border-0 bg-black"
+            />
+          ) : (
+            <div className="flex h-full w-full items-center justify-center p-4">
+              <div className="relative flex h-[min(812px,100%)] w-[min(390px,100%)] flex-col overflow-hidden rounded-[42px] border-[8px] border-zinc-800 bg-black shadow-[0_30px_90px_rgba(0,0,0,0.8)] ring-1 ring-white/15">
+                <div className="pointer-events-none absolute top-2.5 left-1/2 z-20 h-5 w-24 -translate-x-1/2 rounded-full bg-black/90" />
+                <iframe
+                  key={`${project.id}-mobile`}
+                  src={project.showcase.previewHtmlSrc}
+                  title={`Tela inicial Celular — ${project.name}`}
+                  className="h-full w-full border-0 bg-black"
+                />
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+    );
+  }
+
+  // 2. MODO MODAL TÉCNICO / ARQUITETURA (SPC Scraper e projetos sem tela HTML)
+  return (
+    <div
+      className="hub-modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      onClick={onClose}
+    >
+      <div
+        className="hub-modal !w-[min(94vw,640px)]"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="flex items-start justify-between gap-3">
+          <div className="flex items-center gap-3">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-gradient-to-br from-zinc-700 to-zinc-950 text-xs font-bold text-white">
+              {project.kind === "technical"
+                ? "⌘"
+                : project.name.slice(0, 2).toUpperCase()}
+            </div>
+            <div>
+              <span className="font-tech text-[11px] uppercase text-[var(--muted)]">
+                {project.kind === "technical"
+                  ? "⌘ Arquitetura Técnica"
+                  : "◈ Projeto"}{" "}
+                · {project.language}
+              </span>
+              <h2 className="mt-0.5 m-0 text-xl font-extrabold text-[var(--fg)]">
+                {project.name}
+              </h2>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onClick={onClose}
+            className="flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border-subtle)] text-sm text-[var(--fg)] hover:border-[var(--border-strong)] cursor-pointer"
+          >
+            ×
+          </button>
+        </div>
+
+        {project.kind === "technical" && project.showcase.pipelineSteps && (
+          <div className="tech-blueprint font-tech mt-4 overflow-hidden rounded-2xl border border-[var(--border-subtle)] p-4 text-white">
+            <div className="mb-3 flex items-center justify-between border-b border-zinc-800 pb-2 text-[11px]">
+              <span className="text-zinc-200">
+                {project.showcase.terminalCommand}
+              </span>
+              <span className="text-zinc-400">ARQUITETURA INTERNA</span>
+            </div>
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+              {project.showcase.pipelineSteps.map((step, i) => (
+                <div
+                  key={step.label}
+                  className="rounded-xl border border-white/10 bg-black/60 p-2.5"
+                >
+                  <span className="block text-[10px] text-zinc-500">
+                    0{i + 1} · {step.label}
+                  </span>
+                  <span className="mt-0.5 block text-xs text-zinc-100">
+                    {step.value}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        <div className="mt-3 flex flex-wrap gap-1.5">
+          {project.stackTags.map((tag) => (
+            <span
+              key={tag}
+              className="font-tech rounded-full border border-[var(--border-subtle)] bg-[var(--pill-bg)] px-2.5 py-0.5 text-[10.5px] text-[var(--fg-soft)]"
+            >
+              {tag}
+            </span>
+          ))}
+        </div>
+
+        <div className="mt-4 space-y-2.5 text-sm text-[var(--fg-soft)]">
+          <div>
+            <p className="font-tech m-0 text-[10px] uppercase text-[var(--muted)]">
+              Sobre o projeto
+            </p>
+            <p className="mt-0.5 m-0 leading-relaxed">{project.why}</p>
+          </div>
+
+          <div>
+            <p className="font-tech m-0 text-[10px] uppercase text-[var(--muted)]">
+              Desafio técnico
+            </p>
+            <p className="mt-0.5 m-0 leading-relaxed">{project.challenge}</p>
+          </div>
+        </div>
+
+        <div className="mt-5 flex items-center justify-between gap-2 border-t border-[var(--border-subtle)] pt-3.5">
+          <span className="font-tech text-[11px] text-[var(--muted)]">
+            🔒 Projeto privado · Preview direto no portfólio
+          </span>
+          <button
+            type="button"
+            onClick={onClose}
+            className="hub-accent-btn rounded-full px-4 py-1.5 text-xs font-bold cursor-pointer"
+          >
+            Fechar
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}

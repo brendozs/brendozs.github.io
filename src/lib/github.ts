@@ -109,7 +109,7 @@ export function daysSince(isoDate: string): number {
   return Math.max(0, Math.floor(diffMs / (1000 * 60 * 60 * 24)));
 }
 
-const CACHE_TTL_MS = 5 * 60 * 1000;
+const CACHE_TTL_MS = 30 * 60 * 1000;
 
 export async function fetchGitHubPortfolioClient(
   rawUsername: string,
@@ -124,7 +124,7 @@ export async function fetchGitHubPortfolioClient(
 
   if (!options?.bypassCache && typeof window !== "undefined") {
     try {
-      const cached = sessionStorage.getItem(cacheKey);
+      const cached = localStorage.getItem(cacheKey);
       if (cached) {
         const parsed = JSON.parse(cached) as GitHubPortfolioData;
         const age = Date.now() - new Date(parsed.fetchedAt).getTime();
@@ -184,7 +184,7 @@ export async function fetchGitHubPortfolioClient(
 
   if (typeof window !== "undefined") {
     try {
-      sessionStorage.setItem(cacheKey, JSON.stringify(result));
+      localStorage.setItem(cacheKey, JSON.stringify(result));
     } catch {
       // ignora se storage estiver cheio
     }

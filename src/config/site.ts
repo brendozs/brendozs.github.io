@@ -9,34 +9,182 @@ export interface RepoNote {
   highlight?: boolean;
 }
 
+export interface PipelineStep {
+  label: string;
+  value: string;
+  tone?: "cyan" | "emerald" | "amber" | "zinc";
+}
+
+export interface ShowcaseProject {
+  id: string;
+  name: string;
+  kind: "app" | "technical";
+  isPrivate?: boolean;
+  badge: string;
+  platforms: string[];
+  stackTags: string[];
+  description: string;
+  pillText: string;
+  chips: string[];
+  gradient: string;
+  accentGlow: string;
+  /** Ícone oficial do app (ex: /projects/zapwrap-icon.png) */
+  iconSrc?: string;
+  /** Cópia HTML estática da tela inicial real do app (abre em tela cheia com toggle Desktop/Celular) */
+  previewHtmlSrc?: string;
+  /** Imagem de preview exibida dentro do modal visual interno */
+  previewImageSrc?: string;
+  mascoteSrc?: string;
+  mascoteAlt?: string;
+  /** Usado quando kind === "technical" para renderizar painel de arquitetura/pipeline */
+  terminalCommand?: string;
+  pipelineSteps?: PipelineStep[];
+  status: ProjectStatus;
+  statusLabel?: string;
+  language: string;
+  /** Deixe vazio para não expor nenhum link externo */
+  liveUrl?: string;
+  /** Preencha apenas para repositórios públicos que você queira expor */
+  publicRepoUrl?: string;
+  why: string;
+  challenge: string;
+  nextStep: string;
+}
+
 export const siteConfig = {
   /**
-   * Usuário padrão do GitHub (pode ser trocado na interface ou via ?user=...)
+   * Usuário do GitHub usado apenas para avatar e métricas públicas
    */
   githubUsername: process.env.NEXT_PUBLIC_GITHUB_USERNAME || "brendozs",
 
   /**
-   * Identidade da Garagem de Projetos
+   * Identidade pública do portfólio (visão para visitantes)
    */
   brand: "G/P",
-  headline:
-    "Olá 👋\nEsta é a minha garagem de apps: o que fiz, por quê e onde travou.",
+  ownerName: "Brendo",
+  roleSubtitle: "Apps, PWAs & Automações",
+  availabilityText: "Disponível para projetos",
 
   /**
-   * Card de Diário
+   * Canais de contato (exibidos no modal Contato — deixe vazio os que não quiser mostrar)
    */
-  diaryLabel: "Diário",
-  diaryTitle: "O que mais me trava",
-  diaryText: "Login, envio de fotos e escopo grande demais.",
+  contact: {
+    email: "",
+    linkedin: "",
+    github: "https://github.com/brendozs",
+  },
 
   /**
-   * Stack padrão exibida caso o perfil ainda tenha poucas linguagens detectadas
+   * Projetos exibidos no portfólio (sem expor links de repositórios privados).
    */
-  fallbackStack: ["TS", "JS", "Py", "Dart"],
+  showcaseProjects: [
+    {
+      id: "zapwrap",
+      name: "ZapWrap",
+      kind: "app",
+      isPrivate: true,
+      badge: "Destaque",
+      platforms: ["PWA", "WEB"],
+      stackTags: ["TypeScript", "PWA", "Canvas 2D", "Tone.js", "100% Offline"],
+      description:
+        "Wrapped animado, Quiz \"Quem disse isso?!\", Raio-X, Cápsula do Tempo, Busca Turbinada e 20 perfis automáticos de conversa — 100% offline no celular.",
+      pillText: "Ver preview",
+      chips: ["🔒", "✨", "🎮"],
+      gradient: "linear-gradient(135deg, #27272e 0%, #18181d 55%, #0e0e12 100%)",
+      accentGlow: "rgba(228, 228, 236, 0.14)",
+      iconSrc: "/projects/zapwrap-icon.png",
+      previewHtmlSrc: "/previews/zapwrap.html",
+      previewImageSrc: "/projects/zapwrap-portfolio-card.jpg",
+      mascoteSrc: "/projects/zapwrap/mascote-clean.png",
+      mascoteAlt: "Mascote do ZapWrap",
+      status: "funciona",
+      language: "TypeScript",
+      why: "O Wrapped interativo do seu grupo ou conversa do WhatsApp: 20 perfis automáticos, trilha sonora procedural com Tone.js e Pôster PNG em alta resolução (9:16 e 1:1) em Canvas 2D — zero servidores e zero cadastro.",
+      challenge:
+        "Processar arquivos .zip e .txt grandes de conversas direto no navegador do celular em menos de 1 segundo, mantendo 100% de privacidade sem backend.",
+      nextStep:
+        "Novos troféus interativos e polimento das animações do redesign.",
+    },
+    {
+      id: "spc",
+      name: "SPC Scraper",
+      kind: "technical",
+      isPrivate: true,
+      badge: "⌘ PIPELINE · ESTUDO",
+      platforms: ["NODE", "DOCKER", "CRON"],
+      stackTags: ["Node.js", "TypeScript", "Puppeteer", "Supabase", "Docker", "GH Actions"],
+      description:
+        "Automação técnica em TypeScript que coleta e normaliza dados públicos de lotes de veículos em 6 fontes, persistindo no Supabase com agendamento via GitHub Actions.",
+      pillText: "Ver arquitetura",
+      chips: ["TS", "PUP", "SQL"],
+      gradient:
+        "linear-gradient(135deg, #0b1320 0%, #111827 55%, #070b12 100%)",
+      accentGlow: "rgba(228, 228, 236, 0.14)",
+      terminalCommand: "$ spc-scraper --schedule",
+      pipelineSteps: [
+        { label: "FONTES", value: "6 scrapers modulares", tone: "cyan" },
+        { label: "ENGINE", value: "Node + TS + Puppeteer", tone: "emerald" },
+        { label: "BANCO", value: "Supabase Postgres", tone: "emerald" },
+        { label: "EXECUÇÃO", value: "Docker + GH Actions", tone: "amber" },
+      ],
+      status: "funciona",
+      statusLabel: "Pipeline",
+      language: "TypeScript",
+      why: "Projeto privado de estudo para praticar automação, web scraping responsável (apenas dados públicos com pausas entre requisições) e modelagem de dados.",
+      challenge:
+        "Manter parsers e seletores resilientes entre 6 estruturas HTML distintas, com execução containerizada em Docker e rotina agendada.",
+      nextStep:
+        "Evoluir logs estruturados e alertas de saúde por fonte de coleta.",
+    },
+    {
+      id: "clipstick",
+      name: "ClipStick",
+      kind: "app",
+      isPrivate: true,
+      badge: "Em obras",
+      platforms: ["WEB", "UI"],
+      stackTags: ["TypeScript", "React", "Web App"],
+      description:
+        "App focado em agilidade para organizar e compartilhar clipes e figurinhas sem fricção direto do navegador.",
+      pillText: "Ver preview",
+      chips: ["⚡", "✂️", "🎨"],
+      gradient: "linear-gradient(135deg, #2a2a32 0%, #19191f 55%, #0f0f13 100%)",
+      accentGlow: "rgba(228, 228, 236, 0.14)",
+      status: "obras",
+      language: "TypeScript",
+      why: "Criar uma ferramenta rápida e visual para manipular e gerenciar conteúdo sem depender de apps pesados.",
+      challenge:
+        "Equilibrar velocidade de interação no desktop e fluidez no fluxo de conta do usuário.",
+      nextStep: "Finalizar a nova interface e preparar a versão estável.",
+    },
+    {
+      id: "zelo-app",
+      name: "Zelo",
+      kind: "app",
+      isPrivate: true,
+      badge: "Em Produção",
+      platforms: ["PWA", "IA"],
+      stackTags: ["React", "Vite", "TypeScript", "IA", "Neon Postgres"],
+      description:
+        "Workspace pessoal minimalista para notas, agenda, ponto, treinos e planos de rotina guiados por IA — rápido, offline-first e com banco Neon PostgreSQL.",
+      pillText: "Ver preview",
+      chips: ["📝", "✅", "🏆"],
+      gradient: "linear-gradient(124deg, #121417 0%, #0b0d0f 55%, #08090b 100%)",
+      accentGlow: "rgba(198, 244, 85, 0.16)",
+      iconSrc: "/projects/zelo/zelo-icone-app-192.png",
+      previewHtmlSrc: "/previews/zelo.html",
+      status: "funciona",
+      statusLabel: "Em Produção",
+      language: "TypeScript",
+      why: "Centralizar notas, agenda, controle de ponto, treinos e rotina guiada por IA em um workspace pessoal minimalista e offline-first.",
+      challenge:
+        "Integrar múltiplos módulos (ponto, tarefas, treinos, notas e IA) mantendo o PWA ultra-rápido no iPhone e desktop com Neon PostgreSQL.",
+      nextStep: "Evoluir planos semanais adaptativos de rotina com IA.",
+    },
+  ] as ShowcaseProject[],
 
   /**
-   * Notas personalizadas por nome exato do repositório do GitHub (opcional).
-   * Qualquer repositório público do GitHub aparece automaticamente mesmo sem nota aqui.
+   * Notas personalizadas por nome exato de repositório público do GitHub (opcional).
    */
   repoNotes: {} as Record<string, RepoNote>,
 };

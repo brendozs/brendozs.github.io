@@ -1,5 +1,5 @@
-import { GarageBento } from "@/components/GarageBento";
+import { PortfolioHub } from "@/components/PortfolioHub";
 
 export default function HomePage() {
-  return <GarageBento />;
+  return <PortfolioHub />;
 }
