@@ -1,1143 +1,1283 @@
-<!doctype html>
-<html lang="pt-BR">
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>DeLima Analytics — Preview Tela Inicial</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
-<style>
-html,body{margin:0;padding:0;background:#030201;color:#f4f1ee;font-family:'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-@media(max-width:959px){*{scrollbar-width:none}*::-webkit-scrollbar{display:none}}
-/* Tela de login escura, vidro canelado à direita (topo no celular). Tema único escuro por escolha. */
-.dl-login-screen {
-  --accent: #e6e8a5;
-  --dl-theme-accent: var(--accent);
-  --accent2: #cfcbf2;
-  --ink: #f4f1ee;
-  --mut: #8a8580;
-  --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  color-scheme: dark;
-  position: relative;
-  min-height: 100dvh;
-  width: 100%;
-  font-family: var(--font);
-  color: var(--ink);
-  background: #030201;
-  overflow-x: hidden;
-  box-sizing: border-box;
-  animation: dl-login-fade 0.35s ease-out both;
-}
-
-@keyframes dl-login-fade {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-.dl-login-screen *,
-.dl-login-screen *::before,
-.dl-login-screen *::after {
-  box-sizing: border-box;
-  margin: 0;
-}
-
-/* brilho leve nos cantos, sem container */
-.dl-login-screen::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(60% 45% at 0% 0%, rgba(207,203,242,.15), transparent 70%),
-    radial-gradient(55% 45% at 0% 100%, rgba(197,205,184,.16), transparent 70%),
-    radial-gradient(40% 30% at 45% 100%, rgba(230,232,165,.07), transparent 70%);
-}
-
-.dl-login-screen .page {
-  position: relative;
-  z-index: 1;
-  min-height: 100dvh;
-  display: grid;
-  grid-template-columns: 1fr minmax(380px, 44%);
-  gap: 24px;
-  padding: 22px 26px 22px 0;
-}
-
-.dl-login-screen .left {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 32px 48px;
-}
-
-@property --dl-light-angle {
-  syntax: '<angle>';
-  inherits: false;
-  initial-value: 135deg;
-}
-
-.dl-login-screen .tabs {
-  position: relative;
-  display: flex;
-  padding: 5px;
-  border-radius: 999px;
-  background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.012));
-  margin-bottom: 46px;
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.04), 0 10px 30px rgba(0,0,0,.35);
-  transition: transform 0.25s ease, filter 0.25s ease;
-}
-
-/* borda de vidro: reflexo forte nos cantos superior esquerdo e inferior direito, some nos outros dois */
-.dl-login-screen .tabs::before,
-.dl-login-screen .tabs span::before,
-.dl-login-screen .tabs::after,
-.dl-login-screen .tabs span::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  mask-composite: exclude;
-}
-
-.dl-login-screen .tabs::before {
-  padding: 1px;
-  background: linear-gradient(to bottom right, rgba(255,255,255,.46), rgba(255,255,255,.08) 28%, rgba(255,255,255,0) 50%, rgba(255,255,255,.08) 72%, rgba(255,255,255,.4));
-}
-
-.dl-login-screen .tabs span::before {
-  padding: 1px;
-  background: linear-gradient(to bottom right, rgba(255,255,255,.4), rgba(255,255,255,.05) 45%, rgba(255,255,255,.2));
-}
-
-/* Reflexo dinâmico de vidro nas duas bordas opostas (luz vindo do canto superior esquerdo) */
-.dl-login-screen .tabs::after {
-  padding: 1px;
-  z-index: 2;
-  background: linear-gradient(
-    var(--dl-light-angle, 135deg),
-    rgba(255, 255, 255, 0.92) 0%,
-    rgba(230, 232, 165, 0.85) 12%,
-    rgba(255, 255, 255, 0.55) 20%,
-    rgba(230, 232, 165, 0.2) 30%,
-    transparent 42%,
-    transparent 58%,
-    rgba(207, 203, 242, 0.2) 70%,
-    rgba(207, 203, 242, 0.65) 80%,
-    rgba(207, 203, 242, 0.85) 90%,
-    rgba(255, 255, 255, 0.92) 100%
-  );
-  background-size: 150% 150%;
-  animation: dl-corner-glass-gleam 3.4s ease-in-out infinite alternate;
-  filter: drop-shadow(-1px -1px 1.5px rgba(230, 232, 165, 0.35))
-          drop-shadow(1px 1px 1.5px rgba(207, 203, 242, 0.3));
-}
-
-.dl-login-screen .tabs span {
-  position: relative;
-  padding: 9px 30px;
-  border-radius: 999px;
-  font-size: 12px;
-  letter-spacing: .01em;
-  color: var(--ink);
-  background: linear-gradient(180deg, rgba(255,255,255,.11), rgba(255,255,255,.05));
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.1), 0 2px 10px rgba(0,0,0,.45);
-}
-
-/* Reflexo dinâmico interno fino nas bordas chanfradas opostas */
-.dl-login-screen .tabs span::after {
-  padding: 1px;
-  z-index: 2;
-  background: linear-gradient(
-    var(--dl-light-angle, 135deg),
-    rgba(255, 255, 255, 0.9) 0%,
-    rgba(230, 232, 165, 0.8) 14%,
-    rgba(255, 255, 255, 0.5) 22%,
-    rgba(230, 232, 165, 0.2) 32%,
-    transparent 44%,
-    transparent 56%,
-    rgba(207, 203, 242, 0.2) 68%,
-    rgba(207, 203, 242, 0.7) 78%,
-    rgba(207, 203, 242, 0.85) 88%,
-    rgba(255, 255, 255, 0.9) 100%
-  );
-  background-size: 150% 150%;
-  animation: dl-corner-glass-gleam 3.4s ease-in-out infinite alternate;
-  animation-delay: -0.35s;
-  filter: drop-shadow(-0.5px -0.5px 1.5px rgba(255, 255, 255, 0.35))
-          drop-shadow(0.5px 0.5px 1.5px rgba(230, 232, 165, 0.3));
-}
-
-.dl-login-screen .tabs:hover::after,
-.dl-login-screen .tabs:hover span::after {
-  opacity: 1;
-  filter: drop-shadow(-1px -1px 2.5px rgba(230, 232, 165, 0.5))
-          drop-shadow(1px 1px 2.5px rgba(207, 203, 242, 0.45));
-}
-
-@keyframes dl-corner-glass-gleam {
-  0% {
-    --dl-light-angle: 112deg;
-    background-position: 0% 0%;
-    opacity: 0.72;
-    filter: drop-shadow(-1px -1px 1.5px rgba(230, 232, 165, 0.28))
-            drop-shadow(1px 1px 1.5px rgba(207, 203, 242, 0.24));
-  }
-  50% {
-    --dl-light-angle: 138deg;
-    background-position: 50% 50%;
-    opacity: 0.95;
-    filter: drop-shadow(-1px -1px 2px rgba(230, 232, 165, 0.45))
-            drop-shadow(1px 1px 2px rgba(207, 203, 242, 0.4));
-  }
-  100% {
-    --dl-light-angle: 162deg;
-    background-position: 100% 100%;
-    opacity: 0.78;
-    filter: drop-shadow(-1px -1px 1.5px rgba(230, 232, 165, 0.3))
-            drop-shadow(1px 1px 1.5px rgba(207, 203, 242, 0.26));
-  }
-}
-
-@keyframes dl-corner-glass-gleam-mobile {
-  0% {
-    --dl-light-angle: 112deg;
-    background-position: 0% 0%;
-    opacity: 0.68;
-  }
-  50% {
-    --dl-light-angle: 138deg;
-    background-position: 50% 50%;
-    opacity: 0.92;
-  }
-  100% {
-    --dl-light-angle: 162deg;
-    background-position: 100% 100%;
-    opacity: 0.74;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .dl-login-screen .tabs::after,
-  .dl-login-screen .tabs span::after {
-    animation: none;
-    opacity: 0.6;
-  }
-}
-
-.dl-login-screen h1 {
-  font-weight: 300;
-  font-size: 26px;
-  letter-spacing: -.01em;
-  margin-bottom: 34px;
-  text-align: center;
-}
-
-.dl-login-screen form {
-  width: 100%;
-  max-width: 300px;
-}
-
-.dl-login-screen .field {
-  position: relative;
-  border-bottom: 1px solid rgba(255,255,255,.22);
-  margin-bottom: 22px;
-}
-
-.dl-login-screen .field input {
-  width: 100%;
-  background: none;
-  border: 0;
-  outline: 0;
-  color: var(--ink);
-  font: 300 14px var(--font);
-  padding: 12px 28px 10px 0;
-}
-
-.dl-login-screen .field input::placeholder {
-  color: #7d7771;
-}
-
-.dl-login-screen .field input:-webkit-autofill,
-.dl-login-screen .field input:-webkit-autofill:hover,
-.dl-login-screen .field input:-webkit-autofill:focus,
-.dl-login-screen .field input:-webkit-autofill:active {
-  -webkit-text-fill-color: var(--ink) !important;
-  caret-color: var(--ink) !important;
-  -webkit-box-shadow: 0 0 0 1000px #030201 inset !important;
-  box-shadow: 0 0 0 1000px #030201 inset !important;
-  transition: background-color 999999s ease-in-out 0s, color 999999s ease-in-out 0s;
-  background-color: transparent !important;
-}
-
-.dl-login-screen .field input:autofill {
-  background-color: transparent !important;
-  color: var(--ink) !important;
-}
-
-.dl-login-screen .field:focus-within {
-  border-color: var(--accent);
-}
-
-.dl-login-screen .eye {
-  position: absolute;
-  right: 0;
-  top: 10px;
-  background: none;
-  border: 0;
-  color: #bdb6af;
-  cursor: pointer;
-  padding: 2px;
-}
-
-.dl-login-screen .rem {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  font-size: 12px;
-  color: var(--mut);
-  margin: 6px 0 28px;
-  cursor: pointer;
-}
-
-.dl-login-screen .rem input {
-  appearance: none;
-  -webkit-appearance: none;
-  width: 15px;
-  height: 15px;
-  border-radius: 4px;
-  border: 1px solid #5a534d;
-  display: grid;
-  place-content: center;
-  cursor: pointer;
-}
-
-.dl-login-screen .rem input:checked {
-  background: #e8e3de;
-  border-color: #e8e3de;
-}
-
-.dl-login-screen .rem input:checked::after {
-  content: "";
-  width: 7px;
-  height: 4px;
-  border: 2px solid #111;
-  border-top: 0;
-  border-right: 0;
-  transform: rotate(-45deg) translate(1px, -1px);
-}
-
-.dl-login-screen .btn {
-  display: block;
-  margin: 0 auto;
-  border: 0;
-  cursor: pointer;
-  color: #16170f;
-  font: 500 13px var(--font);
-  padding: 12px 38px;
-  border-radius: 999px;
-  background: linear-gradient(135deg, #c5cdb8 0%, #e6e8a5 52%, #cfcbf2 100%);
-  box-shadow: 0 8px 28px rgba(230,232,165,.2), inset 0 1px 0 rgba(255,255,255,.55);
-  transition: .2s;
-}
-
-.dl-login-screen .btn:hover:not(:disabled) {
-  transform: translateY(-1px);
-  filter: brightness(1.08);
-}
-
-.dl-login-screen .btn:disabled {
-  opacity: 0.65;
-  cursor: not-allowed;
-}
-
-.dl-login-screen .btn:focus-visible,
-.dl-login-screen .eye:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
-}
-
-.dl-login-screen .hint {
-  margin-top: 34px;
-  font-size: 11px;
-  color: #6a645e;
-  text-align: center;
-  line-height: 1.5;
-}
-
-.dl-login-screen .login-error-msg {
-  color: #f87171;
-  font-size: 11.5px;
-  margin: -10px 0 16px;
-  text-align: center;
-  line-height: 1.4;
-}
-
-.dl-login-screen .login-info-msg {
-  color: #4ade80;
-  font-size: 11.5px;
-  margin: -10px 0 16px;
-  text-align: center;
-  line-height: 1.4;
-}
-
-/* cartão de vidro */
-.dl-login-screen .right {
-  position: relative;
-  border-radius: 24px;
-  overflow: hidden;
-  padding: 30px 30px 26px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  min-height: calc(100vh - 44px);
-  background: #000;
-  box-shadow: 0 30px 80px rgba(0,0,0,.6);
-  --px: 30px;
-}
-
-/* Degradê preto suave e concentrado exclusivamente na região inferior (sem avançar até a metade) */
-.dl-login-screen .right::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 34%;
-  pointer-events: none;
-  z-index: 1;
-  background: linear-gradient(
-    to bottom,
-    transparent 0%,
-    rgba(0, 0, 0, 0.12) 28%,
-    rgba(0, 0, 0, 0.44) 58%,
-    rgba(0, 0, 0, 0.82) 84%,
-    #000 100%
-  );
-}
-
-/* Luz solar vinda de lateral por trás das caneluras como janela esquadrilhada */
-.dl-login-screen .glass-backlight {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 100%;
-  pointer-events: none;
-  z-index: 0;
-  overflow: hidden;
-  /* Transição gradual e natural preservando a luz e profundidade no centro do vidro */
-  -webkit-mask-image: linear-gradient(
-    to bottom,
-    #000 0%,
-    #000 54%,
-    rgba(0, 0, 0, 0.45) 75%,
-    transparent 94%
-  );
-  mask-image: linear-gradient(
-    to bottom,
-    #000 0%,
-    #000 54%,
-    rgba(0, 0, 0, 0.45) 75%,
-    transparent 94%
-  );
-  background: radial-gradient(
-    circle at 5% 18%,
-    rgba(238, 242, 120, 0.10) 0%,
-    rgba(158, 214, 152, 0.04) 38%,
-    transparent 68%
-  );
-}
-
-/* Feixes de sol volumétricos da janela esquadrilhada passando de lateral no vidro */
-.dl-login-screen .glass-backlight::before {
-  content: "";
-  position: absolute;
-  top: -18%;
-  left: -85%;
-  width: 270%;
-  height: 120%;
-  background: repeating-linear-gradient(
-    56deg,
-    transparent 0px,
-    transparent 26px,
-    rgba(255, 246, 205, 0.05) 32px,
-    rgba(255, 240, 150, 0.22) 60px,
-    rgba(255, 252, 238, 0.36) 90px,
-    rgba(238, 242, 120, 0.24) 120px,
-    rgba(255, 246, 205, 0.06) 144px,
-    transparent 154px,
-    transparent 195px,
-    rgba(255, 246, 205, 0.04) 202px,
-    rgba(255, 235, 140, 0.18) 228px,
-    rgba(255, 250, 230, 0.30) 256px,
-    rgba(230, 232, 165, 0.22) 284px,
-    rgba(255, 246, 205, 0.05) 310px,
-    transparent 320px,
-    transparent 375px
-  );
-  filter: blur(12px);
-  animation: dl-sunbeam-pass 14s cubic-bezier(0.35, 0.05, 0.35, 0.95) infinite;
-  will-change: transform, opacity;
-  opacity: 0.78;
-}
-
-/* Reflexo cáustico lateral e difusão solar da esquadria focado no vidro */
-.dl-login-screen .glass-backlight::after {
-  content: "";
-  position: absolute;
-  top: -15%;
-  left: -40%;
-  width: 180%;
-  height: 105%;
-  background:
-    radial-gradient(ellipse 65% 55% at 8% 22%, rgba(255, 248, 220, 0.28) 0%, rgba(238, 242, 120, 0.18) 30%, rgba(158, 214, 152, 0.10) 52%, transparent 75%),
-    linear-gradient(
-      115deg,
-      rgba(255, 255, 255, 0.14) 0%,
-      rgba(255, 240, 160, 0.20) 18%,
-      rgba(238, 242, 120, 0.12) 34%,
-      transparent 58%,
-      rgba(205, 198, 255, 0.09) 78%,
-      transparent 95%
-    );
-  filter: blur(16px);
-  animation: dl-sunlight-lateral-drift 14s cubic-bezier(0.35, 0.05, 0.35, 0.95) infinite;
-  will-change: transform, opacity;
-  opacity: 0.75;
-}
-
-@keyframes dl-sunbeam-pass {
-  0% {
-    transform: translate3d(-52%, -10%, 0) rotate(-2deg);
-    opacity: 0;
-  }
-  14% {
-    opacity: 0.85;
-  }
-  48% {
-    transform: translate3d(0%, 0%, 0) rotate(0.8deg);
-    opacity: 1;
-  }
-  80% {
-    opacity: 0.78;
-  }
-  90% {
-    transform: translate3d(52%, 9%, 0) rotate(2deg);
-    opacity: 0;
-  }
-  100% {
-    transform: translate3d(52%, 9%, 0) rotate(2deg);
-    opacity: 0;
-  }
-}
-
-@keyframes dl-sunlight-lateral-drift {
-  0% {
-    transform: translate3d(-32%, -6%, 0) scale(0.95);
-    opacity: 0;
-  }
-  15% {
-    opacity: 0.72;
-  }
-  48% {
-    transform: translate3d(4%, 2%, 0) scale(1.06);
-    opacity: 0.95;
-  }
-  80% {
-    opacity: 0.68;
-  }
-  90% {
-    transform: translate3d(36%, 6%, 0) scale(1.02);
-    opacity: 0;
-  }
-  100% {
-    transform: translate3d(36%, 6%, 0) scale(1.02);
-    opacity: 0;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .dl-login-screen .glass-backlight::before,
-  .dl-login-screen .glass-backlight::after {
-    animation: none;
-    opacity: 0.8;
-  }
-}
-
-.dl-login-screen .glass {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 1;
-}
-
-.dl-login-screen .glass canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  filter: blur(0.6px);
-  pointer-events: none;
-  mix-blend-mode: screen;
-}
-
-.dl-login-screen .right > *:not(.glass):not(.glass-backlight) {
-  position: relative;
-  z-index: 2;
-}
-
-.dl-login-screen .sub {
-  font-size: 10px;
-  color: #dfe2d3;
-  margin-top: 14px;
-  opacity: .85;
-}
-
-.dl-login-screen .big {
-  font-weight: 200;
-  font-size: clamp(70px, 8.5vw, 108px);
-  letter-spacing: -.04em;
-  line-height: 1;
-  margin-top: clamp(26px, 5vh, 46px);
-  white-space: nowrap;
-}
-
-.dl-login-screen .cap {
-  font-size: 9px;
-  color: #aeb4a3;
-  text-align: center;
-  line-height: 1.4;
-  margin-top: 10px;
-  letter-spacing: .01em;
-}
-
-.dl-login-screen .row {
-  display: grid;
-  gap: 10px;
-  width: 100%;
-  margin-top: 24px;
-}
-
-.dl-login-screen .r3 {
-  grid-template-columns: repeat(3, 1fr);
-}
-
-.dl-login-screen .r2 {
-  grid-template-columns: repeat(2, minmax(0, 130px));
-  justify-content: center;
-  margin-top: 18px;
-}
-
-.dl-login-screen .m {
-  text-align: center;
-}
-
-.dl-login-screen .m b {
-  display: block;
-  font-weight: 200;
-  font-size: 34px;
-  letter-spacing: -.03em;
-}
-
-.dl-login-screen .m small {
-  display: block;
-  font-size: 9px;
-  color: #949a8b;
-  line-height: 1.4;
-  margin-top: 6px;
-}
-
-.dl-login-screen .r2 .m b {
-  font-size: 30px;
-  color: #d2d6c6;
-}
-
-.dl-login-screen .logos {
-  margin: auto calc(-1 * var(--px)) 0;
-  padding-top: 22px;
-  display: flex;
-  align-items: center;
-  justify-content: space-evenly;
-  width: calc(100% + 2 * var(--px));
-  color: #b3a69a;
-  opacity: .9;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 50%, transparent 100%);
-  mask-image: linear-gradient(90deg, transparent 0, #000 50%, transparent 100%);
-}
-
-.dl-login-screen .logos img {
-  display: block;
-  flex: none;
-  height: auto;
-  width: calc(var(--w) * var(--s, 1));
-}
-
-@media(min-width: 1001px) {
-  .dl-login-screen {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 24px;
-    background: #000;
-  }
-  .dl-login-screen::before {
-    background:
-      radial-gradient(46% 60% at 0% 100%, rgba(205,215,150,.22), transparent 72%),
-      radial-gradient(40% 45% at 0% 100%, rgba(197,205,184,.10), transparent 70%),
-      radial-gradient(45% 55% at 100% 0%, rgba(207,203,242,.11), transparent 70%);
-  }
-  .dl-login-screen .page {
-    width: min(1080px, 100%);
-    min-height: min(680px, 92vh);
-    padding: 14px;
-    gap: 14px;
-    grid-template-columns: 1fr 1.05fr;
-  }
-  .dl-login-screen .right {
-    min-height: 0;
-  }
-  .dl-login-screen .big {
-    margin-top: clamp(16px, 2.8vh, 26px);
-  }
-  .dl-login-screen .cap {
-    margin-top: 8px;
-  }
-  .dl-login-screen .row {
-    margin-top: 18px;
-  }
-  .dl-login-screen .r2 {
-    margin-top: 14px;
-  }
-  .dl-login-screen .logos {
-    padding-top: 28px;
-  }
-  .dl-login-screen .field input:-webkit-autofill,
-  .dl-login-screen .field input:-webkit-autofill:hover,
-  .dl-login-screen .field input:-webkit-autofill:focus,
-  .dl-login-screen .field input:-webkit-autofill:active {
-    -webkit-box-shadow: 0 0 0 1000px #000 inset !important;
-    box-shadow: 0 0 0 1000px #000 inset !important;
-  }
-}
-
-/* tablet: duas colunas, cartão em container */
-@media(max-width: 1000px) {
-  .dl-login-screen .page {
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
-    padding: 18px 18px 18px 0;
-  }
-  .dl-login-screen .left {
-    padding: 32px 24px;
-  }
-  .dl-login-screen .right {
-    padding: 26px 22px 22px;
-    --px: 22px;
-  }
-  .dl-login-screen .big {
-    font-size: clamp(46px, 8.2vw, 72px);
-    margin-top: clamp(48px, 9vh, 90px);
-  }
-  .dl-login-screen .logos {
-    --s: .85;
-  }
-}
-
-@media(max-width: 600px) {
-  .dl-login-screen {
-    min-height: 100dvh;
-    height: auto;
-    overflow-x: hidden;
-    overflow-y: auto;
-    padding: 0;
-    background: #030201;
-  }
-  .dl-login-screen::before {
-    background:
-      radial-gradient(65% 38% at 0% 0%, rgba(207,203,242,.12), transparent 70%),
-      radial-gradient(60% 32% at 15% 84%, rgba(197,205,184,.08), transparent 72%);
-  }
-  .dl-login-screen .page {
-    min-height: 100dvh;
-    height: auto;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 14px;
-    padding: 0 14px calc(18px + env(safe-area-inset-bottom, 0px));
-  }
-  /* vidro solto no topo: sem caixa, de ponta a ponta, descendo para o preto */
-  .dl-login-screen .right {
-    order: -1;
-    flex: 1 1 auto;
-    min-height: 0;
-    margin: 0 -14px;
-    padding: calc(34px + env(safe-area-inset-top, 0px)) 16px 14px;
-    border-radius: 0;
-    box-shadow: none;
-    background: none;
-    --px: 16px;
-  }
-  .dl-login-screen .right::after {
-    height: 32%;
-    background: linear-gradient(
-      to bottom,
-      transparent 0%,
-      rgba(3, 2, 1, 0.16) 30%,
-      rgba(3, 2, 1, 0.52) 62%,
-      rgba(3, 2, 1, 0.88) 86%,
-      #030201 100%
-    );
-  }
-  .dl-login-screen .brand {
-    text-shadow: 0 1px 12px rgba(0, 0, 0, 0.45);
-  }
-  .dl-login-screen .sub {
-    margin-top: 8px;
-  }
-  .dl-login-screen .big {
-    font-size: clamp(46px, 8.2vh, 64px);
-    margin-top: clamp(22px, 4.2vh, 42px);
-    padding-top: 0;
-  }
-  .dl-login-screen .cap {
-    margin-top: 8px;
-  }
-  .dl-login-screen .row {
-    margin-top: clamp(14px, 2.8vh, 26px);
-  }
-  .dl-login-screen .r2 {
-    display: none;
-  }
-  .dl-login-screen .m b {
-    font-size: clamp(22px, 3.8vh, 28px);
-  }
-  .dl-login-screen .logos {
-    display: none;
-  }
-  .dl-login-screen .left {
-    flex: 0 0 auto;
-    justify-content: flex-start;
-    padding: 0 6px 4px;
-  }
-  .dl-login-screen .tabs {
-    display: flex;
-    align-self: center;
-    margin-bottom: 14px;
-    padding: 3.5px;
-  }
-  .dl-login-screen .tabs::before,
-  .dl-login-screen .tabs::after,
-  .dl-login-screen .tabs span::before,
-  .dl-login-screen .tabs span::after {
-    padding: 0.55px;
-  }
-  .dl-login-screen .tabs::after,
-  .dl-login-screen .tabs span::after {
-    filter: none;
-    animation-name: dl-corner-glass-gleam-mobile;
-  }
-  .dl-login-screen .tabs span {
-    padding: 7px 24px;
-    font-size: 11px;
-    letter-spacing: .02em;
-  }
-  .dl-login-screen h1 {
-    font-size: 22px;
-    margin-bottom: 14px;
-  }
-  .dl-login-screen form {
-    max-width: none;
-  }
-  .dl-login-screen .field {
-    margin-bottom: 12px;
-  }
-  .dl-login-screen .field input {
-    padding: 10px 28px 8px 0;
-  }
-  .dl-login-screen .rem {
-    margin: 2px 0 14px;
-  }
-  .dl-login-screen .hint {
-    margin-top: 12px;
-    font-size: 10px;
-  }
-}
-
-@media(max-width: 600px) and (max-height: 720px) {
-  .dl-login-screen .right {
-    padding-top: calc(22px + env(safe-area-inset-top, 0px));
-  }
-  .dl-login-screen .big {
-    font-size: clamp(40px, 7.2vh, 54px);
-    margin-top: 16px;
-  }
-  .dl-login-screen .row {
-    margin-top: 12px;
-  }
-  .dl-login-screen .cap,
-  .dl-login-screen .hint {
-    display: none;
-  }
-  .dl-login-screen .logos {
-    padding-top: 8px;
-  }
-  .dl-login-screen .tabs {
-    margin-bottom: 8px;
-    padding: 2.5px;
-  }
-  .dl-login-screen .tabs span {
-    padding: 5px 18px;
-    font-size: 10.5px;
-  }
-}
-
-@media(min-width: 1400px) {
-  .dl-login-screen .page {
-    min-height: min(710px, 86vh);
-  }
-  .dl-login-screen .big {
-    margin-top: clamp(12px, 2vh, 20px);
-  }
-  .dl-login-screen .row {
-    margin-top: 16px;
-  }
-  .dl-login-screen .r2 {
-    margin-top: 12px;
-  }
-  .dl-login-screen .logos {
-    padding-top: 36px;
-    --s: .8;
-  }
-}
-@media(min-width: 1600px) {
-  .dl-login-screen .page {
-    min-height: min(730px, 85vh);
-  }
-  .dl-login-screen .big {
-    margin-top: 16px;
-  }
-  .dl-login-screen .logos {
-    padding-top: 44px;
-    --s: .68;
-  }
-}
-@media(min-width: 1900px) {
-  .dl-login-screen .page {
-    min-height: min(760px, 84vh);
-  }
-  .dl-login-screen .big {
-    margin-top: 14px;
-  }
-  .dl-login-screen .logos {
-    padding-top: 52px;
-    --s: .6;
-  }
-}
-@media(min-width: 2300px) {
-  .dl-login-screen .page {
-    min-height: min(790px, 82vh);
-  }
-  .dl-login-screen .logos {
-    padding-top: 60px;
-    --s: .5;
-  }
-}
-
-.dl-brand-wrap{display:inline-flex;flex-direction:column;align-items:center;user-select:none}
-.dl-brand-name{font-size:24px;font-weight:300;letter-spacing:-0.02em;color:#f4f1ee;line-height:1}
-.dl-brand-sub{width:100%;display:flex;justify-content:space-between;margin-top:4px;padding:0 0.5px}
-.dl-brand-sub span{font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:600;color:rgba(244,241,238,0.85);line-height:1}
-@media(max-width:440px){.dl-login-screen .page{padding-top:34px}}
-.dl-toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:rgba(12,11,9,.94);border:1px solid rgba(230,232,165,.4);color:#f4f1ee;padding:9px 18px;border-radius:999px;font-size:12px;font-weight:500;opacity:0;pointer-events:none;transition:opacity .2s;z-index:50;white-space:nowrap}
-.dl-toast.show{opacity:1}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>DeLima Analytics — Tela de Início</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Manrope:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #09090b;
+      --surface: #141416;
+      --card: #16161a;
+      --pill: #1b1b1e;
+      --ink: #f1f1ec;
+      --muted: #8e8e95;
+      --line: rgba(255, 255, 255, 0.1);
+      --line-soft: rgba(255, 255, 255, 0.06);
+      --green: #4ade80;
+      --blue: #5cc8f0;
+      --amber: #f5a652;
+      --yellow: #facc15;
+      --red: #f87171;
+      --purple: #c084fc;
+      --pink: #e9a8d4;
+      --hero-grad: linear-gradient(135deg, #c5cdb8, #e6e8a5 52%, #cfcbf2);
+      --font: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+      --mono: 'JetBrains Mono', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font);
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+
+    @media (max-width: 959px) {
+      * { scrollbar-width: none; }
+      *::-webkit-scrollbar { display: none; }
+    }
+
+    body {
+      min-height: 100dvh;
+      padding-bottom: 104px;
+    }
+
+    ::selection {
+      background: #e6e8a5;
+      color: #09090b;
+    }
+
+    .no-scrollbar {
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+
+    /* ─── 1. HERO HEADER ─────────────────────────────────────────── */
+    .dl-hero {
+      width: 100%;
+      color: #09090b;
+      background-color: #c8d0b8;
+      background-image: var(--hero-grad);
+      border-radius: 0 0 40px 40px;
+      padding: calc(16px + env(safe-area-inset-top, 0px)) 20px 28px;
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.45);
+      position: relative;
+      z-index: 10;
+    }
+
+    @media (max-width: 440px) {
+      .dl-hero {
+        padding-top: 42px;
+      }
+    }
+
+    .dl-container {
+      max-width: 1220px;
+      margin: 0 auto;
+    }
+
+    .dl-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .dl-brand {
+      display: inline-flex;
+      flex-direction: column;
+      user-select: none;
+    }
+
+    .dl-brand-name {
+      font-size: 24px;
+      font-weight: 300;
+      letter-spacing: -0.02em;
+      line-height: 1;
+      color: #09090b;
+    }
+
+    .dl-brand-name b {
+      font-weight: 800;
+    }
+
+    .dl-brand-sub {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 4px;
+      padding: 0 0.5px;
+      font-family: var(--mono);
+      font-size: 9px;
+      font-weight: 600;
+      color: rgba(9, 9, 11, 0.9);
+      line-height: 1;
+    }
+
+    .dl-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .dl-icon-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      border: 0;
+      background: #0f0f11;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+      position: relative;
+      transition: transform 0.16s ease, background 0.16s ease;
+    }
+
+    .dl-icon-btn:hover {
+      background: #000;
+    }
+
+    .dl-icon-btn:active {
+      transform: scale(0.95);
+    }
+
+    .dl-bot-dot {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--green);
+      box-shadow: 0 0 8px var(--green);
+      animation: pulse 2s infinite;
+    }
+
+    .dl-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      border: 0;
+      background: linear-gradient(135deg, #e9a8d4, #7b4fa0);
+      color: #fff;
+      font-weight: 800;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+      transition: transform 0.16s ease;
+    }
+
+    .dl-avatar:active {
+      transform: scale(0.95);
+    }
+
+    .dl-online-dot {
+      position: absolute;
+      right: -2px;
+      bottom: -2px;
+      width: 14px;
+      height: 14px;
+      border-radius: 999px;
+      background: rgba(74, 222, 128, 0.92);
+      box-shadow: 0 0 10px rgba(74, 222, 128, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .dl-online-dot::after {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.82);
+    }
+
+    .dl-title-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding: 28px 0 16px;
+      gap: 12px;
+    }
+
+    .dl-h1 {
+      margin: 0;
+      font-size: clamp(34px, 5vw, 42px);
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      font-weight: 300;
+      color: #09090b;
+    }
+
+    .dl-h1 b {
+      font-weight: 800;
+    }
+
+    .dl-explore-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: 999px;
+      border: 0;
+      background: #0f0f11;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex: none;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+      transition: transform 0.16s ease, background 0.16s ease;
+    }
+
+    .dl-explore-btn:hover {
+      background: #000;
+    }
+
+    .dl-explore-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* ─── LIVE AUCTION CARDS CAROUSEL ────────────────────────────── */
+    .dl-carousel {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      padding: 4px 20px 8px;
+      margin: 0 -20px;
+    }
+
+    .dl-live-card {
+      width: 292px;
+      flex: none;
+      background: var(--card);
+      color: var(--ink);
+      border-radius: 26px;
+      padding: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .dl-live-card:hover {
+      border-color: rgba(255, 255, 255, 0.2);
+      transform: translateY(-2px);
+    }
+
+    .dl-live-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .dl-live-name {
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: 0.08em;
+    }
+
+    .dl-live-sub {
+      margin-top: 4px;
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 0.2em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .dl-live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(74, 222, 128, 0.15);
+      color: var(--green);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      white-space: nowrap;
+    }
+
+    .dl-ping-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--green);
+      box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.22);
+      animation: pulse 1.6s infinite;
+    }
+
+    .dl-live-mid {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-top: 20px;
+    }
+
+    .dl-mono-label {
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 0.2em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .dl-live-time {
+      font-size: 44px;
+      font-weight: 200;
+      letter-spacing: -0.04em;
+      line-height: 1.1;
+      color: var(--ink);
+    }
+
+    .dl-live-status {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      padding-bottom: 8px;
+      text-transform: uppercase;
+    }
+
+    .dl-progress {
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      margin-top: 14px;
+      overflow: hidden;
+    }
+
+    .dl-progress-bar {
+      height: 100%;
+      border-radius: 999px;
+    }
+
+    .dl-live-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 14px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .dl-live-foot button {
+      background: transparent;
+      border: 0;
+      padding: 0;
+      color: var(--ink);
+      text-decoration: underline;
+      font-weight: 500;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    /* ─── 2. AUCTION HOUSE SECTIONS ──────────────────────────────── */
+    .dl-main {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 24px 20px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    .dl-house {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .dl-house-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .dl-house-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: #1a1a1f;
+      border: 1px solid var(--line);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: 0.02em;
+      flex: none;
+    }
+
+    .dl-house-title-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .dl-house-name {
+      font-size: 26px;
+      font-weight: 300;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .dl-count-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--pill);
+      border: 1px solid var(--line-soft);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .dl-house-meta {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .dl-fee-btn {
+      margin-left: 4px;
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex: none;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+
+    .dl-fee-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .dl-fee-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* Filter Pills */
+    .dl-pills-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 2px 20px;
+      margin: 0 -20px;
+    }
+
+    .dl-date-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-family: var(--font);
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      flex: none;
+      transition: all 0.16s ease;
+    }
+
+    .dl-date-pill.active {
+      background: var(--hero-grad);
+      border-color: transparent;
+      color: #09090b;
+      font-weight: 600;
+    }
+
+    .dl-date-pill .cnt {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      background: var(--pill);
+      color: var(--muted);
+    }
+
+    .dl-date-pill.active .cnt {
+      background: var(--pink);
+      color: #09090b;
+    }
+
+    .dl-yard-pill {
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-family: var(--font);
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--muted);
+      cursor: pointer;
+      flex: none;
+      transition: all 0.16s ease;
+    }
+
+    .dl-yard-pill.active {
+      background: var(--hero-grad);
+      border-color: transparent;
+      color: #09090b;
+    }
+
+    /* Vehicle Lot Cards */
+    .dl-lot-card {
+      width: 292px;
+      flex: none;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.42);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .dl-lot-card:hover {
+      border-color: rgba(255, 255, 255, 0.24);
+      transform: translateY(-2px);
+    }
+
+    .dl-lot-media {
+      position: relative;
+      height: 210px;
+      background: radial-gradient(circle at 30% 25%, #2f333b 0%, #16161a 75%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .dl-lot-media svg.car-ph {
+      width: 56px;
+      height: 56px;
+      color: rgba(255, 255, 255, 0.2);
+    }
+
+    .dl-lot-live {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(74, 222, 128, 0.15);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(74, 222, 128, 0.22);
+      color: var(--green);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+    }
+
+    .dl-lot-live span.dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--green);
+    }
+
+    .dl-lot-overlay {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 16px 16px 14px;
+      background: linear-gradient(to top, rgba(9, 9, 11, 0.96), rgba(9, 9, 11, 0.6) 65%, transparent);
+    }
+
+    .dl-lot-title {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .dl-lot-title b {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: var(--ink);
+    }
+
+    .dl-lot-title span {
+      font-size: 16px;
+      font-weight: 300;
+      color: #d4d4d8;
+      margin-left: 6px;
+    }
+
+    .dl-tags {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+      overflow: hidden;
+    }
+
+    .dl-tag {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+    }
+
+    .tag-green { background: rgba(74, 222, 128, 0.15); color: #4ade80; border: 1px solid rgba(74, 222, 128, 0.25); }
+    .tag-yellow { background: rgba(250, 204, 21, 0.15); color: #facc15; border: 1px solid rgba(250, 204, 21, 0.25); }
+    .tag-orange { background: rgba(245, 166, 82, 0.15); color: #f5a652; border: 1px solid rgba(245, 166, 82, 0.25); }
+    .tag-purple { background: rgba(192, 132, 252, 0.15); color: #c084fc; border: 1px solid rgba(192, 132, 252, 0.25); }
+    .tag-red { background: rgba(248, 113, 113, 0.15); color: #f87171; border: 1px solid rgba(248, 113, 113, 0.25); }
+
+    .dl-lot-body {
+      padding: 14px 16px 16px;
+    }
+
+    .dl-lot-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+      gap: 8px;
+    }
+
+    .dl-lot-meta .mono {
+      font-family: var(--mono);
+    }
+
+    .dl-lot-price-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+    }
+
+    .dl-lot-num {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .dl-lot-num b {
+      color: var(--ink);
+      font-family: var(--mono);
+      font-weight: 700;
+    }
+
+    .dl-price-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .dl-price {
+      font-size: 21px;
+      font-weight: 300;
+      letter-spacing: -0.02em;
+      color: var(--green);
+    }
+
+    .dl-ext-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--pill);
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    /* ─── FLOATING BOTTOM NAVIGATION ─────────────────────────────── */
+    .dl-nav-dock {
+      position: fixed;
+      left: 50%;
+      bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+      transform: translateX(-50%);
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px;
+      border-radius: 999px;
+      background: rgba(18, 18, 22, 0.86);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.65);
+    }
+
+    .dl-nav-item {
+      height: 44px;
+      padding: 0 15px;
+      border-radius: 999px;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--font);
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .dl-nav-item.active {
+      background: var(--hero-grad);
+      color: #09090b;
+      font-weight: 700;
+    }
+
+    .dl-nav-item:not(.active):hover {
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    /* ─── FEE MODAL ──────────────────────────────────────────────── */
+    .dl-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .dl-modal-backdrop.open {
+      display: flex;
+    }
+
+    .dl-modal {
+      width: 100%;
+      max-width: 420px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      padding: 24px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.7);
+    }
+
+    .dl-modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 16px;
+    }
+
+    .dl-modal-head h3 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .dl-field {
+      margin-bottom: 12px;
+    }
+
+    .dl-field label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .dl-field input {
+      width: 100%;
+      height: 44px;
+      padding: 0 12px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: #fff;
+      font-family: var(--mono);
+      font-size: 14px;
+      outline: none;
+    }
+
+    .dl-field input:focus {
+      border-color: var(--green);
+    }
+
+    .dl-save-btn {
+      width: 100%;
+      height: 48px;
+      margin-top: 10px;
+      border: 0;
+      border-radius: 14px;
+      background: var(--hero-grad);
+      color: #09090b;
+      font-family: var(--font);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.45; }
+    }
+
+    @media (max-width: 520px) {
+      .dl-nav-item span { display: none; }
+      .dl-nav-item.active span { display: inline; }
+    }
+  </style>
 </head>
 <body>
-<div class="dl-login-screen">
-  <main class="page">
-    <section class="left">
-      <div class="tabs">
-        <span>Entrar</span>
-      </div>
-
-      <h1>Acesse seu painel</h1>
-
-      <form id="loginForm" autocomplete="on">
-        <div class="field">
-          <input type="email" id="email" placeholder="E-mail" autocomplete="username" required>
+  <!-- ─── 1. HERO HEADER ─────────────────────────────────────────── -->
+  <section class="dl-hero">
+    <div class="dl-container">
+      <header class="dl-topbar">
+        <div class="dl-brand">
+          <div class="dl-brand-name">De<b>Lima</b>.</div>
+          <div class="dl-brand-sub" aria-label="ANALYTICS">
+            <span>A</span><span>N</span><span>A</span><span>L</span><span>Y</span><span>T</span><span>I</span><span>C</span><span>S</span>
+          </div>
         </div>
 
-        <div class="field">
-          <input type="password" id="pw" placeholder="Senha" autocomplete="current-password" required>
-          <button type="button" class="eye" id="eye" aria-label="Mostrar senha">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-              <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" />
-              <circle cx="12" cy="12" r="3" />
-            </svg>
+        <div class="dl-actions">
+          <button type="button" class="dl-icon-btn" title="Alternar tema" aria-label="Alternar tema">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          </button>
+
+          <button type="button" class="dl-icon-btn" title="Assistente Inteligente" aria-label="Assistente IA">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>
+            <span class="dl-bot-dot"></span>
+          </button>
+
+          <button type="button" class="dl-avatar" title="Perfil do usuário" aria-label="Perfil do usuário">
+            DL
+            <span class="dl-online-dot" aria-label="Online"></span>
           </button>
         </div>
+      </header>
 
-        <label class="rem">
-          <input type="checkbox" id="keep" checked>
-          Manter conectado
-        </label>
+      <div class="dl-title-row">
+        <h1 class="dl-h1">Leilões<br /><b>de Hoje</b></h1>
+        <button type="button" class="dl-explore-btn" title="Abrir todos os lotes" aria-label="Abrir todos os lotes">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+      </div>
 
-        <button class="btn" type="submit">Entrar</button>
-      </form>
+      <!-- Today's Live Auction Cards Carousel -->
+      <div class="dl-carousel no-scrollbar">
+        <article class="dl-live-card">
+          <div class="dl-live-head">
+            <div>
+              <div class="dl-live-name">COPART</div>
+              <div class="dl-live-sub">LEILÃO DE VEÍCULOS</div>
+            </div>
+            <div class="dl-live-pill"><span class="dl-ping-dot"></span>AO VIVO</div>
+          </div>
 
-      <p class="hint">
-        Ferramenta pessoal de estudo e acompanhamento de leilões.<br>
-        O acesso é restrito.
-      </p>
+          <div class="dl-live-mid">
+            <div>
+              <div class="dl-mono-label">INÍCIO DO LEILÃO</div>
+              <div class="dl-live-time">10:00</div>
+            </div>
+            <div class="dl-live-status" style="color: #5cc8f0;">EM ANDAMENTO</div>
+          </div>
+
+          <div class="dl-progress">
+            <div class="dl-progress-bar" style="width: 72%; background: #5cc8f0;"></div>
+          </div>
+
+          <div class="dl-live-foot">
+            <span>1.061 lotes · OSASCO - SP</span>
+            <button type="button">Detalhes</button>
+          </div>
+        </article>
+
+        <article class="dl-live-card">
+          <div class="dl-live-head">
+            <div>
+              <div class="dl-live-name">FREITAS</div>
+              <div class="dl-live-sub">LEILÃO DE VEÍCULOS</div>
+            </div>
+            <div class="dl-live-pill"><span class="dl-ping-dot"></span>AO VIVO</div>
+          </div>
+
+          <div class="dl-live-mid">
+            <div>
+              <div class="dl-mono-label">INÍCIO DO LEILÃO</div>
+              <div class="dl-live-time">10:00</div>
+            </div>
+            <div class="dl-live-status" style="color: #f5a652;">CONFIRMADO</div>
+          </div>
+
+          <div class="dl-progress">
+            <div class="dl-progress-bar" style="width: 40%; background: #f5a652;"></div>
+          </div>
+
+          <div class="dl-live-foot">
+            <span>316 lotes · SÃO PAULO - SP</span>
+            <button type="button">Detalhes</button>
+          </div>
+        </article>
+
+        <article class="dl-live-card">
+          <div class="dl-live-head">
+            <div>
+              <div class="dl-live-name">PALÁCIO DOS LEILÕES</div>
+              <div class="dl-live-sub">LEILÃO DE VEÍCULOS</div>
+            </div>
+            <div class="dl-live-pill"><span class="dl-ping-dot"></span>AO VIVO</div>
+          </div>
+
+          <div class="dl-live-mid">
+            <div>
+              <div class="dl-mono-label">INÍCIO DO LEILÃO</div>
+              <div class="dl-live-time">09:30</div>
+            </div>
+            <div class="dl-live-status" style="color: #5cc8f0;">EM ANDAMENTO</div>
+          </div>
+
+          <div class="dl-progress">
+            <div class="dl-progress-bar" style="width: 64%; background: #5cc8f0;"></div>
+          </div>
+
+          <div class="dl-live-foot">
+            <span>428 lotes · BETIM - MG</span>
+            <button type="button">Detalhes</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── 2. AUCTION HOUSE SECTIONS ──────────────────────────────── -->
+  <main class="dl-main">
+    <!-- COPART -->
+    <section class="dl-house">
+      <div class="dl-house-head">
+        <div class="dl-house-badge" style="color: #5cc8f0;">CP</div>
+        <div style="min-width: 0;">
+          <div class="dl-house-title-row">
+            <span class="dl-house-name">Copart</span>
+            <span class="dl-count-pill">1.061 ativos</span>
+          </div>
+          <div class="dl-house-meta">Próximo: 06/11/2026 · 3 pátios</div>
+        </div>
+        <button type="button" class="dl-fee-btn" onclick="openFeeModal('Copart')" title="Ajustar taxas da Copart" aria-label="Ajustar taxas">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/></svg>
+        </button>
+      </div>
+
+      <div class="dl-pills-row no-scrollbar" data-pill-group="copart-date">
+        <button type="button" class="dl-date-pill active"><span>06/11</span><span class="cnt">512</span></button>
+        <button type="button" class="dl-date-pill"><span>07/11</span><span class="cnt">349</span></button>
+        <button type="button" class="dl-date-pill"><span>10/11</span><span class="cnt">200</span></button>
+      </div>
+
+      <div class="dl-pills-row no-scrollbar" data-pill-group="copart-yard">
+        <button type="button" class="dl-yard-pill active">OSASCO - SP</button>
+        <button type="button" class="dl-yard-pill">RECIFE - PE</button>
+        <button type="button" class="dl-yard-pill">MANAUS - AM</button>
+      </div>
+
+      <div class="dl-carousel no-scrollbar">
+        <article class="dl-lot-card">
+          <div class="dl-lot-media">
+            <svg class="car-ph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>
+            <div class="dl-lot-live"><span class="dot"></span>AO VIVO</div>
+            <div class="dl-lot-overlay">
+              <div class="dl-lot-title"><b>VOLKSWAGEN GOLF GTI</b><span>2019</span></div>
+              <div class="dl-tags">
+                <span class="dl-tag tag-orange">COLISÃO</span>
+                <span class="dl-tag tag-green">PEQUENA MONTA</span>
+                <span class="dl-tag tag-green">FUNCIONA</span>
+              </div>
+            </div>
+          </div>
+          <div class="dl-lot-body">
+            <div class="dl-lot-meta">
+              <span>Recife - PE</span>
+              <span class="mono">06/11 11:15</span>
+            </div>
+            <div class="dl-lot-price-row">
+              <span class="dl-lot-num">Lote: <b>308</b></span>
+              <div class="dl-price-wrap">
+                <span class="dl-price">R$ 38.200,00</span>
+                <button type="button" class="dl-ext-btn" aria-label="Abrir lote">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="dl-lot-card">
+          <div class="dl-lot-media">
+            <svg class="car-ph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>
+            <div class="dl-lot-live"><span class="dot"></span>AO VIVO</div>
+            <div class="dl-lot-overlay">
+              <div class="dl-lot-title"><b>BMW X6</b><span>2015</span></div>
+              <div class="dl-tags">
+                <span class="dl-tag tag-purple">FINANCIAMENTO</span>
+                <span class="dl-tag tag-green">FUNCIONA</span>
+              </div>
+            </div>
+          </div>
+          <div class="dl-lot-body">
+            <div class="dl-lot-meta">
+              <span>Manaus - AM</span>
+              <span class="mono">06/11 10:00</span>
+            </div>
+            <div class="dl-lot-price-row">
+              <span class="dl-lot-num">Lote: <b>142</b></span>
+              <div class="dl-price-wrap">
+                <span class="dl-price">R$ 45.000,00</span>
+                <button type="button" class="dl-ext-btn" aria-label="Abrir lote">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="dl-lot-card">
+          <div class="dl-lot-media">
+            <svg class="car-ph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>
+            <div class="dl-lot-live"><span class="dot"></span>AO VIVO</div>
+            <div class="dl-lot-overlay">
+              <div class="dl-lot-title"><b>FORD KA</b><span>2016/2017</span></div>
+              <div class="dl-tags">
+                <span class="dl-tag tag-orange">COLISÃO</span>
+                <span class="dl-tag tag-yellow">MÉDIA MONTA</span>
+              </div>
+            </div>
+          </div>
+          <div class="dl-lot-body">
+            <div class="dl-lot-meta">
+              <span>Vitória de Santo Antão - PE</span>
+              <span class="mono">06/11 08:30</span>
+            </div>
+            <div class="dl-lot-price-row">
+              <span class="dl-lot-num">Lote: <b>0</b></span>
+              <div class="dl-price-wrap">
+                <span class="dl-price">R$ 50,00</span>
+                <button type="button" class="dl-ext-btn" aria-label="Abrir lote">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
     </section>
 
-    <aside class="right" id="card">
-      <div class="glass-backlight" aria-hidden="true"></div>
-      <div class="glass" id="glass"></div>
-
-      <div class="brand dl-brand-wrap">
-        <div class="dl-brand-name">DeLima</div>
-        <div class="dl-brand-sub">
-          <span>A</span><span>N</span><span>A</span><span>L</span><span>Y</span><span>T</span><span>I</span><span>C</span><span>S</span>
+    <!-- FREITAS LEILOEIRO -->
+    <section class="dl-house">
+      <div class="dl-house-head">
+        <div class="dl-house-badge" style="color: #f5a652;">FR</div>
+        <div style="min-width: 0;">
+          <div class="dl-house-title-row">
+            <span class="dl-house-name">Freitas Leiloeiro</span>
+            <span class="dl-count-pill">316 ativos</span>
+          </div>
+          <div class="dl-house-meta">Próximo: 06/11/2026 · 2 pátios</div>
         </div>
+        <button type="button" class="dl-fee-btn" onclick="openFeeModal('Freitas Leiloeiro')" title="Ajustar taxas da Freitas" aria-label="Ajustar taxas">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/></svg>
+        </button>
       </div>
 
-      <div class="sub">Acompanhamento de leilões em tempo real.</div>
-
-      <div class="big" data-metric="lotes">12.480+</div>
-
-      <p class="cap">Lotes monitorados, com dados organizados para estudo.</p>
-
-      <div class="row r3">
-        <div class="m">
-          <b data-metric="sites">7</b>
-          <small>Sites de leilão<br>monitorados</small>
-        </div>
-        <div class="m">
-          <b data-metric="historico">3,2K</b>
-          <small>Veículos salvos<br>no histórico</small>
-        </div>
-        <div class="m">
-          <b data-metric="fotos">28K</b>
-          <small>Fotos<br>arquivadas</small>
-        </div>
+      <div class="dl-pills-row no-scrollbar" data-pill-group="freitas-date">
+        <button type="button" class="dl-date-pill active"><span>06/11</span><span class="cnt">198</span></button>
+        <button type="button" class="dl-date-pill"><span>09/11</span><span class="cnt">118</span></button>
       </div>
 
-      <div class="row r2">
-        <div class="m">
-          <b data-metric="fipe">24h</b>
-          <small>Consulta FIPE<br>sempre atualizada</small>
-        </div>
-        <div class="m">
-          <b data-metric="marcas">86</b>
-          <small>Marcas<br>acompanhadas</small>
-        </div>
+      <div class="dl-pills-row no-scrollbar" data-pill-group="freitas-yard">
+        <button type="button" class="dl-yard-pill active">UTINGA - SP</button>
+        <button type="button" class="dl-yard-pill">SÃO CAETANO - SP</button>
       </div>
 
-      <div class="logos">
-        <img src="/projects/delima/logos/supabase.png" alt="Supabase" style="--w:130px">
-        <img src="/projects/delima/logos/backblaze.png" alt="Backblaze" style="--w:125px">
-        <img src="/projects/delima/logos/aistudio.png" alt="AI Studio" style="--w:114px">
+      <div class="dl-carousel no-scrollbar">
+        <article class="dl-lot-card">
+          <div class="dl-lot-media">
+            <svg class="car-ph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>
+            <div class="dl-lot-live"><span class="dot"></span>AO VIVO</div>
+            <div class="dl-lot-overlay">
+              <div class="dl-lot-title"><b>CHEVROLET ONIX PLUS</b><span>2021/2022</span></div>
+              <div class="dl-tags">
+                <span class="dl-tag tag-purple">FINANCIAMENTO</span>
+                <span class="dl-tag tag-green">FUNCIONA</span>
+              </div>
+            </div>
+          </div>
+          <div class="dl-lot-body">
+            <div class="dl-lot-meta">
+              <span>Utinga - SP</span>
+              <span class="mono">06/11 10:00</span>
+            </div>
+            <div class="dl-lot-price-row">
+              <span class="dl-lot-num">Lote: <b>12</b></span>
+              <div class="dl-price-wrap">
+                <span class="dl-price">R$ 22.500,00</span>
+                <button type="button" class="dl-ext-btn" aria-label="Abrir lote">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="dl-lot-card">
+          <div class="dl-lot-media">
+            <svg class="car-ph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>
+            <div class="dl-lot-live"><span class="dot"></span>AO VIVO</div>
+            <div class="dl-lot-overlay">
+              <div class="dl-lot-title"><b>TOYOTA COROLLA XEI</b><span>2020</span></div>
+              <div class="dl-tags">
+                <span class="dl-tag tag-orange">COLISÃO</span>
+                <span class="dl-tag tag-green">PEQUENA MONTA</span>
+                <span class="dl-tag tag-green">FUNCIONA</span>
+              </div>
+            </div>
+          </div>
+          <div class="dl-lot-body">
+            <div class="dl-lot-meta">
+              <span>São Caetano - SP</span>
+              <span class="mono">06/11 11:00</span>
+            </div>
+            <div class="dl-lot-price-row">
+              <span class="dl-lot-num">Lote: <b>45</b></span>
+              <div class="dl-price-wrap">
+                <span class="dl-price">R$ 48.000,00</span>
+                <button type="button" class="dl-ext-btn" aria-label="Abrir lote">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
       </div>
-    </aside>
+    </section>
   </main>
-</div>
-<div class="dl-toast" id="toast"></div>
-<script>
-(function(){
-  const host = document.getElementById('glass');
-  if (!host) return;
-  const p = host.parentElement;
-  if (!p) return;
-  const cv = document.createElement('canvas');
-  cv.style.cssText = 'position:absolute;left:0;top:0;width:100%;height:100%;filter:blur(.35px);pointer-events:none;mix-blend-mode:screen;';
-  host.appendChild(cv);
 
-  const PT = [0, 10, 25, 40, 55, 80, 110, 150, 165, 200, 220, 240, 260, 290];
-  const PR = [165, 151, 122, 105, 93, 79, 66, 42, 33, 13, 8, 4, 2, 0];
-  function sm(a, b, x){ x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); }
-  const LUT = [];
-  for (let i = 0; i <= 302; i++) {
-    let v = 0;
-    if (i <= 0) v = PR[0];
-    else {
-      for (let k = 1; k < PT.length; k++) {
-        if (i <= PT[k]) { v = PR[k-1] + ((PR[k] - PR[k-1]) * (i - PT[k-1])) / (PT[k] - PT[k-1]); break; }
-      }
-    }
-    LUT[i] = v;
-  }
-  function gcol2(xn){
-    const sx = Math.min(1, Math.abs(xn - 0.5) * 2);
-    const k = Math.pow(sx, 1.15);
-    const Y = [238, 242, 120], Gr = [158, 214, 152];
-    return [Y[0] + (Gr[0] - Y[0]) * k, Y[1] + (Gr[1] - Y[1]) * k, Y[2] + (Gr[2] - Y[2]) * k, 1 - 0.5 * Math.pow(sx, 1.3)];
-  }
-  function draw(){
-    const W = p.clientWidth, H = p.clientHeight;
-    if (!W || !H) return;
-    cv.width = W; cv.height = H;
-    const ctx = cv.getContext('2d');
-    if (!ctx) return;
-    const img = ctx.createImageData(W, H), D = img.data;
-    const ph = window.matchMedia && window.matchMedia('(max-width:600px)').matches;
-    const sc = W / 294, w = W / 17.3, hw = W / 2, cyq = 0.31 * H, hT = 0.45 * H, hB = 0.65 * H;
-    for (let x = 0; x < W; x++) {
-      const dist = Math.abs(x + 0.5 - hw), dxq = dist / hw, k = Math.floor(dist / w), di = k * w;
-      const u = 1 - (dist - di) / w, d = Math.min(1, di / hw);
-      const yb = sc * (50 + 24 * Math.pow(d, 2.2)) + sc * (4 + 27 * d) * Math.pow(1 - u, 1.2);
-      const g = 1 - 0.28 * Math.pow(d, 1.5), dec = 0.7 * d;
-      const k2 = ph ? Math.min(1.4, Math.max(0.45, (235 * sc) / Math.max(60, 1.2 * H - yb))) : Math.min(0.84, Math.max(0.42, (235 * sc) / Math.max(60, 1.04 * H - yb)));
-      for (let y = 0; y < H; y++) {
-        const t = (y - yb) / sc, o = (y * W + x) * 4;
-        if (t * k2 >= 290) { D[o + 3] = 0; continue; }
-        const L = sm(-4.5, 4.5, t);
-        let lr = 0;
-        if (L > 0) {
-          const tt = t > 0 ? t * k2 : 0, ti = tt | 0, fr = tt - ti;
-          lr = (LUT[ti] + (LUT[ti + 1] - LUT[ti]) * fr) * g * (1 - dec * sm(30, 200, tt));
-        }
-        const v = 97 + (lr - 97) * L, sc2 = Math.pow(v / 165, 0.95), gc = gcol2(x / W);
-        const q = dxq + (y < cyq ? (cyq - y) / hT : (y - cyq) / hB);
-        let F = 1 - 0.44 * (0.08 + 0.92 * sm(0.75, 1.5, q)) * (0.55 * (1 - u) + 0.45 * (1 - sm(0, 0.4, u)));
-        F *= 1 - sm(0.74 - 0.06 * dxq, 0.98 - 0.03 * dxq, y / H);
-        D[o] = gc[0] * sc2 * gc[3]; D[o+1] = gc[1] * sc2 * gc[3]; D[o+2] = gc[2] * sc2 * gc[3]; D[o+3] = Math.round(255 * F);
-      }
-    }
-    ctx.putImageData(img, 0, 0);
-  }
-  draw();
-  new ResizeObserver(draw).observe(p);
-})();
+  <!-- ─── FLOATING BOTTOM NAVIGATION ─────────────────────────────── -->
+  <nav class="dl-nav-dock" aria-label="Navegação principal">
+    <button type="button" class="dl-nav-item active">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <span>Início</span>
+    </button>
+    <button type="button" class="dl-nav-item">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 12.5-8 8a2.119 2.119 0 1 1-3-3l8-8"/><path d="m16 16 6-6"/><path d="m8 8 6-6"/><path d="m9 7 8 8"/><path d="m21 11-8-8"/></svg>
+      <span>Lotes</span>
+    </button>
+    <button type="button" class="dl-nav-item">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+      <span>Watchlist</span>
+    </button>
+    <button type="button" class="dl-nav-item">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>
+      <span>Histórico</span>
+    </button>
+    <button type="button" class="dl-nav-item">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg>
+      <span>Calc</span>
+    </button>
+  </nav>
 
-const pw = document.getElementById('pw');
-document.getElementById('eye').addEventListener('click', () => {
-  pw.type = pw.type === 'password' ? 'text' : 'password';
-});
-let tmr;
-function showToast(msg){
-  const el = document.getElementById('toast');
-  el.textContent = msg; el.classList.add('show');
-  clearTimeout(tmr); tmr = setTimeout(() => el.classList.remove('show'), 2200);
-}
-document.getElementById('loginForm').addEventListener('submit', (e) => {
-  e.preventDefault();
-  showToast('Preview visual — tela inicial do DeLima Analytics (acesso restrito)');
-});
-</script>
+  <!-- ─── MODAL: AJUSTE DE TAXAS ─────────────────────────────────── -->
+  <div id="feeModal" class="dl-modal-backdrop" onclick="if(event.target===this) closeFeeModal()">
+    <div class="dl-modal">
+      <div class="dl-modal-head">
+        <h3 id="feeModalTitle">Ajuste de Taxas</h3>
+        <button type="button" class="dl-icon-btn" style="width:34px;height:34px" onclick="closeFeeModal()" aria-label="Fechar">✕</button>
+      </div>
+      <div class="dl-field">
+        <label>Comissão Leiloeiro (%)</label>
+        <input type="number" value="5" />
+      </div>
+      <div class="dl-field">
+        <label>Taxas Administrativas (R$)</label>
+        <input type="number" value="1200" />
+      </div>
+      <div class="dl-field">
+        <label>Estimativa Guincho / Frete (R$)</label>
+        <input type="number" value="600" />
+      </div>
+      <div class="dl-field">
+        <label>Despesa de Documentação / Despachante (R$)</label>
+        <input type="number" value="500" />
+      </div>
+      <button type="button" class="dl-save-btn" onclick="closeFeeModal()">Salvar Configurações</button>
+    </div>
+  </div>
+
+  <script>
+    document.querySelectorAll('[data-pill-group]').forEach((group) => {
+      group.addEventListener('click', (e) => {
+        const btn = e.target.closest('button');
+        if (!btn) return;
+        group.querySelectorAll('button').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+
+    function openFeeModal(houseName) {
+      document.getElementById('feeModalTitle').textContent = 'Ajuste de Taxas — ' + houseName;
+      document.getElementById('feeModal').classList.add('open');
+    }
+
+    function closeFeeModal() {
+      document.getElementById('feeModal').classList.remove('open');
+    }
+  </script>
 </body>
 </html>
