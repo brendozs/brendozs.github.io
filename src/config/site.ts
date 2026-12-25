@@ -113,12 +113,13 @@ export const siteConfig = {
       ],
       description:
         "Meu maior projeto: plataforma web (PWA) para análise de lotes automotivos alimentada pelo pipeline do SPC Scraper — com consulta FIPE, cálculo de viabilidade, Watchlist, AutoParts, Gemini AI, Web Push e relatórios PDF/Excel.",
-      pillText: "Ver arquitetura",
+      pillText: "Ver preview",
       chips: ["📊", "🤖", "🔔"],
       gradient:
         "linear-gradient(135deg, #0b141a 0%, #090d11 55%, #040507 100%)",
       accentGlow: "rgba(34, 211, 238, 0.16)",
       iconSrc: "/projects/delima/delima-icon-192.png",
+      previewHtmlSrc: "/previews/delima.html",
       terminalCommand: "$ delima-analytics --pipeline spc -> supabase -> pwa",
       pipelineSteps: [
         {
@@ -243,7 +244,7 @@ export const siteConfig = {
       stackTags: ["Node.js", "TypeScript", "Puppeteer", "Supabase", "Docker", "GH Actions"],
       description:
         "Automação técnica em TypeScript que coleta e normaliza dados públicos de lotes de veículos em 6 fontes, alimentando o Supabase consumido pelo DeLima Analytics com agendamento via GitHub Actions.",
-      pillText: "Ver arquitetura",
+      pillText: "Ver preview",
       chips: ["TS", "PUP", "SQL"],
       gradient:
         "linear-gradient(135deg, #0b1320 0%, #111827 55%, #070b12 100%)",

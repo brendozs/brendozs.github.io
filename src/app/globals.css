@@ -853,6 +853,60 @@
   font-weight: 600;
 }
 
+/* Variação DeLima Analytics (cores reais de Login.css: #030201, #e6e8a5, #cfcbf2, #9ed698) */
+.dl-card {
+  background:
+    radial-gradient(circle at 80% 18%, rgba(230, 232, 165, 0.16) 0%, transparent 46%),
+    radial-gradient(circle at 14% 12%, rgba(207, 203, 242, 0.14) 0%, transparent 44%),
+    radial-gradient(circle at 22% 94%, rgba(158, 214, 152, 0.13) 0%, transparent 44%),
+    linear-gradient(124deg, #0b0a08 0%, #050403 55%, #030201 100%);
+}
+
+.dl-card:hover {
+  border-color: rgba(230, 232, 165, 0.36);
+}
+
+.dl-pill-featured {
+  background: #e6e8a5;
+  color: #0c0b09;
+}
+
+.dl-icon-circle {
+  color: #cfcbf2;
+}
+
+.dl-wordmark {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1;
+}
+
+.dl-wordmark-main {
+  font-size: clamp(24px, min(4.8cqi, 4.4vh), 42px);
+  font-weight: 300;
+  letter-spacing: -0.025em;
+  color: #f4f1ee;
+}
+
+.dl-wordmark-sub {
+  margin-top: 3px;
+  font-family: var(--font-mono), monospace;
+  font-size: clamp(7.5px, min(1.2cqi, 1.05vh), 10px);
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  color: rgba(230, 232, 165, 0.85);
+}
+
+.dl-card:hover .dl-cta-pill {
+  background: #e6e8a5;
+  color: #0c0b09;
+}
+
+.dl-float-sub {
+  color: #e6e8a5;
+}
+
 @media (max-width: 767px) {
   .zl-stage-wrap {
     min-height: 0;

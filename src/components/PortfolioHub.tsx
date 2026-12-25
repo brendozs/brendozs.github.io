@@ -13,6 +13,7 @@ import {
 } from "@/config/site";
 import { ZapWrapCard } from "./ZapWrapCard";
 import { ZeloCard } from "./ZeloCard";
+import { DeLimaCard } from "./DeLimaCard";
 import { ProjectPreviewModal } from "./ProjectPreviewModal";
 import { ProjectStoryModal } from "./ProjectStoryModal";
 
@@ -314,7 +315,18 @@ export function PortfolioHub() {
           {/* COLUNA ESQUERDA */}
           <div className="grid min-h-0 grid-rows-[auto_auto_auto] gap-3 lg:grid-rows-[minmax(0,1.45fr)_minmax(0,1.05fr)_minmax(0,0.62fr)] lg:gap-[clamp(10px,1vw,14px)]">
             {/* A) BANNER SHOWCASE PRINCIPAL */}
-            {activeProject?.id === "zapwrap" ? (
+            {activeProject?.id === "delima-analytics" ? (
+              <DeLimaCard
+                onOpenPreview={() => setPreviewProject(activeProject)}
+                onOpenStory={() => setStoryProject(activeProject)}
+                navItems={allProjects.map((p) => ({
+                  id: p.id,
+                  name: p.name,
+                }))}
+                activeId={activeProject.id}
+                onSelect={(id) => setActiveId(id)}
+              />
+            ) : activeProject?.id === "zapwrap" ? (
               <ZapWrapCard
                 onOpenDetails={() => setPreviewProject(activeProject)}
                 onOpenStory={() => setStoryProject(activeProject)}
