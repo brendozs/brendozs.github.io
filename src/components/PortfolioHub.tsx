@@ -488,22 +488,40 @@ export function PortfolioHub() {
                     </p>
                   </div>
 
-                  <div className="flex h-24 w-24 shrink-0 items-center justify-center rounded-3xl border border-white/15 bg-gradient-to-br from-zinc-700/60 to-zinc-950/90 text-3xl font-extrabold text-white shadow-2xl">
-                    {activeProject.name.slice(0, 2).toUpperCase()}
-                  </div>
+                  {activeProject.showcase.iconSrc ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={activeProject.showcase.iconSrc}
+                      alt={`Ícone ${activeProject.name}`}
+                      className="h-24 w-24 shrink-0 rounded-3xl border border-white/15 object-cover shadow-2xl"
+                    />
+                  ) : (
+                    <div className="flex h-24 w-24 shrink-0 items-center justify-center rounded-3xl border border-white/15 bg-gradient-to-br from-zinc-700/60 to-zinc-950/90 text-3xl font-extrabold text-white shadow-2xl">
+                      {activeProject.name.slice(0, 2).toUpperCase()}
+                    </div>
+                  )}
                 </div>
 
                 <div className="relative z-10 flex items-center justify-between gap-2">
-                  <button
-                    type="button"
-                    onClick={() => setPreviewProject(activeProject)}
-                    className="rounded-full bg-gradient-to-r from-white to-zinc-300 px-4 py-1.5 text-xs font-bold text-zinc-950 shadow-md transition hover:brightness-105 cursor-pointer"
-                  >
-                    {activeShowcase.pillText} ↗
-                  </button>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setPreviewProject(activeProject)}
+                      className="rounded-full bg-gradient-to-r from-white to-zinc-300 px-4 py-1.5 text-xs font-bold text-zinc-950 shadow-md transition hover:brightness-105 cursor-pointer"
+                    >
+                      {activeShowcase.pillText} ↗
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setStoryProject(activeProject)}
+                      className="rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs font-semibold text-zinc-200 transition hover:border-white/35 hover:text-white cursor-pointer"
+                    >
+                      História
+                    </button>
+                  </div>
 
                   <span className="font-tech text-[10px] text-zinc-400">
-                    🔒 Preview interno
+                    Início {activeShowcase.startedAt}
                   </span>
                 </div>
               </section>
@@ -661,8 +679,8 @@ export function PortfolioHub() {
           {/* COLUNA DIREITA INTERNA */}
           <div className="grid min-h-0 grid-rows-[auto_auto] gap-3 lg:grid-rows-[minmax(0,1fr)_minmax(0,1.22fr)] lg:gap-[clamp(10px,1vw,14px)]">
             {/* 1. LISTA RÁPIDA DE PROJETOS */}
-            <section className="flex min-h-0 flex-col justify-between gap-2">
-              {allProjects.slice(0, 4).map((project) => {
+            <section className="flex min-h-0 flex-col justify-between gap-1.5">
+              {allProjects.slice(0, 5).map((project) => {
                 const isSelected = project.id === activeProject?.id;
                 const isTech = project.kind === "technical";
                 return (
@@ -671,10 +689,10 @@ export function PortfolioHub() {
                     type="button"
                     data-active={isSelected}
                     onClick={() => setActiveId(project.id)}
-                    className="hub-list-item flex min-h-0 flex-1 items-center justify-between gap-3 rounded-[18px] px-3 py-2 text-left cursor-pointer"
+                    className="hub-list-item flex min-h-0 flex-1 items-center justify-between gap-3 rounded-[16px] px-3 py-1.5 text-left cursor-pointer"
                   >
-                    <div className="flex min-w-0 items-center gap-3">
-                      {renderProjectIcon(project, "h-10 w-10")}
+                    <div className="flex min-w-0 items-center gap-2.5">
+                      {renderProjectIcon(project, "h-9 w-9")}
                       <div className="min-w-0">
                         <p className="m-0 truncate text-xs font-bold text-[var(--fg)] sm:text-[13px]">
                           {project.name}

@@ -96,6 +96,71 @@ export const siteConfig = {
    */
   showcaseProjects: [
     {
+      id: "delima-analytics",
+      name: "DeLima Analytics",
+      kind: "app",
+      isPrivate: true,
+      badge: "Maior Projeto · Em Produção",
+      platforms: ["PWA", "IA", "WEB"],
+      stackTags: [
+        "React 19",
+        "TypeScript",
+        "Express 5",
+        "Supabase",
+        "Gemini AI",
+        "AWS S3",
+        "Web Push",
+      ],
+      description:
+        "Meu maior projeto: plataforma web (PWA) para análise de lotes automotivos alimentada pelo pipeline do SPC Scraper — com consulta FIPE, cálculo de viabilidade, Watchlist, AutoParts, Gemini AI, Web Push e relatórios PDF/Excel.",
+      pillText: "Ver arquitetura",
+      chips: ["📊", "🤖", "🔔"],
+      gradient:
+        "linear-gradient(135deg, #0b141a 0%, #090d11 55%, #040507 100%)",
+      accentGlow: "rgba(34, 211, 238, 0.16)",
+      iconSrc: "/projects/delima/delima-icon-192.png",
+      terminalCommand: "$ delima-analytics --pipeline spc -> supabase -> pwa",
+      pipelineSteps: [
+        {
+          label: "INGESTÃO (SPC)",
+          value: "Lotes coletados pelo SPC Scraper → Supabase",
+          tone: "cyan",
+        },
+        {
+          label: "ANÁLISE & FIPE",
+          value: "Viabilidade, histórico, AutoParts e Gemini AI",
+          tone: "emerald",
+        },
+        {
+          label: "PWA & ALERTAS",
+          value: "Watchlist, Widgets, Pregões e Web Push",
+          tone: "emerald",
+        },
+        {
+          label: "BACKEND & EXPORT",
+          value: "Express 5 + AWS S3 + PDF / ExcelJS",
+          tone: "amber",
+        },
+      ],
+      status: "funciona",
+      statusLabel: "Em Produção",
+      startedAt: "25/02/2026",
+      language: "TypeScript",
+      why: "Plataforma central onde chegam e são analisados todos os dados coletados pelo SPC Scraper — reunindo consulta FIPE, viabilidade financeira, Watchlist, catálogo de peças (AutoParts), IA e relatórios completos em um PWA instalável.",
+      whyCreated:
+        "O DeLima Analytics é o meu maior projeto: nasceu para transformar os dados brutos coletados pelo SPC Scraper em uma plataforma completa de decisão e análise automotiva — com cálculo de viabilidade/FIPE, acompanhamento de pregões, Watchlist, catálogo AutoParts, alertas em tempo real via Web Push e análise assistida por IA.",
+      builtHighlights: [
+        "Integração ponta a ponta com o SPC Scraper via Supabase, centralizando histórico de veículos e lotes em tempo real.",
+        "Consulta de Tabela FIPE, cálculo de viabilidade/margem, gráficos interativos (Recharts) e análise assistida com Gemini AI.",
+        "PWA instalável com atalhos nativos (Watchlist, FIPE, AutoParts, Explorar Lotes), Widgets (Pregões de Hoje e Radar DeLima) e notificações Web Push.",
+        "Backend próprio em Express 5 com mídia em AWS S3 e exportação profissional de relatórios em PDF (jsPDF) e planilhas Excel (ExcelJS).",
+      ],
+      challenge:
+        "Orquestrar um ecossistema completo (ingestão automatizada do SPC Scraper, banco Supabase, backend Express 5, mídia em S3, IA e PWA offline-first com Web Push) mantendo a interface rápida e responsiva no celular e no desktop.",
+      nextStep:
+        "Evoluir automações de análise com IA, novos widgets de acompanhamento e refinamento contínuo de performance.",
+    },
+    {
       id: "zapwrap",
       name: "ZapWrap",
       kind: "app",
@@ -177,7 +242,7 @@ export const siteConfig = {
       platforms: ["NODE", "DOCKER", "CRON"],
       stackTags: ["Node.js", "TypeScript", "Puppeteer", "Supabase", "Docker", "GH Actions"],
       description:
-        "Automação técnica em TypeScript que coleta e normaliza dados públicos de lotes de veículos em 6 fontes, persistindo no Supabase com agendamento via GitHub Actions.",
+        "Automação técnica em TypeScript que coleta e normaliza dados públicos de lotes de veículos em 6 fontes, alimentando o Supabase consumido pelo DeLima Analytics com agendamento via GitHub Actions.",
       pillText: "Ver arquitetura",
       chips: ["TS", "PUP", "SQL"],
       gradient:

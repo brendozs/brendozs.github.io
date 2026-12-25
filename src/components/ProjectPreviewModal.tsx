@@ -447,11 +447,20 @@ export function ProjectPreviewModal({
       >
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-center gap-3">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-gradient-to-br from-zinc-700 to-zinc-950 text-xs font-bold text-white">
-              {project.kind === "technical"
-                ? "⌘"
-                : project.name.slice(0, 2).toUpperCase()}
-            </div>
+            {project.showcase.iconSrc ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={project.showcase.iconSrc}
+                alt={`Ícone ${project.name}`}
+                className="h-11 w-11 shrink-0 rounded-xl border border-white/15 object-cover shadow"
+              />
+            ) : (
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-gradient-to-br from-zinc-700 to-zinc-950 text-xs font-bold text-white">
+                {project.kind === "technical"
+                  ? "⌘"
+                  : project.name.slice(0, 2).toUpperCase()}
+              </div>
+            )}
             <div>
               <span className="font-tech text-[11px] uppercase text-[var(--muted)]">
                 {project.kind === "technical"
@@ -474,7 +483,7 @@ export function ProjectPreviewModal({
           </button>
         </div>
 
-        {project.kind === "technical" && project.showcase.pipelineSteps && (
+        {project.showcase.pipelineSteps && (
           <div className="tech-blueprint font-tech mt-4 overflow-hidden rounded-2xl border border-[var(--border-subtle)] p-4 text-white">
             <div className="mb-3 flex items-center justify-between border-b border-zinc-800 pb-2 text-[11px]">
               <span className="text-zinc-200">
