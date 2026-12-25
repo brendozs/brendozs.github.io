@@ -1,4 +1,9 @@
-export type ProjectStatus = "funciona" | "obras" | "travado" | "aposentado";
+export type ProjectStatus =
+  | "funciona"
+  | "finalizado"
+  | "obras"
+  | "travado"
+  | "aposentado";
 
 export interface RepoNote {
   status?: ProjectStatus;
@@ -49,6 +54,10 @@ export interface ShowcaseProject {
   /** Preencha apenas para repositórios públicos que você queira expor */
   publicRepoUrl?: string;
   why: string;
+  /** História pessoal: por que criei este projeto */
+  whyCreated?: string;
+  /** História pessoal: por que parei ou encerrei o projeto (opcional) */
+  whyStopped?: string;
   challenge: string;
   nextStep: string;
 }
@@ -99,10 +108,15 @@ export const siteConfig = {
       previewImageSrc: "/projects/zapwrap-portfolio-card.jpg",
       mascoteSrc: "/projects/zapwrap/mascote-clean.png",
       mascoteAlt: "Mascote do ZapWrap",
-      status: "funciona",
+      status: "finalizado",
+      statusLabel: "Finalizado · Pausado",
       startedAt: "23/12/2026",
       language: "TypeScript",
       why: "O Wrapped interativo do seu grupo ou conversa do WhatsApp: 20 perfis automáticos, trilha sonora procedural com Tone.js e Pôster PNG em alta resolução (9:16 e 1:1) em Canvas 2D — zero servidores e zero cadastro.",
+      whyCreated:
+        "Criei o ZapWrap para transformar conversas reais do WhatsApp em uma retrospectiva divertida e visual, rodando 100% no aparelho sem precisar subir nenhuma mensagem para servidor.",
+      whyStopped:
+        "O projeto chegou exatamente onde eu queria: está finalizado e funcionando 100% offline. Decidi encerrar novas atualizações por aqui para direcionar meu foco aos projetos ativos do portfólio.",
       challenge:
         "Processar arquivos .zip e .txt grandes de conversas direto no navegador do celular em menos de 1 segundo, mantendo 100% de privacidade sem backend.",
       nextStep:

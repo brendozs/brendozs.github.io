@@ -2,6 +2,7 @@
 
 interface ZapWrapCardProps {
   onOpenDetails: () => void;
+  onOpenStory: () => void;
   navItems: Array<{ id: string; name: string }>;
   activeId: string;
   onSelect: (id: string) => void;
@@ -9,6 +10,7 @@ interface ZapWrapCardProps {
 
 export function ZapWrapCard({
   onOpenDetails,
+  onOpenStory,
   navItems,
   activeId,
   onSelect,
@@ -119,11 +121,12 @@ export function ZapWrapCard({
 
             <button
               type="button"
-              onClick={onOpenDetails}
-              title="Abrir preview visual"
+              onClick={onOpenStory}
+              title="História: por que criei e por que parei"
+              aria-label="Ver história do ZapWrap"
               className="zw-details-btn"
             >
-              ↗
+              i
             </button>
           </div>
         </div>

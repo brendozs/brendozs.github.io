@@ -2,6 +2,7 @@
 
 interface ZeloCardProps {
   onOpenPreview: () => void;
+  onOpenStory: () => void;
   navItems: Array<{ id: string; name: string }>;
   activeId: string;
   onSelect: (id: string) => void;
@@ -9,6 +10,7 @@ interface ZeloCardProps {
 
 export function ZeloCard({
   onOpenPreview,
+  onOpenStory,
   navItems,
   activeId,
   onSelect,
@@ -110,7 +112,13 @@ export function ZeloCard({
                 <polyline points="7 7 17 7 17 17" />
               </svg>
             </button>
-            <span className="zl-meta-pill">PWA · IA · Neon DB</span>
+            <button
+              type="button"
+              onClick={onOpenStory}
+              className="zl-meta-pill cursor-pointer transition hover:border-white/30 hover:text-white"
+            >
+              História
+            </button>
           </div>
         </div>
 

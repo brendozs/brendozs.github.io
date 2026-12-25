@@ -45,6 +45,7 @@ export const STATUS_META: Record<
   { label: string; color: string }
 > = {
   funciona: { label: "Funciona", color: "#3fbf6f" },
+  finalizado: { label: "Finalizado · Pausado", color: "#a1a1aa" },
   obras: { label: "Em obras", color: "#e0a100" },
   travado: { label: "Travado", color: "#ff7a6b" },
   aposentado: { label: "Aposentado", color: "#8b6fe8" },

@@ -14,6 +14,7 @@ import {
 import { ZapWrapCard } from "./ZapWrapCard";
 import { ZeloCard } from "./ZeloCard";
 import { ProjectPreviewModal } from "./ProjectPreviewModal";
+import { ProjectStoryModal } from "./ProjectStoryModal";
 
 type CategoryFilter = "all" | "app" | "technical";
 
@@ -57,10 +58,11 @@ export function PortfolioHub() {
   );
   const [tilePage, setTilePage] = useState(0);
 
-  // Modais internos (Preview Visual do Projeto + Contato)
+  // Modais internos (Preview Visual do Projeto + História + Contato)
   const [previewProject, setPreviewProject] = useState<PortfolioItem | null>(
     null
   );
+  const [storyProject, setStoryProject] = useState<PortfolioItem | null>(null);
   const [showContactModal, setShowContactModal] = useState(false);
 
   useEffect(() => {
@@ -84,6 +86,7 @@ export function PortfolioHub() {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         setPreviewProject(null);
+        setStoryProject(null);
         setShowContactModal(false);
       }
     };
@@ -314,6 +317,7 @@ export function PortfolioHub() {
             {activeProject?.id === "zapwrap" ? (
               <ZapWrapCard
                 onOpenDetails={() => setPreviewProject(activeProject)}
+                onOpenStory={() => setStoryProject(activeProject)}
                 navItems={allProjects.map((p) => ({
                   id: p.id,
                   name: p.name,
@@ -324,6 +328,7 @@ export function PortfolioHub() {
             ) : activeProject?.id === "zelo-app" ? (
               <ZeloCard
                 onOpenPreview={() => setPreviewProject(activeProject)}
+                onOpenStory={() => setStoryProject(activeProject)}
                 navItems={allProjects.map((p) => ({
                   id: p.id,
                   name: p.name,
@@ -632,13 +637,22 @@ export function PortfolioHub() {
                     </span>
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={() => setPreviewProject(activeProject)}
-                    className="hub-accent-btn shrink-0 rounded-full px-3.5 py-2 text-xs font-bold shadow transition hover:scale-105 cursor-pointer"
-                  >
-                    Preview ↗
-                  </button>
+                  <div className="flex shrink-0 items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setStoryProject(activeProject)}
+                      className="rounded-full border border-[var(--border-subtle)] bg-[var(--pill-bg)] px-3 py-2 text-xs font-semibold text-[var(--fg)] transition hover:border-[var(--border-strong)] cursor-pointer"
+                    >
+                      História
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setPreviewProject(activeProject)}
+                      className="hub-accent-btn shrink-0 rounded-full px-3.5 py-2 text-xs font-bold shadow transition hover:scale-105 cursor-pointer"
+                    >
+                      Preview ↗
+                    </button>
+                  </div>
                 </div>
               )}
             </section>
@@ -807,6 +821,15 @@ export function PortfolioHub() {
           {allProjects.length}
         </div>
       </aside>
+
+      {/* MODAL DE HISTÓRIA DO PROJETO (Por que criei / Por que parei) */}
+      {storyProject && (
+        <ProjectStoryModal
+          project={storyProject}
+          onClose={() => setStoryProject(null)}
+          onOpenPreview={() => setPreviewProject(storyProject)}
+        />
+      )}
 
       {/* MODAL DE CONTATO (para visitantes) */}
       {showContactModal && (

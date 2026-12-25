@@ -190,6 +190,7 @@ export function ProjectPreviewModal({
   const [viewport, setViewport] = useState<"combined" | "desktop" | "mobile">(
     "combined"
   );
+  const [showStory, setShowStory] = useState(false);
 
   // 1. MODO TELA CHEIA COM CABEÇALHO FINO PRETO
   if (project.showcase.previewHtmlSrc) {
@@ -271,18 +272,86 @@ export function ProjectPreviewModal({
             </button>
           </div>
 
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Fechar preview"
-            className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/15 text-sm text-zinc-300 transition hover:border-white/40 hover:text-white cursor-pointer"
-          >
-            ×
-          </button>
+          <div className="flex shrink-0 items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setShowStory((prev) => !prev)}
+              className={`rounded-full border px-3 py-1 text-[11px] font-semibold transition cursor-pointer ${
+                showStory
+                  ? "border-amber-300/60 bg-amber-300/15 text-amber-200"
+                  : "border-white/15 bg-white/5 text-zinc-200 hover:border-white/35 hover:bg-white/15 hover:text-white"
+              }`}
+            >
+              História
+            </button>
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Fechar preview"
+              className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/15 text-sm text-zinc-300 transition hover:border-white/40 hover:text-white cursor-pointer"
+            >
+              ×
+            </button>
+          </div>
         </header>
 
         {/* Área do Preview Real */}
         <div className="relative flex min-h-0 flex-1 items-center justify-center overflow-hidden bg-[#0a0a0d]">
+          {/* Painel flutuante de História (Por que criei / Por que parei) sobre a preview */}
+          {showStory && (
+            <aside className="absolute top-4 left-4 z-40 w-[min(390px,calc(100vw-32px))] rounded-2xl border border-white/15 bg-[#0c0d11]/95 p-4 text-white shadow-[0_24px_60px_rgba(0,0,0,0.85)] backdrop-blur-xl">
+              <div className="flex items-center justify-between gap-2 border-b border-white/10 pb-2.5">
+                <div>
+                  <span className="font-tech text-[10px] uppercase tracking-wider text-zinc-400">
+                    História · Início {project.showcase.startedAt}
+                  </span>
+                  <h3 className="m-0 text-sm font-extrabold text-white">
+                    {project.name}
+                    {project.showcase.statusLabel
+                      ? ` — ${project.showcase.statusLabel}`
+                      : ""}
+                  </h3>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setShowStory(false)}
+                  aria-label="Fechar história"
+                  className="flex h-6 w-6 items-center justify-center rounded-full border border-white/15 text-xs text-zinc-300 hover:text-white cursor-pointer"
+                >
+                  ×
+                </button>
+              </div>
+
+              <div className="mt-3 space-y-2.5 text-xs leading-relaxed">
+                <div className="rounded-xl border border-white/10 bg-white/[0.04] p-3">
+                  <p className="font-tech m-0 text-[9.5px] uppercase tracking-wider text-zinc-400">
+                    01 · Por que criei
+                  </p>
+                  <p className="mt-1 m-0 text-zinc-100 whitespace-pre-line">
+                    {project.showcase.whyCreated || project.why}
+                  </p>
+                </div>
+
+                {project.showcase.whyStopped ? (
+                  <div className="rounded-xl border border-amber-400/25 bg-amber-400/[0.08] p-3">
+                    <p className="font-tech m-0 text-[9.5px] uppercase tracking-wider text-amber-300">
+                      02 · Por que parei
+                    </p>
+                    <p className="mt-1 m-0 text-zinc-100 whitespace-pre-line">
+                      {project.showcase.whyStopped}
+                    </p>
+                  </div>
+                ) : (
+                  <div className="rounded-xl border border-white/10 bg-white/[0.04] p-3">
+                    <p className="font-tech m-0 text-[9.5px] uppercase tracking-wider text-zinc-400">
+                      02 · Momento atual
+                    </p>
+                    <p className="mt-1 m-0 text-zinc-200">{project.nextStep}</p>
+                  </div>
+                )}
+              </div>
+            </aside>
+          )}
           {viewport === "mobile" ? (
             <div
               className="flex h-full w-full items-center justify-center p-4 sm:p-6"
