@@ -106,6 +106,7 @@ export function ProjectPreviewModal({
               key={`${project.id}-desktop`}
               src={project.showcase.previewHtmlSrc}
               title={`Tela inicial Desktop — ${project.name}`}
+              allow="autoplay"
               className="h-full w-full border-0 bg-black"
             />
           ) : (
@@ -116,6 +117,7 @@ export function ProjectPreviewModal({
                   key={`${project.id}-mobile`}
                   src={project.showcase.previewHtmlSrc}
                   title={`Tela inicial Celular — ${project.name}`}
+                  allow="autoplay"
                   className="h-full w-full border-0 bg-black"
                 />
               </div>
