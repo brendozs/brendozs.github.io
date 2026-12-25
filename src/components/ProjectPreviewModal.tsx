@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { ShowcaseProject } from "@/config/site";
 
 interface ProjectPreviewModalProps {
@@ -19,6 +19,9 @@ interface ProjectPreviewModalProps {
   onClose: () => void;
 }
 
+const IPHONE_LOGICAL_W = 390;
+const IPHONE_LOGICAL_H = 844;
+
 function RealisticPhoneMockup({
   src,
   title,
@@ -31,12 +34,35 @@ function RealisticPhoneMockup({
   iframeKey: string;
 }) {
   const isCorner = size === "corner";
+  const screenRef = useRef<HTMLDivElement | null>(null);
+  const [metrics, setMetrics] = useState({
+    scale: isCorner ? 0.62 : 0.9,
+    logicalH: IPHONE_LOGICAL_H,
+  });
+
+  useEffect(() => {
+    const el = screenRef.current;
+    if (!el) return;
+    const update = () => {
+      const w = el.clientWidth;
+      const h = el.clientHeight;
+      if (w > 0 && h > 0) {
+        const s = w / IPHONE_LOGICAL_W;
+        setMetrics({ scale: s, logicalH: Math.ceil(h / s) });
+      }
+    };
+    update();
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
   return (
     <div
       className={
         isCorner
-          ? "relative flex h-[min(540px,68dvh)] aspect-[9/19.2] max-w-[272px] items-center justify-center"
-          : "relative flex h-[min(780px,calc(100dvh-84px))] aspect-[9/19.2] max-w-[min(384px,calc(100vw-40px))] items-center justify-center"
+          ? "relative flex h-[min(560px,70dvh)] aspect-[390/844] max-w-[274px] items-center justify-center"
+          : "relative flex h-[min(800px,calc(100dvh-84px))] aspect-[390/844] max-w-[min(390px,calc(100vw-40px))] items-center justify-center"
       }
     >
       {/* Botões físicos laterais esquerda (Ação + Volume + / -) */}
@@ -92,8 +118,9 @@ function RealisticPhoneMockup({
             isCorner ? "rounded-[37px] p-[7px]" : "rounded-[46.5px] p-[9px]"
           }`}
         >
-          {/* Display ativo com cantos reais */}
+          {/* Display ativo com viewport lógica real 390x844 escalada */}
           <div
+            ref={screenRef}
             className={`relative h-full w-full overflow-hidden bg-black ring-1 ring-white/[0.06] ${
               isCorner ? "rounded-[30px]" : "rounded-[38px]"
             }`}
@@ -123,7 +150,13 @@ function RealisticPhoneMockup({
               src={src}
               title={title}
               allow="autoplay"
-              className="h-full w-full border-0 bg-black"
+              style={{
+                width: `${IPHONE_LOGICAL_W}px`,
+                height: `${metrics.logicalH}px`,
+                transform: `scale(${metrics.scale})`,
+                transformOrigin: "top left",
+              }}
+              className="block border-0 bg-black"
             />
 
             {/* Indicador Home iOS sutil */}
