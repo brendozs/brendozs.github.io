@@ -57,13 +57,20 @@ function RealisticPhoneMockup({
     return () => ro.disconnect();
   }, []);
 
+  const frameStyle = isCorner
+    ? {
+        height: "min(490px, 64dvh)",
+        width: "calc(min(490px, 64dvh) * 9 / 19.5)",
+      }
+    : {
+        height: "min(740px, calc(100dvh - 88px))",
+        width: "min(calc(min(740px, calc(100dvh - 88px)) * 9 / 19.5), calc(100vw - 40px))",
+      };
+
   return (
     <div
-      className={
-        isCorner
-          ? "relative flex h-[min(500px,64dvh)] aspect-[9/19.5] max-w-[238px] items-center justify-center"
-          : "relative flex h-[min(750px,calc(100dvh-88px))] aspect-[9/19.5] max-w-[min(346px,calc(100vw-40px))] items-center justify-center"
-      }
+      style={frameStyle}
+      className="relative flex shrink-0 items-center justify-center"
     >
       {/* Botões físicos laterais esquerda (Ação + Volume + / -) */}
       <span
@@ -156,7 +163,7 @@ function RealisticPhoneMockup({
                 transform: `scale(${metrics.scale})`,
                 transformOrigin: "top left",
               }}
-              className="block border-0 bg-black"
+              className="absolute top-0 left-0 block border-0 bg-black"
             />
 
             {/* Indicador Home iOS sutil */}
