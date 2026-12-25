@@ -313,7 +313,7 @@ export function PortfolioHub() {
         {/* CORPO PRINCIPAL EM 2 COLUNAS */}
         <div className="grid min-h-0 flex-1 grid-cols-1 gap-3 lg:grid-cols-[minmax(0,1.75fr)_minmax(0,1fr)] lg:gap-[clamp(10px,1.1vw,18px)]">
           {/* COLUNA ESQUERDA */}
-          <div className="grid min-h-0 grid-rows-[auto_auto_auto] gap-3 lg:grid-rows-[minmax(0,1.45fr)_minmax(0,1.05fr)_minmax(0,0.62fr)] lg:gap-[clamp(10px,1vw,14px)]">
+          <div className="grid min-h-0 min-w-0 grid-rows-[auto_auto_auto] gap-3 lg:grid-rows-[minmax(0,1.45fr)_minmax(0,1.05fr)_minmax(0,0.62fr)] lg:gap-[clamp(10px,1vw,14px)]">
             {/* A) BANNER SHOWCASE PRINCIPAL */}
             {activeProject?.id === "delima-analytics" ? (
               <DeLimaCard
@@ -628,7 +628,7 @@ export function PortfolioHub() {
             </section>
 
             {/* C) FAIXA INFERIOR HORIZONTAL */}
-            <section className="flex min-h-0 flex-col gap-1.5">
+            <section className="flex min-h-0 min-w-0 flex-col gap-1.5">
               <div className="flex shrink-0 items-center justify-between">
                 <h2 className="m-0 text-xs font-bold uppercase tracking-wider text-[var(--muted)]">
                   Em foco
@@ -640,16 +640,16 @@ export function PortfolioHub() {
 
               {activeProject && (
                 <div
-                  className="relative flex min-h-[68px] flex-1 items-center justify-between gap-3 overflow-hidden rounded-[20px] border border-[var(--border-subtle)] px-4 py-2.5 lg:min-h-0"
+                  className="relative flex min-h-[68px] min-w-0 flex-1 items-center justify-between gap-3 overflow-hidden rounded-[20px] border border-[var(--border-subtle)] px-4 py-2.5 lg:min-h-0"
                   style={{ background: "var(--bar-bg)" }}
                 >
-                  <div className="flex min-w-0 items-center gap-3">
+                  <div className="flex min-w-0 shrink items-center gap-3">
                     {renderProjectIcon(activeProject, "h-11 w-11")}
                     <div className="min-w-0">
                       <p className="m-0 truncate text-sm font-bold text-[var(--fg)]">
                         {activeProject.name}
                       </p>
-                      <span className="mt-0.5 inline-block rounded-full border border-[var(--border-subtle)] bg-[var(--pill-bg)] px-2.5 py-0.5 text-[10px] text-[var(--muted)]">
+                      <span className="mt-0.5 inline-block max-w-full truncate rounded-full border border-[var(--border-subtle)] bg-[var(--pill-bg)] px-2.5 py-0.5 text-[10px] text-[var(--muted)]">
                         {activeProject.kind === "technical"
                           ? "Sistema Técnico · Pipeline"
                           : "App / PWA"}{" "}
@@ -658,8 +658,8 @@ export function PortfolioHub() {
                     </div>
                   </div>
 
-                  <div className="hidden min-w-0 flex-col text-right sm:flex">
-                    <span className="text-xs font-semibold text-[var(--fg)]">
+                  <div className="hidden min-w-0 flex-1 flex-col overflow-hidden text-right sm:flex">
+                    <span className="truncate text-xs font-semibold text-[var(--fg)]">
                       {activeProject.stackTags.slice(0, 3).join(" · ")}
                     </span>
                     <span className="truncate text-[11px] text-[var(--muted)]">
@@ -689,7 +689,7 @@ export function PortfolioHub() {
           </div>
 
           {/* COLUNA DIREITA INTERNA */}
-          <div className="grid min-h-0 grid-rows-[auto_auto] gap-3 lg:grid-rows-[minmax(0,1fr)_minmax(0,1.22fr)] lg:gap-[clamp(10px,1vw,14px)]">
+          <div className="grid min-h-0 min-w-0 grid-rows-[auto_auto] gap-3 lg:grid-rows-[minmax(0,1fr)_minmax(0,1.22fr)] lg:gap-[clamp(10px,1vw,14px)]">
             {/* 1. LISTA RÁPIDA DE PROJETOS */}
             <section className="flex min-h-0 flex-col justify-between gap-1.5">
               {allProjects.slice(0, 5).map((project) => {
