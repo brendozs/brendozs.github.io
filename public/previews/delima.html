@@ -10,1441 +10,952 @@
 <style>
 html,body{margin:0;padding:0;background:#030201;color:#f4f1ee;font-family:'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 @media(max-width:959px){*{scrollbar-width:none}*::-webkit-scrollbar{display:none}}
-/* Tela de login escura, vidro canelado à di
-reita (topo no celular). Tema único escuro p
-or escolha. */
+/* Tela de login escura, vidro canelado à direita (topo no celular). Tema único escuro por escolha. */
 .dl-login-screen {
-  --accent:
- #e6e8a5;
+  --accent: #e6e8a5;
   --dl-theme-accent: var(--accent);
-
   --accent2: #cfcbf2;
   --ink: #f4f1ee;
-  --
-mut: #8a8580;
-  --font: 'Inter', -apple-syste
-m, BlinkMacSystemFont, 'Segoe UI', Roboto, sa
-ns-serif;
+  --mut: #8a8580;
+  --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   color-scheme: dark;
-  position: r
-elative;
+  position: relative;
   min-height: 100dvh;
   width: 100%;
-
   font-family: var(--font);
-  color: var(--i
-nk);
+  color: var(--ink);
   background: #030201;
-  overflow-x: hid
-den;
+  overflow-x: hidden;
   box-sizing: border-box;
-  animation: d
-l-login-fade 0.35s ease-out both;
+  animation: dl-login-fade 0.35s ease-out both;
 }
 
-@keyfram
-es dl-login-fade {
+@keyframes dl-login-fade {
   from {
     opacity: 0;
- 
- }
+  }
   to {
     opacity: 1;
   }
 }
 
-.dl-login-sc
-reen *,
+.dl-login-screen *,
 .dl-login-screen *::before,
-.dl-login
--screen *::after {
+.dl-login-screen *::after {
   box-sizing: border-box;
-
   margin: 0;
 }
 
-/* brilho leve nos cantos, se
-m container */
+/* brilho leve nos cantos, sem container */
 .dl-login-screen::before {
-  c
-ontent: "";
+  content: "";
   position: absolute;
   inset: 0;
-
   z-index: 0;
   pointer-events: none;
-  back
-ground:
-    radial-gradient(60% 45% at 0% 0%,
- rgba(207,203,242,.15), transparent 70%),
-   
- radial-gradient(55% 45% at 0% 100%, rgba(197
-,205,184,.16), transparent 70%),
-    radial-g
-radient(40% 30% at 45% 100%, rgba(230,232,165
-,.07), transparent 70%);
+  background:
+    radial-gradient(60% 45% at 0% 0%, rgba(207,203,242,.15), transparent 70%),
+    radial-gradient(55% 45% at 0% 100%, rgba(197,205,184,.16), transparent 70%),
+    radial-gradient(40% 30% at 45% 100%, rgba(230,232,165,.07), transparent 70%);
 }
 
-.dl-login-screen 
-.page {
+.dl-login-screen .page {
   position: relative;
   z-index: 1;
- 
- min-height: 100dvh;
+  min-height: 100dvh;
   display: grid;
-  grid-
-template-columns: 1fr minmax(380px, 44%);
-  g
-ap: 24px;
+  grid-template-columns: 1fr minmax(380px, 44%);
+  gap: 24px;
   padding: 22px 26px 22px 0;
 }
 
-.dl
--login-screen .left {
+.dl-login-screen .left {
   display: flex;
-  flex
--direction: column;
+  flex-direction: column;
   align-items: center;
-  
-justify-content: center;
-  padding: 32px 48px
-;
+  justify-content: center;
+  padding: 32px 48px;
 }
 
 @property --dl-light-angle {
-  syntax: '
-<angle>';
+  syntax: '<angle>';
   inherits: false;
-  initial-value:
- 135deg;
+  initial-value: 135deg;
 }
 
 .dl-login-screen .tabs {
-  positi
-on: relative;
+  position: relative;
   display: flex;
-  padding: 5px
-;
+  padding: 5px;
   border-radius: 999px;
-  background: linea
-r-gradient(180deg, rgba(255,255,255,.04), rgb
-a(255,255,255,.012));
+  background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.012));
   margin-bottom: 46px;
-
   backdrop-filter: blur(6px);
-  -webkit-backd
-rop-filter: blur(6px);
-  box-shadow: inset 0 
-1px 0 rgba(255,255,255,.04), 0 10px 30px rgba
-(0,0,0,.35);
-  transition: transform 0.25s ea
-se, filter 0.25s ease;
+  -webkit-backdrop-filter: blur(6px);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.04), 0 10px 30px rgba(0,0,0,.35);
+  transition: transform 0.25s ease, filter 0.25s ease;
 }
 
-/* borda de vidro: 
-reflexo forte nos cantos superior esquerdo e 
-inferior direito, some nos outros dois */
-.dl
--login-screen .tabs::before,
-.dl-login-screen
- .tabs span::before,
-.dl-login-screen .tabs::
-after,
+/* borda de vidro: reflexo forte nos cantos superior esquerdo e inferior direito, some nos outros dois */
+.dl-login-screen .tabs::before,
+.dl-login-screen .tabs span::before,
+.dl-login-screen .tabs::after,
 .dl-login-screen .tabs span::after {
- 
- content: "";
+  content: "";
   position: absolute;
-  inset: 
-0;
+  inset: 0;
   border-radius: inherit;
-  pointer-events
-: none;
-  -webkit-mask: linear-gradient(#000 
-0 0) content-box, linear-gradient(#000 0 0);
-
+  pointer-events: none;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
-  mask: linear
--gradient(#000 0 0) content-box, linear-gradi
-ent(#000 0 0);
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   mask-composite: exclude;
 }
 
-
 .dl-login-screen .tabs::before {
-  padding: 1
-px;
-  background: linear-gradient(to bottom r
-ight, rgba(255,255,255,.46), rgba(255,255,255
-,.08) 28%, rgba(255,255,255,0) 50%, rgba(255,
-255,255,.08) 72%, rgba(255,255,255,.4));
+  padding: 1px;
+  background: linear-gradient(to bottom right, rgba(255,255,255,.46), rgba(255,255,255,.08) 28%, rgba(255,255,255,0) 50%, rgba(255,255,255,.08) 72%, rgba(255,255,255,.4));
 }
 
-.
-dl-login-screen .tabs span::before {
-  paddin
-g: 1px;
-  background: linear-gradient(to bott
-om right, rgba(255,255,255,.4), rgba(255,255,
-255,.05) 45%, rgba(255,255,255,.2));
+.dl-login-screen .tabs span::before {
+  padding: 1px;
+  background: linear-gradient(to bottom right, rgba(255,255,255,.4), rgba(255,255,255,.05) 45%, rgba(255,255,255,.2));
 }
 
-/* Re
-flexo dinâmico de vidro nas duas bordas opos
-tas (luz vindo do canto superior esquerdo) */
-
+/* Reflexo dinâmico de vidro nas duas bordas opostas (luz vindo do canto superior esquerdo) */
 .dl-login-screen .tabs::after {
-  padding: 1
-px;
+  padding: 1px;
   z-index: 2;
-  background: linear-gradie
-nt(
+  background: linear-gradient(
     var(--dl-light-angle, 135deg),
-    rg
-ba(255, 255, 255, 0.92) 0%,
-    rgba(230, 232
-, 165, 0.85) 12%,
-    rgba(255, 255, 255, 0.5
-5) 20%,
+    rgba(255, 255, 255, 0.92) 0%,
+    rgba(230, 232, 165, 0.85) 12%,
+    rgba(255, 255, 255, 0.55) 20%,
     rgba(230, 232, 165, 0.2) 30%,
-   
- transparent 42%,
+    transparent 42%,
     transparent 58%,
-    rg
-ba(207, 203, 242, 0.2) 70%,
-    rgba(207, 203
-, 242, 0.65) 80%,
-    rgba(207, 203, 242, 0.8
-5) 90%,
+    rgba(207, 203, 242, 0.2) 70%,
+    rgba(207, 203, 242, 0.65) 80%,
+    rgba(207, 203, 242, 0.85) 90%,
     rgba(255, 255, 255, 0.92) 100%
-  
-);
+  );
   background-size: 150% 150%;
-  animation:
- dl-corner-glass-gleam 3.4s ease-in-out infin
-ite alternate;
-  filter: drop-shadow(-1px -1p
-x 1.5px rgba(230, 232, 165, 0.35))
-          
-drop-shadow(1px 1px 1.5px rgba(207, 203, 242,
- 0.3));
+  animation: dl-corner-glass-gleam 3.4s ease-in-out infinite alternate;
+  filter: drop-shadow(-1px -1px 1.5px rgba(230, 232, 165, 0.35))
+          drop-shadow(1px 1px 1.5px rgba(207, 203, 242, 0.3));
 }
 
 .dl-login-screen .tabs span {
-  po
-sition: relative;
+  position: relative;
   padding: 9px 30px;
-  bord
-er-radius: 999px;
+  border-radius: 999px;
   font-size: 12px;
-  letter
--spacing: .01em;
+  letter-spacing: .01em;
   color: var(--ink);
-  backg
-round: linear-gradient(180deg, rgba(255,255,2
-55,.11), rgba(255,255,255,.05));
-  box-shadow
-: inset 0 1px 0 rgba(255,255,255,.1), 0 2px 1
-0px rgba(0,0,0,.45);
+  background: linear-gradient(180deg, rgba(255,255,255,.11), rgba(255,255,255,.05));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.1), 0 2px 10px rgba(0,0,0,.45);
 }
 
-/* Reflexo dinâmico 
-interno fino nas bordas chanfradas opostas */
-
+/* Reflexo dinâmico interno fino nas bordas chanfradas opostas */
 .dl-login-screen .tabs span::after {
-  paddi
-ng: 1px;
+  padding: 1px;
   z-index: 2;
-  background: linear-g
-radient(
+  background: linear-gradient(
     var(--dl-light-angle, 135deg),
- 
-   rgba(255, 255, 255, 0.9) 0%,
-    rgba(230,
- 232, 165, 0.8) 14%,
-    rgba(255, 255, 255, 
-0.5) 22%,
+    rgba(255, 255, 255, 0.9) 0%,
+    rgba(230, 232, 165, 0.8) 14%,
+    rgba(255, 255, 255, 0.5) 22%,
     rgba(230, 232, 165, 0.2) 32%,
- 
-   transparent 44%,
+    transparent 44%,
     transparent 56%,
-    
-rgba(207, 203, 242, 0.2) 68%,
-    rgba(207, 2
-03, 242, 0.7) 78%,
-    rgba(207, 203, 242, 0.
-85) 88%,
+    rgba(207, 203, 242, 0.2) 68%,
+    rgba(207, 203, 242, 0.7) 78%,
+    rgba(207, 203, 242, 0.85) 88%,
     rgba(255, 255, 255, 0.9) 100%
-  
-);
+  );
   background-size: 150% 150%;
-  animation:
- dl-corner-glass-gleam 3.4s ease-in-out infin
-ite alternate;
+  animation: dl-corner-glass-gleam 3.4s ease-in-out infinite alternate;
   animation-delay: -0.35s;
-  f
-ilter: drop-shadow(-0.5px -0.5px 1.5px rgba(2
-55, 255, 255, 0.35))
-          drop-shadow(0.
-5px 0.5px 1.5px rgba(230, 232, 165, 0.3));
+  filter: drop-shadow(-0.5px -0.5px 1.5px rgba(255, 255, 255, 0.35))
+          drop-shadow(0.5px 0.5px 1.5px rgba(230, 232, 165, 0.3));
 }
-
 
 .dl-login-screen .tabs:hover::after,
-.dl-log
-in-screen .tabs:hover span::after {
-  opacity
-: 1;
-  filter: drop-shadow(-1px -1px 2.5px rg
-ba(230, 232, 165, 0.5))
-          drop-shadow
-(1px 1px 2.5px rgba(207, 203, 242, 0.45));
+.dl-login-screen .tabs:hover span::after {
+  opacity: 1;
+  filter: drop-shadow(-1px -1px 2.5px rgba(230, 232, 165, 0.5))
+          drop-shadow(1px 1px 2.5px rgba(207, 203, 242, 0.45));
 }
-
 
 @keyframes dl-corner-glass-gleam {
   0% {
-  
-  --dl-light-angle: 112deg;
-    background-po
-sition: 0% 0%;
+    --dl-light-angle: 112deg;
+    background-position: 0% 0%;
     opacity: 0.72;
-    filter:
- drop-shadow(-1px -1px 1.5px rgba(230, 232, 1
-65, 0.28))
-            drop-shadow(1px 1px 1.
-5px rgba(207, 203, 242, 0.24));
+    filter: drop-shadow(-1px -1px 1.5px rgba(230, 232, 165, 0.28))
+            drop-shadow(1px 1px 1.5px rgba(207, 203, 242, 0.24));
   }
   50% {
- 
-   --dl-light-angle: 138deg;
-    background-p
-osition: 50% 50%;
-    opacity: 0.95;
-    filt
-er: drop-shadow(-1px -1px 2px rgba(230, 232, 
-165, 0.45))
-            drop-shadow(1px 1px 2
-px rgba(207, 203, 242, 0.4));
-  }
-  100% {
-  
-  --dl-light-angle: 162deg;
-    background-po
-sition: 100% 100%;
-    opacity: 0.78;
-    fil
-ter: drop-shadow(-1px -1px 1.5px rgba(230, 23
-2, 165, 0.3))
-            drop-shadow(1px 1px
- 1.5px rgba(207, 203, 242, 0.26));
-  }
-}
-
-@ke
-yframes dl-corner-glass-gleam-mobile {
-  0% {
-
-    --dl-light-angle: 112deg;
-    background
--position: 0% 0%;
-    opacity: 0.68;
-  }
-  50
-% {
     --dl-light-angle: 138deg;
-    backgro
-und-position: 50% 50%;
-    opacity: 0.92;
+    background-position: 50% 50%;
+    opacity: 0.95;
+    filter: drop-shadow(-1px -1px 2px rgba(230, 232, 165, 0.45))
+            drop-shadow(1px 1px 2px rgba(207, 203, 242, 0.4));
   }
-
   100% {
     --dl-light-angle: 162deg;
-    b
-ackground-position: 100% 100%;
-    opacity: 0
-.74;
+    background-position: 100% 100%;
+    opacity: 0.78;
+    filter: drop-shadow(-1px -1px 1.5px rgba(230, 232, 165, 0.3))
+            drop-shadow(1px 1px 1.5px rgba(207, 203, 242, 0.26));
   }
 }
 
-@media (prefers-reduced-motion: r
-educe) {
+@keyframes dl-corner-glass-gleam-mobile {
+  0% {
+    --dl-light-angle: 112deg;
+    background-position: 0% 0%;
+    opacity: 0.68;
+  }
+  50% {
+    --dl-light-angle: 138deg;
+    background-position: 50% 50%;
+    opacity: 0.92;
+  }
+  100% {
+    --dl-light-angle: 162deg;
+    background-position: 100% 100%;
+    opacity: 0.74;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
   .dl-login-screen .tabs::after,
-  .
-dl-login-screen .tabs span::after {
-    anima
-tion: none;
+  .dl-login-screen .tabs span::after {
+    animation: none;
     opacity: 0.6;
   }
 }
 
-.dl-logi
-n-screen h1 {
+.dl-login-screen h1 {
   font-weight: 300;
-  font-size
-: 26px;
+  font-size: 26px;
   letter-spacing: -.01em;
-  margin-bo
-ttom: 34px;
+  margin-bottom: 34px;
   text-align: center;
 }
 
-.dl-logi
-n-screen form {
+.dl-login-screen form {
   width: 100%;
-  max-width: 3
-00px;
+  max-width: 300px;
 }
 
 .dl-login-screen .field {
-  position
-: relative;
-  border-bottom: 1px solid rgba(2
-55,255,255,.22);
+  position: relative;
+  border-bottom: 1px solid rgba(255,255,255,.22);
   margin-bottom: 22px;
 }
 
-.d
-l-login-screen .field input {
+.dl-login-screen .field input {
   width: 100%;
-
   background: none;
   border: 0;
-  outline: 0
-;
+  outline: 0;
   color: var(--ink);
-  font: 300 14px var(-
--font);
+  font: 300 14px var(--font);
   padding: 12px 28px 10px 0;
 }
 
-.dl-l
-ogin-screen .field input::placeholder {
-  col
-or: #7d7771;
+.dl-login-screen .field input::placeholder {
+  color: #7d7771;
 }
 
-.dl-login-screen .field input
-:-webkit-autofill,
-.dl-login-screen .field in
-put:-webkit-autofill:hover,
-.dl-login-screen 
-.field input:-webkit-autofill:focus,
-.dl-logi
-n-screen .field input:-webkit-autofill:active
- {
-  -webkit-text-fill-color: var(--ink) !imp
-ortant;
+.dl-login-screen .field input:-webkit-autofill,
+.dl-login-screen .field input:-webkit-autofill:hover,
+.dl-login-screen .field input:-webkit-autofill:focus,
+.dl-login-screen .field input:-webkit-autofill:active {
+  -webkit-text-fill-color: var(--ink) !important;
   caret-color: var(--ink) !important;
-
-  -webkit-box-shadow: 0 0 0 1000px #030201 i
-nset !important;
-  box-shadow: 0 0 0 1000px #
-030201 inset !important;
-  transition: backgr
-ound-color 999999s ease-in-out 0s, color 9999
-99s ease-in-out 0s;
-  background-color: trans
-parent !important;
+  -webkit-box-shadow: 0 0 0 1000px #030201 inset !important;
+  box-shadow: 0 0 0 1000px #030201 inset !important;
+  transition: background-color 999999s ease-in-out 0s, color 999999s ease-in-out 0s;
+  background-color: transparent !important;
 }
 
-.dl-login-screen .field
- input:autofill {
-  background-color: transpa
-rent !important;
-  color: var(--ink) !importa
-nt;
+.dl-login-screen .field input:autofill {
+  background-color: transparent !important;
+  color: var(--ink) !important;
 }
 
 .dl-login-screen .field:focus-within {
-
   border-color: var(--accent);
 }
 
-.dl-login-
-screen .eye {
+.dl-login-screen .eye {
   position: absolute;
-  right: 
-0;
+  right: 0;
   top: 10px;
   background: none;
-  border:
- 0;
+  border: 0;
   color: #bdb6af;
   cursor: pointer;
-  pa
-dding: 2px;
+  padding: 2px;
 }
 
 .dl-login-screen .rem {
-  disp
-lay: flex;
+  display: flex;
   align-items: center;
   gap: 9px;
-
   font-size: 12px;
   color: var(--mut);
-  ma
-rgin: 6px 0 28px;
+  margin: 6px 0 28px;
   cursor: pointer;
 }
 
-.dl-l
-ogin-screen .rem input {
+.dl-login-screen .rem input {
   appearance: none;
-
   -webkit-appearance: none;
   width: 15px;
-  
-height: 15px;
+  height: 15px;
   border-radius: 4px;
-  border:
- 1px solid #5a534d;
+  border: 1px solid #5a534d;
   display: grid;
-  place-
-content: center;
+  place-content: center;
   cursor: pointer;
 }
 
-.dl-lo
-gin-screen .rem input:checked {
-  background:
- #e8e3de;
+.dl-login-screen .rem input:checked {
+  background: #e8e3de;
   border-color: #e8e3de;
 }
 
-.dl-log
-in-screen .rem input:checked::after {
-  conte
-nt: "";
+.dl-login-screen .rem input:checked::after {
+  content: "";
   width: 7px;
   height: 4px;
-  border
-: 2px solid #111;
+  border: 2px solid #111;
   border-top: 0;
-  border-r
-ight: 0;
-  transform: rotate(-45deg) translat
-e(1px, -1px);
+  border-right: 0;
+  transform: rotate(-45deg) translate(1px, -1px);
 }
 
 .dl-login-screen .btn {
-  di
-splay: block;
+  display: block;
   margin: 0 auto;
   border: 0;
-
   cursor: pointer;
   color: #16170f;
-  font: 
-500 13px var(--font);
+  font: 500 13px var(--font);
   padding: 12px 38px;
- 
- border-radius: 999px;
-  background: linear-g
-radient(135deg, #c5cdb8 0%, #e6e8a5 52%, #cfc
-bf2 100%);
-  box-shadow: 0 8px 28px rgba(230,
-232,165,.2), inset 0 1px 0 rgba(255,255,255,.
-55);
+  border-radius: 999px;
+  background: linear-gradient(135deg, #c5cdb8 0%, #e6e8a5 52%, #cfcbf2 100%);
+  box-shadow: 0 8px 28px rgba(230,232,165,.2), inset 0 1px 0 rgba(255,255,255,.55);
   transition: .2s;
 }
 
-.dl-login-screen .
-btn:hover:not(:disabled) {
-  transform: trans
-lateY(-1px);
+.dl-login-screen .btn:hover:not(:disabled) {
+  transform: translateY(-1px);
   filter: brightness(1.08);
 }
 
-.
-dl-login-screen .btn:disabled {
-  opacity: 0.
-65;
+.dl-login-screen .btn:disabled {
+  opacity: 0.65;
   cursor: not-allowed;
 }
 
-.dl-login-scree
-n .btn:focus-visible,
-.dl-login-screen .eye:f
-ocus-visible {
-  outline: 2px solid var(--acc
-ent);
+.dl-login-screen .btn:focus-visible,
+.dl-login-screen .eye:focus-visible {
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 
-.dl-login-scr
-een .hint {
+.dl-login-screen .hint {
   margin-top: 34px;
-  font-size: 
-11px;
+  font-size: 11px;
   color: #6a645e;
   text-align: center;
-
   line-height: 1.5;
 }
 
-.dl-login-screen .log
-in-error-msg {
+.dl-login-screen .login-error-msg {
   color: #f87171;
-  font-size:
- 11.5px;
+  font-size: 11.5px;
   margin: -10px 0 16px;
-  text-align
-: center;
+  text-align: center;
   line-height: 1.4;
 }
 
-.dl-login-sc
-reen .login-info-msg {
+.dl-login-screen .login-info-msg {
   color: #4ade80;
-  fo
-nt-size: 11.5px;
+  font-size: 11.5px;
   margin: -10px 0 16px;
-  te
-xt-align: center;
+  text-align: center;
   line-height: 1.4;
 }
 
-/* c
-artão de vidro */
+/* cartão de vidro */
 .dl-login-screen .right {
-
   position: relative;
   border-radius: 24px;
-
   overflow: hidden;
-  padding: 30px 30px 26px
-;
+  padding: 30px 30px 26px;
   display: flex;
   flex-direction: column;
-
   align-items: center;
-  min-height: calc(100
-vh - 44px);
+  min-height: calc(100vh - 44px);
   background: #000;
-  box-shadow:
- 0 30px 80px rgba(0,0,0,.6);
+  box-shadow: 0 30px 80px rgba(0,0,0,.6);
   --px: 30px;
 }
 
-
-/* Degradê preto suave e concentrado exclus
-ivamente na região inferior (sem avançar at
-é a metade) */
-.dl-login-screen .right::afte
-r {
+/* Degradê preto suave e concentrado exclusivamente na região inferior (sem avançar até a metade) */
+.dl-login-screen .right::after {
   content: "";
   position: absolute;
-  le
-ft: 0;
+  left: 0;
   right: 0;
   bottom: 0;
-  height: 34%
-;
+  height: 34%;
   pointer-events: none;
   z-index: 1;
-  bac
-kground: linear-gradient(
+  background: linear-gradient(
     to bottom,
-    
-transparent 0%,
+    transparent 0%,
     rgba(0, 0, 0, 0.12) 28%,
-
     rgba(0, 0, 0, 0.44) 58%,
-    rgba(0, 0, 0
-, 0.82) 84%,
+    rgba(0, 0, 0, 0.82) 84%,
     #000 100%
   );
 }
 
-/* Luz sol
-ar vinda de lateral por trás das caneluras c
-omo janela esquadrilhada */
-.dl-login-screen 
-.glass-backlight {
+/* Luz solar vinda de lateral por trás das caneluras como janela esquadrilhada */
+.dl-login-screen .glass-backlight {
   position: absolute;
-  to
-p: 0;
+  top: 0;
   left: 0;
   right: 0;
   height: 100%;
-
   pointer-events: none;
   z-index: 0;
-  overf
-low: hidden;
-  /* Transição gradual e natur
-al preservando a luz e profundidade no centro
- do vidro */
-  -webkit-mask-image: linear-gra
-dient(
+  overflow: hidden;
+  /* Transição gradual e natural preservando a luz e profundidade no centro do vidro */
+  -webkit-mask-image: linear-gradient(
     to bottom,
     #000 0%,
-    #000 5
-4%,
+    #000 54%,
     rgba(0, 0, 0, 0.45) 75%,
-    transpar
-ent 94%
+    transparent 94%
   );
   mask-image: linear-gradient(
- 
-   to bottom,
+    to bottom,
     #000 0%,
     #000 54%,
-    
-rgba(0, 0, 0, 0.45) 75%,
+    rgba(0, 0, 0, 0.45) 75%,
     transparent 94%
-
   );
   background: radial-gradient(
-    circl
-e at 5% 18%,
-    rgba(238, 242, 120, 0.10) 0%
-,
+    circle at 5% 18%,
+    rgba(238, 242, 120, 0.10) 0%,
     rgba(158, 214, 152, 0.04) 38%,
-    tran
-sparent 68%
+    transparent 68%
   );
 }
 
-/* Feixes de sol volumét
-ricos da janela esquadrilhada passando de lat
-eral no vidro */
-.dl-login-screen .glass-back
-light::before {
-  content: "";
-  position: ab
-solute;
-  top: -18%;
-  left: -85%;
-  width: 2
-70%;
-  height: 120%;
-  background: repeating-
-linear-gradient(
-    56deg,
-    transparent 0
-px,
-    transparent 26px,
-    rgba(255, 246, 
-205, 0.05) 32px,
-    rgba(255, 240, 150, 0.22
-) 60px,
-    rgba(255, 252, 238, 0.36) 90px,
- 
-   rgba(238, 242, 120, 0.24) 120px,
-    rgba(
-255, 246, 205, 0.06) 144px,
-    transparent 1
-54px,
-    transparent 195px,
-    rgba(255, 24
-6, 205, 0.04) 202px,
-    rgba(255, 235, 140, 
-0.18) 228px,
-    rgba(255, 250, 230, 0.30) 25
-6px,
-    rgba(230, 232, 165, 0.22) 284px,
-   
- rgba(255, 246, 205, 0.05) 310px,
-    transpa
-rent 320px,
-    transparent 375px
-  );
-  filt
-er: blur(12px);
-  animation: dl-sunbeam-pass 
-14s cubic-bezier(0.35, 0.05, 0.35, 0.95) infi
-nite;
-  will-change: transform, opacity;
-  op
-acity: 0.78;
-}
-
-/* Reflexo cáustico lateral 
-e difusão solar da esquadria focado no vidro
- */
-.dl-login-screen .glass-backlight::after 
-{
+/* Feixes de sol volumétricos da janela esquadrilhada passando de lateral no vidro */
+.dl-login-screen .glass-backlight::before {
   content: "";
   position: absolute;
-  top:
- -15%;
+  top: -18%;
+  left: -85%;
+  width: 270%;
+  height: 120%;
+  background: repeating-linear-gradient(
+    56deg,
+    transparent 0px,
+    transparent 26px,
+    rgba(255, 246, 205, 0.05) 32px,
+    rgba(255, 240, 150, 0.22) 60px,
+    rgba(255, 252, 238, 0.36) 90px,
+    rgba(238, 242, 120, 0.24) 120px,
+    rgba(255, 246, 205, 0.06) 144px,
+    transparent 154px,
+    transparent 195px,
+    rgba(255, 246, 205, 0.04) 202px,
+    rgba(255, 235, 140, 0.18) 228px,
+    rgba(255, 250, 230, 0.30) 256px,
+    rgba(230, 232, 165, 0.22) 284px,
+    rgba(255, 246, 205, 0.05) 310px,
+    transparent 320px,
+    transparent 375px
+  );
+  filter: blur(12px);
+  animation: dl-sunbeam-pass 14s cubic-bezier(0.35, 0.05, 0.35, 0.95) infinite;
+  will-change: transform, opacity;
+  opacity: 0.78;
+}
+
+/* Reflexo cáustico lateral e difusão solar da esquadria focado no vidro */
+.dl-login-screen .glass-backlight::after {
+  content: "";
+  position: absolute;
+  top: -15%;
   left: -40%;
   width: 180%;
-  height:
- 105%;
+  height: 105%;
   background:
-    radial-gradient(elli
-pse 65% 55% at 8% 22%, rgba(255, 248, 220, 0.
-28) 0%, rgba(238, 242, 120, 0.18) 30%, rgba(1
-58, 214, 152, 0.10) 52%, transparent 75%),
-  
-  linear-gradient(
+    radial-gradient(ellipse 65% 55% at 8% 22%, rgba(255, 248, 220, 0.28) 0%, rgba(238, 242, 120, 0.18) 30%, rgba(158, 214, 152, 0.10) 52%, transparent 75%),
+    linear-gradient(
       115deg,
-      rgba(2
-55, 255, 255, 0.14) 0%,
-      rgba(255, 240, 
-160, 0.20) 18%,
-      rgba(238, 242, 120, 0.1
-2) 34%,
+      rgba(255, 255, 255, 0.14) 0%,
+      rgba(255, 240, 160, 0.20) 18%,
+      rgba(238, 242, 120, 0.12) 34%,
       transparent 58%,
-      rgba(205
-, 198, 255, 0.09) 78%,
+      rgba(205, 198, 255, 0.09) 78%,
       transparent 95%
-
     );
   filter: blur(16px);
-  animation: dl-
-sunlight-lateral-drift 14s cubic-bezier(0.35,
- 0.05, 0.35, 0.95) infinite;
-  will-change: t
-ransform, opacity;
+  animation: dl-sunlight-lateral-drift 14s cubic-bezier(0.35, 0.05, 0.35, 0.95) infinite;
+  will-change: transform, opacity;
   opacity: 0.75;
 }
 
-@keyfr
-ames dl-sunbeam-pass {
+@keyframes dl-sunbeam-pass {
   0% {
-    transform: 
-translate3d(-52%, -10%, 0) rotate(-2deg);
-   
- opacity: 0;
+    transform: translate3d(-52%, -10%, 0) rotate(-2deg);
+    opacity: 0;
   }
   14% {
     opacity: 0.85;
- 
- }
+  }
   48% {
-    transform: translate3d(0%, 0%,
- 0) rotate(0.8deg);
+    transform: translate3d(0%, 0%, 0) rotate(0.8deg);
     opacity: 1;
   }
-  80%
- {
+  80% {
     opacity: 0.78;
   }
   90% {
-    transfo
-rm: translate3d(52%, 9%, 0) rotate(2deg);
-   
- opacity: 0;
+    transform: translate3d(52%, 9%, 0) rotate(2deg);
+    opacity: 0;
   }
   100% {
-    transform: tran
-slate3d(52%, 9%, 0) rotate(2deg);
-    opacity
-: 0;
+    transform: translate3d(52%, 9%, 0) rotate(2deg);
+    opacity: 0;
   }
 }
 
-@keyframes dl-sunlight-lateral-dr
-ift {
+@keyframes dl-sunlight-lateral-drift {
   0% {
-    transform: translate3d(-32%,
- -6%, 0) scale(0.95);
+    transform: translate3d(-32%, -6%, 0) scale(0.95);
     opacity: 0;
   }
-  1
-5% {
+  15% {
     opacity: 0.72;
   }
   48% {
-    trans
-form: translate3d(4%, 2%, 0) scale(1.06);
-   
- opacity: 0.95;
+    transform: translate3d(4%, 2%, 0) scale(1.06);
+    opacity: 0.95;
   }
   80% {
-    opacity: 0.68
-;
+    opacity: 0.68;
   }
   90% {
-    transform: translate3d(36%,
- 6%, 0) scale(1.02);
+    transform: translate3d(36%, 6%, 0) scale(1.02);
     opacity: 0;
   }
-  10
-0% {
-    transform: translate3d(36%, 6%, 0) s
-cale(1.02);
+  100% {
+    transform: translate3d(36%, 6%, 0) scale(1.02);
     opacity: 0;
   }
 }
 
-@media (pr
-efers-reduced-motion: reduce) {
-  .dl-login-s
-creen .glass-backlight::before,
-  .dl-login-s
-creen .glass-backlight::after {
-    animation
-: none;
+@media (prefers-reduced-motion: reduce) {
+  .dl-login-screen .glass-backlight::before,
+  .dl-login-screen .glass-backlight::after {
+    animation: none;
     opacity: 0.8;
   }
 }
 
-.dl-login-sc
-reen .glass {
+.dl-login-screen .glass {
   position: absolute;
-  inset: 
-0;
+  inset: 0;
   pointer-events: none;
   z-index: 1;
 }
 
-.
-dl-login-screen .glass canvas {
-  position: a
-bsolute;
+.dl-login-screen .glass canvas {
+  position: absolute;
   inset: 0;
   width: 100%;
-  height:
- 100%;
+  height: 100%;
   filter: blur(0.6px);
-  pointer-event
-s: none;
+  pointer-events: none;
   mix-blend-mode: screen;
 }
 
-.dl-log
-in-screen .right > *:not(.glass):not(.glass-b
-acklight) {
+.dl-login-screen .right > *:not(.glass):not(.glass-backlight) {
   position: relative;
-  z-index: 
-2;
+  z-index: 2;
 }
 
 .dl-login-screen .sub {
-  font-size: 10
-px;
+  font-size: 10px;
   color: #dfe2d3;
   margin-top: 14px;
-  o
-pacity: .85;
+  opacity: .85;
 }
 
 .dl-login-screen .big {
-  fon
-t-weight: 200;
-  font-size: clamp(70px, 8.5vw
-, 108px);
+  font-weight: 200;
+  font-size: clamp(70px, 8.5vw, 108px);
   letter-spacing: -.04em;
-  line-he
-ight: 1;
-  margin-top: clamp(26px, 5vh, 46px)
-;
+  line-height: 1;
+  margin-top: clamp(26px, 5vh, 46px);
   white-space: nowrap;
 }
 
-.dl-login-screen 
-.cap {
+.dl-login-screen .cap {
   font-size: 9px;
   color: #aeb4a3;
-  
-text-align: center;
+  text-align: center;
   line-height: 1.4;
-  mar
-gin-top: 10px;
+  margin-top: 10px;
   letter-spacing: .01em;
 }
 
-.d
-l-login-screen .row {
+.dl-login-screen .row {
   display: grid;
-  gap:
- 10px;
+  gap: 10px;
   width: 100%;
   margin-top: 24px;
 }
 
-
 .dl-login-screen .r3 {
-  grid-template-column
-s: repeat(3, 1fr);
+  grid-template-columns: repeat(3, 1fr);
 }
 
 .dl-login-screen .r2 {
-
-  grid-template-columns: repeat(2, minmax(0, 
-130px));
+  grid-template-columns: repeat(2, minmax(0, 130px));
   justify-content: center;
-  margin-
-top: 18px;
+  margin-top: 18px;
 }
 
 .dl-login-screen .m {
-  text-al
-ign: center;
+  text-align: center;
 }
 
 .dl-login-screen .m b {
-  dis
-play: block;
+  display: block;
   font-weight: 200;
-  font-size:
- 34px;
+  font-size: 34px;
   letter-spacing: -.03em;
 }
 
-.dl-login
--screen .m small {
+.dl-login-screen .m small {
   display: block;
-  font-s
-ize: 9px;
+  font-size: 9px;
   color: #949a8b;
-  line-height: 1.
-4;
+  line-height: 1.4;
   margin-top: 6px;
 }
 
-.dl-login-screen .r2
- .m b {
+.dl-login-screen .r2 .m b {
   font-size: 30px;
   color: #d2d6c6;
-
 }
 
 .dl-login-screen .logos {
-  margin: auto c
-alc(-1 * var(--px)) 0;
+  margin: auto calc(-1 * var(--px)) 0;
   padding-top: 22px;
- 
- display: flex;
+  display: flex;
   align-items: center;
-  just
-ify-content: space-evenly;
-  width: calc(100%
- + 2 * var(--px));
+  justify-content: space-evenly;
+  width: calc(100% + 2 * var(--px));
   color: #b3a69a;
-  opacit
-y: .9;
-  -webkit-mask-image: linear-gradient(
-90deg, transparent 0, #000 50%, transparent 1
-00%);
-  mask-image: linear-gradient(90deg, tr
-ansparent 0, #000 50%, transparent 100%);
+  opacity: .9;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 50%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 50%, transparent 100%);
 }
-
 
 .dl-login-screen .logos img {
-  display: bloc
-k;
+  display: block;
   flex: none;
   height: auto;
-  width: cal
-c(var(--w) * var(--s, 1));
+  width: calc(var(--w) * var(--s, 1));
 }
 
-@media(min-widt
-h: 1001px) {
+@media(min-width: 1001px) {
   .dl-login-screen {
-    display
-: flex;
+    display: flex;
     align-items: center;
-    justify-
-content: center;
+    justify-content: center;
     padding: 24px;
-    backg
-round: #000;
+    background: #000;
   }
   .dl-login-screen::before {
-
     background:
-      radial-gradient(46% 60
-% at 0% 100%, rgba(205,215,150,.22), transpar
-ent 72%),
-      radial-gradient(40% 45% at 0%
- 100%, rgba(197,205,184,.10), transparent 70%
-),
-      radial-gradient(45% 55% at 100% 0%, 
-rgba(207,203,242,.11), transparent 70%);
+      radial-gradient(46% 60% at 0% 100%, rgba(205,215,150,.22), transparent 72%),
+      radial-gradient(40% 45% at 0% 100%, rgba(197,205,184,.10), transparent 70%),
+      radial-gradient(45% 55% at 100% 0%, rgba(207,203,242,.11), transparent 70%);
   }
-
   .dl-login-screen .page {
-    width: min(108
-0px, 100%);
+    width: min(1080px, 100%);
     min-height: min(680px, 92vh);
-
     padding: 14px;
     gap: 14px;
-    grid-t
-emplate-columns: 1fr 1.05fr;
+    grid-template-columns: 1fr 1.05fr;
   }
-  .dl-login-
-screen .right {
+  .dl-login-screen .right {
     min-height: 0;
   }
-  .dl-
-login-screen .big {
-    margin-top: clamp(16p
-x, 2.8vh, 26px);
+  .dl-login-screen .big {
+    margin-top: clamp(16px, 2.8vh, 26px);
   }
-  .dl-login-screen .cap 
-{
+  .dl-login-screen .cap {
     margin-top: 8px;
   }
-  .dl-login-screen
- .row {
+  .dl-login-screen .row {
     margin-top: 18px;
   }
-  .dl-login
--screen .r2 {
+  .dl-login-screen .r2 {
     margin-top: 14px;
   }
-  .dl
--login-screen .logos {
+  .dl-login-screen .logos {
     padding-top: 28px;
-
   }
-  .dl-login-screen .field input:-webkit-
-autofill,
-  .dl-login-screen .field input:-we
-bkit-autofill:hover,
-  .dl-login-screen .fiel
-d input:-webkit-autofill:focus,
-  .dl-login-s
-creen .field input:-webkit-autofill:active {
-
-    -webkit-box-shadow: 0 0 0 1000px #000 ins
-et !important;
-    box-shadow: 0 0 0 1000px #
-000 inset !important;
+  .dl-login-screen .field input:-webkit-autofill,
+  .dl-login-screen .field input:-webkit-autofill:hover,
+  .dl-login-screen .field input:-webkit-autofill:focus,
+  .dl-login-screen .field input:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 1000px #000 inset !important;
+    box-shadow: 0 0 0 1000px #000 inset !important;
   }
 }
 
-/* tablet: duas 
-colunas, cartão em container */
-@media(max-w
-idth: 1000px) {
+/* tablet: duas colunas, cartão em container */
+@media(max-width: 1000px) {
   .dl-login-screen .page {
-  
-  grid-template-columns: 1fr 1fr;
-    gap: 16
-px;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
     padding: 18px 18px 18px 0;
   }
-  .dl-
-login-screen .left {
+  .dl-login-screen .left {
     padding: 32px 24px;
-
   }
   .dl-login-screen .right {
-    padding: 
-26px 22px 22px;
+    padding: 26px 22px 22px;
     --px: 22px;
   }
-  .dl-log
-in-screen .big {
-    font-size: clamp(46px, 8
-.2vw, 72px);
-    margin-top: clamp(48px, 9vh,
- 90px);
+  .dl-login-screen .big {
+    font-size: clamp(46px, 8.2vw, 72px);
+    margin-top: clamp(48px, 9vh, 90px);
   }
   .dl-login-screen .logos {
-    -
--s: .85;
+    --s: .85;
   }
 }
 
 @media(max-width: 600px) {
-  
-.dl-login-screen {
+  .dl-login-screen {
     min-height: 100dvh;
-  
-  height: auto;
+    height: auto;
     overflow-x: hidden;
-    o
-verflow-y: auto;
+    overflow-y: auto;
     padding: 0;
-    backgrou
-nd: #030201;
+    background: #030201;
   }
   .dl-login-screen::before {
-
     background:
-      radial-gradient(65% 38
-% at 0% 0%, rgba(207,203,242,.12), transparen
-t 70%),
-      radial-gradient(60% 32% at 15% 
-84%, rgba(197,205,184,.08), transparent 72%);
-
+      radial-gradient(65% 38% at 0% 0%, rgba(207,203,242,.12), transparent 70%),
+      radial-gradient(60% 32% at 15% 84%, rgba(197,205,184,.08), transparent 72%);
   }
   .dl-login-screen .page {
-    min-heigh
-t: 100dvh;
+    min-height: 100dvh;
     height: auto;
-    display: fle
-x;
+    display: flex;
     flex-direction: column;
-    justify-co
-ntent: space-between;
+    justify-content: space-between;
     gap: 14px;
-    padd
-ing: 0 14px calc(18px + env(safe-area-inset-b
-ottom, 0px));
+    padding: 0 14px calc(18px + env(safe-area-inset-bottom, 0px));
   }
-  /* vidro solto no topo: s
-em caixa, de ponta a ponta, descendo para o p
-reto */
+  /* vidro solto no topo: sem caixa, de ponta a ponta, descendo para o preto */
   .dl-login-screen .right {
-    order
-: -1;
+    order: -1;
     flex: 1 1 auto;
     min-height: 0;
-
     margin: 0 -14px;
-    padding: calc(34px +
- env(safe-area-inset-top, 0px)) 16px 14px;
-  
-  border-radius: 0;
+    padding: calc(34px + env(safe-area-inset-top, 0px)) 16px 14px;
+    border-radius: 0;
     box-shadow: none;
-   
- background: none;
+    background: none;
     --px: 16px;
   }
-  .dl-
-login-screen .right::after {
+  .dl-login-screen .right::after {
     height: 32%;
-
     background: linear-gradient(
-      to bo
-ttom,
+      to bottom,
       transparent 0%,
-      rgba(3, 2, 
-1, 0.16) 30%,
+      rgba(3, 2, 1, 0.16) 30%,
       rgba(3, 2, 1, 0.52) 62%,
-
       rgba(3, 2, 1, 0.88) 86%,
-      #030201 
-100%
+      #030201 100%
     );
   }
   .dl-login-screen .brand {
- 
-   text-shadow: 0 1px 12px rgba(0, 0, 0, 0.45
-);
+    text-shadow: 0 1px 12px rgba(0, 0, 0, 0.45);
   }
   .dl-login-screen .sub {
-    margin-t
-op: 8px;
+    margin-top: 8px;
   }
   .dl-login-screen .big {
-    fo
-nt-size: clamp(46px, 8.2vh, 64px);
-    margin
--top: clamp(22px, 4.2vh, 42px);
-    padding-t
-op: 0;
+    font-size: clamp(46px, 8.2vh, 64px);
+    margin-top: clamp(22px, 4.2vh, 42px);
+    padding-top: 0;
   }
   .dl-login-screen .cap {
-    marg
-in-top: 8px;
+    margin-top: 8px;
   }
   .dl-login-screen .row {
-  
-  margin-top: clamp(14px, 2.8vh, 26px);
+    margin-top: clamp(14px, 2.8vh, 26px);
   }
- 
- .dl-login-screen .r2 {
+  .dl-login-screen .r2 {
     display: none;
-  
-}
+  }
   .dl-login-screen .m b {
-    font-size: cl
-amp(22px, 3.8vh, 28px);
+    font-size: clamp(22px, 3.8vh, 28px);
   }
-  .dl-login-scree
-n .logos {
+  .dl-login-screen .logos {
     display: none;
   }
-  .dl-login
--screen .left {
+  .dl-login-screen .left {
     flex: 0 0 auto;
-    justi
-fy-content: flex-start;
-    padding: 0 6px 4p
-x;
+    justify-content: flex-start;
+    padding: 0 6px 4px;
   }
   .dl-login-screen .tabs {
-    display
-: flex;
+    display: flex;
     align-self: center;
-    margin-bo
-ttom: 14px;
+    margin-bottom: 14px;
     padding: 3.5px;
   }
-  .dl-log
-in-screen .tabs::before,
-  .dl-login-screen .
-tabs::after,
-  .dl-login-screen .tabs span::b
-efore,
+  .dl-login-screen .tabs::before,
+  .dl-login-screen .tabs::after,
+  .dl-login-screen .tabs span::before,
   .dl-login-screen .tabs span::after {
-
     padding: 0.55px;
   }
-  .dl-login-screen 
-.tabs::after,
-  .dl-login-screen .tabs span::
-after {
+  .dl-login-screen .tabs::after,
+  .dl-login-screen .tabs span::after {
     filter: none;
-    animation-name:
- dl-corner-glass-gleam-mobile;
+    animation-name: dl-corner-glass-gleam-mobile;
   }
-  .dl-logi
-n-screen .tabs span {
+  .dl-login-screen .tabs span {
     padding: 7px 24px;
-
     font-size: 11px;
-    letter-spacing: .02e
-m;
+    letter-spacing: .02em;
   }
   .dl-login-screen h1 {
-    font-size:
- 22px;
+    font-size: 22px;
     margin-bottom: 14px;
   }
-  .dl-log
-in-screen form {
+  .dl-login-screen form {
     max-width: none;
   }
-  .
-dl-login-screen .field {
-    margin-bottom: 1
-2px;
+  .dl-login-screen .field {
+    margin-bottom: 12px;
   }
   .dl-login-screen .field input {
-  
-  padding: 10px 28px 8px 0;
+    padding: 10px 28px 8px 0;
   }
-  .dl-login-s
-creen .rem {
+  .dl-login-screen .rem {
     margin: 2px 0 14px;
   }
-  .d
-l-login-screen .hint {
+  .dl-login-screen .hint {
     margin-top: 12px;
-
     font-size: 10px;
   }
 }
 
-@media(max-width:
- 600px) and (max-height: 720px) {
-  .dl-login
--screen .right {
-    padding-top: calc(22px +
- env(safe-area-inset-top, 0px));
+@media(max-width: 600px) and (max-height: 720px) {
+  .dl-login-screen .right {
+    padding-top: calc(22px + env(safe-area-inset-top, 0px));
   }
-  .dl-lo
-gin-screen .big {
-    font-size: clamp(40px, 
-7.2vh, 54px);
+  .dl-login-screen .big {
+    font-size: clamp(40px, 7.2vh, 54px);
     margin-top: 16px;
   }
-  .dl
--login-screen .row {
+  .dl-login-screen .row {
     margin-top: 12px;
-  
-}
+  }
   .dl-login-screen .cap,
-  .dl-login-screen
- .hint {
+  .dl-login-screen .hint {
     display: none;
   }
-  .dl-login-s
-creen .logos {
+  .dl-login-screen .logos {
     padding-top: 8px;
   }
-  .d
-l-login-screen .tabs {
-    margin-bottom: 8px
-;
+  .dl-login-screen .tabs {
+    margin-bottom: 8px;
     padding: 2.5px;
   }
-  .dl-login-screen 
-.tabs span {
+  .dl-login-screen .tabs span {
     padding: 5px 18px;
-    font-
-size: 10.5px;
+    font-size: 10.5px;
   }
 }
 
-@media(min-width: 1400px
-) {
+@media(min-width: 1400px) {
   .dl-login-screen .page {
-    min-height
-: min(710px, 86vh);
+    min-height: min(710px, 86vh);
   }
-  .dl-login-screen .b
-ig {
+  .dl-login-screen .big {
     margin-top: clamp(12px, 2vh, 20px);
-
   }
   .dl-login-screen .row {
-    margin-top:
- 16px;
+    margin-top: 16px;
   }
   .dl-login-screen .r2 {
-    margi
-n-top: 12px;
+    margin-top: 12px;
   }
   .dl-login-screen .logos {
-
     padding-top: 36px;
     --s: .8;
   }
 }
-@me
-dia(min-width: 1600px) {
-  .dl-login-screen .
-page {
+@media(min-width: 1600px) {
+  .dl-login-screen .page {
     min-height: min(730px, 85vh);
   }
-
   .dl-login-screen .big {
-    margin-top: 16p
-x;
+    margin-top: 16px;
   }
   .dl-login-screen .logos {
-    paddin
-g-top: 44px;
+    padding-top: 44px;
     --s: .68;
   }
 }
-@media(min-w
-idth: 1900px) {
+@media(min-width: 1900px) {
   .dl-login-screen .page {
-  
-  min-height: min(760px, 84vh);
+    min-height: min(760px, 84vh);
   }
-  .dl-log
-in-screen .big {
+  .dl-login-screen .big {
     margin-top: 14px;
   }
-  
-.dl-login-screen .logos {
-    padding-top: 52
-px;
+  .dl-login-screen .logos {
+    padding-top: 52px;
     --s: .6;
   }
 }
-@media(min-width: 2300
-px) {
+@media(min-width: 2300px) {
   .dl-login-screen .page {
-    min-heig
-ht: min(790px, 82vh);
+    min-height: min(790px, 82vh);
   }
-  .dl-login-screen 
-.logos {
+  .dl-login-screen .logos {
     padding-top: 60px;
     --s: .5;
-
   }
 }
-
-
 
 .dl-brand-wrap{display:inline-flex;flex-direction:column;align-items:center;user-select:none}
 .dl-brand-name{font-size:24px;font-weight:300;letter-spacing:-0.02em;color:#f4f1ee;line-height:1}
