@@ -28,7 +28,10 @@ export function ProjectStoryModal({
 }: ProjectStoryModalProps) {
   const meta = STATUS_META[project.status];
   const whyCreated = project.showcase.whyCreated || project.why;
+  const builtHighlights = project.showcase.builtHighlights;
   const whyStopped = project.showcase.whyStopped;
+  const stoppedPoints = project.showcase.stoppedPoints;
+  const stoppedTitle = project.showcase.stoppedTitle || "Por que parei";
 
   return (
     <div
@@ -39,11 +42,11 @@ export function ProjectStoryModal({
       onClick={onClose}
     >
       <div
-        className="hub-modal !w-[min(94vw,600px)]"
+        className="hub-modal flex max-h-[88dvh] !w-[min(94vw,680px)] flex-col overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Cabeçalho */}
-        <div className="flex items-start justify-between gap-3">
+        {/* Cabeçalho fixo */}
+        <div className="flex shrink-0 items-start justify-between gap-3 pb-3 border-b border-[var(--border-subtle)]">
           <div className="flex items-center gap-3">
             {project.showcase.iconSrc ? (
               // eslint-disable-next-line @next/next/no-img-element
@@ -74,7 +77,7 @@ export function ProjectStoryModal({
                 </span>
               </div>
               <h2 className="mt-1 m-0 text-xl font-extrabold text-[var(--fg)]">
-                {project.name}
+                {project.name} — Resumo do Projeto
               </h2>
             </div>
           </div>
@@ -89,61 +92,88 @@ export function ProjectStoryModal({
           </button>
         </div>
 
-        {/* Blocos editoriais: Por que criei / Por que parei */}
-        <div className="mt-4 space-y-3">
+        {/* Corpo com rolagem suave */}
+        <div className="mt-3.5 min-h-0 flex-1 space-y-3 overflow-y-auto pr-1">
+          {/* 01 · Por que criei */}
           <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--pill-bg)] p-4">
             <p className="font-tech m-0 text-[10px] font-semibold uppercase tracking-wider text-[var(--muted)]">
-              01 · Por que criei
+              01 · Por que eu criei
             </p>
-            <p className="mt-1.5 m-0 text-sm leading-relaxed text-[var(--fg)] whitespace-pre-line">
+            <p className="mt-1.5 m-0 text-[13.5px] leading-relaxed text-[var(--fg)] whitespace-pre-line">
               {whyCreated}
             </p>
           </div>
 
-          {whyStopped ? (
+          {/* 02 · O que foi construído (quando preenchido) */}
+          {builtHighlights && builtHighlights.length > 0 && (
+            <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--pill-bg)] p-4">
+              <p className="font-tech m-0 text-[10px] font-semibold uppercase tracking-wider text-[var(--muted)]">
+                02 · O que foi construído
+              </p>
+              <ul className="mt-2 m-0 list-none space-y-1.5 p-0 text-[13px] leading-relaxed text-[var(--fg-soft)]">
+                {builtHighlights.map((item, idx) => (
+                  <li key={idx} className="flex items-start gap-2">
+                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-zinc-400" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {/* 03 · Por que parei / Limitações reais (ou Momento atual) */}
+          {whyStopped || (stoppedPoints && stoppedPoints.length > 0) ? (
             <div className="rounded-2xl border border-amber-400/25 bg-amber-400/[0.06] p-4">
-              <p className="font-tech m-0 text-[10px] font-semibold uppercase tracking-wider text-amber-300/90">
-                02 · Por que parei
+              <p className="font-tech m-0 text-[10px] font-semibold uppercase tracking-wider text-amber-300/95">
+                {builtHighlights ? "03" : "02"} · {stoppedTitle}
               </p>
-              <p className="mt-1.5 m-0 text-sm leading-relaxed text-[var(--fg)] whitespace-pre-line">
-                {whyStopped}
-              </p>
+              {whyStopped && (
+                <p className="mt-1.5 m-0 text-[13px] leading-relaxed text-[var(--fg)] whitespace-pre-line">
+                  {whyStopped}
+                </p>
+              )}
+              {stoppedPoints && stoppedPoints.length > 0 && (
+                <ul className="mt-3 m-0 list-none space-y-2.5 p-0 text-[12.5px] leading-relaxed text-[var(--fg-soft)]">
+                  {stoppedPoints.map((pt, idx) => (
+                    <li
+                      key={idx}
+                      className="rounded-xl border border-amber-300/15 bg-black/25 px-3 py-2"
+                    >
+                      <strong className="font-semibold text-[var(--fg)]">
+                        {pt.title}:
+                      </strong>{" "}
+                      {pt.detail}
+                    </li>
+                  ))}
+                </ul>
+              )}
             </div>
           ) : (
             <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--pill-bg)] p-4">
               <p className="font-tech m-0 text-[10px] font-semibold uppercase tracking-wider text-[var(--muted)]">
-                02 · Momento atual
+                {builtHighlights ? "03" : "02"} · Momento atual
               </p>
-              <p className="mt-1.5 m-0 text-sm leading-relaxed text-[var(--fg-soft)]">
+              <p className="mt-1.5 m-0 text-[13.5px] leading-relaxed text-[var(--fg-soft)]">
                 {project.nextStep}
               </p>
             </div>
           )}
 
-          <div className="rounded-2xl border border-[var(--border-subtle)] bg-transparent p-3.5">
-            <p className="font-tech m-0 text-[10px] uppercase tracking-wider text-[var(--muted)]">
-              Desafio técnico
-            </p>
-            <p className="mt-1 m-0 text-xs leading-relaxed text-[var(--fg-soft)]">
-              {project.challenge}
-            </p>
+          {/* Stack */}
+          <div className="flex flex-wrap gap-1.5 pt-1">
+            {project.stackTags.map((tag) => (
+              <span
+                key={tag}
+                className="font-tech rounded-full border border-[var(--border-subtle)] bg-[var(--pill-bg)] px-2.5 py-0.5 text-[10.5px] text-[var(--fg-soft)]"
+              >
+                {tag}
+              </span>
+            ))}
           </div>
         </div>
 
-        {/* Stack */}
-        <div className="mt-3.5 flex flex-wrap gap-1.5">
-          {project.stackTags.map((tag) => (
-            <span
-              key={tag}
-              className="font-tech rounded-full border border-[var(--border-subtle)] bg-[var(--pill-bg)] px-2.5 py-0.5 text-[10.5px] text-[var(--fg-soft)]"
-            >
-              {tag}
-            </span>
-          ))}
-        </div>
-
-        {/* Rodapé */}
-        <div className="mt-5 flex items-center justify-between gap-2 border-t border-[var(--border-subtle)] pt-3.5">
+        {/* Rodapé fixo */}
+        <div className="mt-4 flex shrink-0 items-center justify-between gap-2 border-t border-[var(--border-subtle)] pt-3">
           <span className="font-tech text-[11px] text-[var(--muted)]">
             Diário do projeto · {project.language}
           </span>

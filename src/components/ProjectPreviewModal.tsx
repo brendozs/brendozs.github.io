@@ -297,13 +297,13 @@ export function ProjectPreviewModal({
 
         {/* Área do Preview Real */}
         <div className="relative flex min-h-0 flex-1 items-center justify-center overflow-hidden bg-[#0a0a0d]">
-          {/* Painel flutuante de História (Por que criei / Por que parei) sobre a preview */}
+          {/* Painel flutuante de História (Por que criei / O que foi construído / Por que parei) sobre a preview */}
           {showStory && (
-            <aside className="absolute top-4 left-4 z-40 w-[min(390px,calc(100vw-32px))] rounded-2xl border border-white/15 bg-[#0c0d11]/95 p-4 text-white shadow-[0_24px_60px_rgba(0,0,0,0.85)] backdrop-blur-xl">
-              <div className="flex items-center justify-between gap-2 border-b border-white/10 pb-2.5">
+            <aside className="absolute top-4 left-4 z-40 flex max-h-[calc(100%-32px)] w-[min(430px,calc(100vw-32px))] flex-col overflow-hidden rounded-2xl border border-white/15 bg-[#0c0d11]/95 p-4 text-white shadow-[0_24px_60px_rgba(0,0,0,0.85)] backdrop-blur-xl">
+              <div className="flex shrink-0 items-center justify-between gap-2 border-b border-white/10 pb-2.5">
                 <div>
                   <span className="font-tech text-[10px] uppercase tracking-wider text-zinc-400">
-                    História · Início {project.showcase.startedAt}
+                    Resumo · Início {project.showcase.startedAt}
                   </span>
                   <h3 className="m-0 text-sm font-extrabold text-white">
                     {project.name}
@@ -316,30 +316,68 @@ export function ProjectPreviewModal({
                   type="button"
                   onClick={() => setShowStory(false)}
                   aria-label="Fechar história"
-                  className="flex h-6 w-6 items-center justify-center rounded-full border border-white/15 text-xs text-zinc-300 hover:text-white cursor-pointer"
+                  className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-white/15 text-xs text-zinc-300 hover:text-white cursor-pointer"
                 >
                   ×
                 </button>
               </div>
 
-              <div className="mt-3 space-y-2.5 text-xs leading-relaxed">
+              <div className="mt-3 min-h-0 flex-1 space-y-2.5 overflow-y-auto pr-1 text-xs leading-relaxed">
                 <div className="rounded-xl border border-white/10 bg-white/[0.04] p-3">
                   <p className="font-tech m-0 text-[9.5px] uppercase tracking-wider text-zinc-400">
-                    01 · Por que criei
+                    01 · Por que eu criei
                   </p>
                   <p className="mt-1 m-0 text-zinc-100 whitespace-pre-line">
                     {project.showcase.whyCreated || project.why}
                   </p>
                 </div>
 
-                {project.showcase.whyStopped ? (
+                {project.showcase.builtHighlights &&
+                  project.showcase.builtHighlights.length > 0 && (
+                    <div className="rounded-xl border border-white/10 bg-white/[0.04] p-3">
+                      <p className="font-tech m-0 text-[9.5px] uppercase tracking-wider text-zinc-400">
+                        02 · O que foi construído
+                      </p>
+                      <ul className="mt-1.5 m-0 list-none space-y-1 p-0 text-[11.5px] text-zinc-200">
+                        {project.showcase.builtHighlights.map((item, idx) => (
+                          <li key={idx} className="flex items-start gap-2">
+                            <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-zinc-400" />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+
+                {project.showcase.whyStopped ||
+                (project.showcase.stoppedPoints &&
+                  project.showcase.stoppedPoints.length > 0) ? (
                   <div className="rounded-xl border border-amber-400/25 bg-amber-400/[0.08] p-3">
                     <p className="font-tech m-0 text-[9.5px] uppercase tracking-wider text-amber-300">
-                      02 · Por que parei
+                      {project.showcase.builtHighlights ? "03" : "02"} ·{" "}
+                      {project.showcase.stoppedTitle || "Por que parei"}
                     </p>
-                    <p className="mt-1 m-0 text-zinc-100 whitespace-pre-line">
-                      {project.showcase.whyStopped}
-                    </p>
+                    {project.showcase.whyStopped && (
+                      <p className="mt-1 m-0 text-zinc-100 whitespace-pre-line">
+                        {project.showcase.whyStopped}
+                      </p>
+                    )}
+                    {project.showcase.stoppedPoints &&
+                      project.showcase.stoppedPoints.length > 0 && (
+                        <ul className="mt-2 m-0 list-none space-y-1.5 p-0 text-[11px] text-zinc-200">
+                          {project.showcase.stoppedPoints.map((pt, idx) => (
+                            <li
+                              key={idx}
+                              className="rounded-lg border border-amber-300/15 bg-black/30 px-2.5 py-1.5"
+                            >
+                              <strong className="text-white">
+                                {pt.title}:
+                              </strong>{" "}
+                              {pt.detail}
+                            </li>
+                          ))}
+                        </ul>
+                      )}
                   </div>
                 ) : (
                   <div className="rounded-xl border border-white/10 bg-white/[0.04] p-3">

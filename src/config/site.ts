@@ -56,8 +56,14 @@ export interface ShowcaseProject {
   why: string;
   /** História pessoal: por que criei este projeto */
   whyCreated?: string;
+  /** Lista do que foi construído no projeto */
+  builtHighlights?: string[];
   /** História pessoal: por que parei ou encerrei o projeto (opcional) */
   whyStopped?: string;
+  /** Título opcional da seção de parada/limitações */
+  stoppedTitle?: string;
+  /** Lista estruturada de motivos/limitações que levaram à pausa */
+  stoppedPoints?: Array<{ title: string; detail: string }>;
   challenge: string;
   nextStep: string;
 }
@@ -114,9 +120,49 @@ export const siteConfig = {
       language: "TypeScript",
       why: "O Wrapped interativo do seu grupo ou conversa do WhatsApp: 20 perfis automáticos, trilha sonora procedural com Tone.js e Pôster PNG em alta resolução (9:16 e 1:1) em Canvas 2D — zero servidores e zero cadastro.",
       whyCreated:
-        "Criei o ZapWrap para transformar conversas reais do WhatsApp em uma retrospectiva divertida e visual, rodando 100% no aparelho sem precisar subir nenhuma mensagem para servidor.",
+        "O ZapWrap nasceu de forma bem espontânea: eu estava com tempo livre e decidi tirar do papel a primeira ideia que veio à mente — criar uma experiência no estilo Spotify Wrapped para conversas do WhatsApp, rodando com custo zero de infraestrutura e privacidade total. O usuário importa o histórico exportado (.txt ou .zip) e todo o processamento acontece 100% no próprio aparelho (PWA estático), sem backend e sem enviar mensagens para nenhum servidor.",
+      builtHighlights: [
+        "Parser local de exportações do WhatsApp (Android e iOS, com ou sem mídia).",
+        "Classificação automática de perfil da conversa/grupo (casal, paquera, família, rapaziada, negócios/clientes, igreja, rivais, games, estudos, etc.).",
+        "Entrega interativa em 8 slides estilo Stories com paletas dinâmicas, ilustrações exclusivas do mascote, trilha sonora procedural no navegador (Tone.js) e exportação em PNG (9:16 e 1:1).",
+        "Painel extra com Quiz \"Quem disse isso?!\", Raio-X (horários, heatmap, esforço vs. vácuo), Cápsula do Tempo e Busca Turbinada.",
+      ],
+      stoppedTitle:
+        "Por que parei · Limitações reais por ser um PWA 100% local (custo zero)",
       whyStopped:
-        "O projeto chegou exatamente onde eu queria: está finalizado e funcionando 100% offline. Decidi encerrar novas atualizações por aqui para direcionar meu foco aos projetos ativos do portfólio.",
+        "O projeto funciona e está finalizado, mas decidi encerrar novas evoluções ao esbarrar nas barreiras naturais de um PWA estático sem backend:",
+      stoppedPoints: [
+        {
+          title: "Sem integração direta com o WhatsApp",
+          detail:
+            "Um PWA não consegue ler conversas direto do app nem abrir a tela exata de exportação automaticamente — o usuário precisa exportar o arquivo manualmente e subir no site.",
+        },
+        {
+          title: "Sem exportação confiável de vídeo animado (MP4/Reels) com música",
+          detail:
+            "Navegadores móveis (especialmente iOS/Safari) impõem fortes limitações para gravar canvas animado + áudio sincronizado no cliente, travando o compartilhável final em imagens PNG estáticas.",
+        },
+        {
+          title: "Trilha sonora sem músicas reais",
+          detail:
+            "Sem backend, licenciamento ou biblioteca de áudio hospedada, a música precisa ser sintetizada em tempo real no navegador, o que não entrega o mesmo impacto de uma faixa comercial.",
+        },
+        {
+          title: "Inteligência sem IA na nuvem (LLM)",
+          detail:
+            "Rodando 100% offline/local, a leitura do \"clima\" da conversa depende de regras e palavras-chave — não entende sarcasmo profundo, contexto complexo, nem transcreve áudios ou analisa o conteúdo das fotos.",
+        },
+        {
+          title: "Limite de memória no navegador (.zip com mídia)",
+          detail:
+            "Arquivos grandes com muitas fotos/vídeos estouram facilmente a RAM do Safari no celular, obrigando a limitar o processamento de mídia.",
+        },
+        {
+          title: "Compartilhamento nativo restrito",
+          detail:
+            "No iPhone (PWA), não dá para jogar o resultado direto nos Stories do Instagram ou Status do WhatsApp com um clique — depende de baixar a imagem ou usar a folha padrão de compartilhamento.",
+        },
+      ],
       challenge:
         "Processar arquivos .zip e .txt grandes de conversas direto no navegador do celular em menos de 1 segundo, mantendo 100% de privacidade sem backend.",
       nextStep:
