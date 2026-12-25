@@ -10,12 +10,16 @@
 <style>
 :root{--red:#ee3b12;--yel:#ffc52e;--ink:#17120f;--cream:#fffdf8;--green:#1f9d55;--line:3px solid var(--ink);--drop:0 5px 0 var(--ink)}
 *{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%;background:var(--yel)}
 body{background:var(--yel);color:var(--ink);font:15px/1.45 "Inter",system-ui,sans-serif;overflow-x:hidden;min-height:100vh;min-height:100dvh}
-h1,h2,h3,.dela,.btn{font-family:"Dela Gothic One",system-ui,sans-serif;font-weight:400;line-height:1.08}
-button,summary,a.btn{cursor:pointer;font:inherit;color:inherit}
+/* Oculta dica de instalação no celular igual ao original */
+@media(max-width:959px){#installTip{display:none!important}}
+h1,h2,h3,.dela,.btn,.tab{font-family:"Dela Gothic One",system-ui,sans-serif;font-weight:400;line-height:1.08}
+button,select,input{font:inherit;color:inherit}
+button,select,summary,a.btn{cursor:pointer}
 .app{max-width:1040px;margin:0 auto;background:var(--yel);min-height:100vh;min-height:100dvh;position:relative;overflow:hidden}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:12px 20px;border:var(--line);border-radius:40px;background:var(--cream);box-shadow:var(--drop);font-size:15px;text-decoration:none;color:var(--ink);text-align:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:50px;padding:12px 20px;border:var(--line);border-radius:40px;background:var(--cream);box-shadow:var(--drop);font-size:15px;text-decoration:none;color:var(--ink);text-align:center}
 .btn:active{translate:0 4px;box-shadow:0 1px 0 var(--ink)}
 .btn.dark{background:var(--ink);color:var(--cream);box-shadow:0 5px 0 #0004}
 .btn.red{background:var(--red);color:var(--cream)}
@@ -28,10 +32,13 @@ button,summary,a.btn{cursor:pointer;font:inherit;color:inherit}
 .mascot{display:block;aspect-ratio:320/370;overflow:visible}
 .float{animation:float 3.2s ease-in-out infinite}
 @keyframes float{50%{translate:0 -10px}}
+.crowd{display:block;width:100%;height:100%}
 .logo{display:flex;align-items:center;gap:9px;font:23px "Dela Gothic One",system-ui}
-.logo svg{width:48px;height:48px;overflow:visible;flex:none}
-.safe{padding-top:16px}
-@media(max-width:440px){.safe{padding-top:36px}}
+.logo svg{width:52px;height:52px;overflow:visible;flex:none}
+.safe{padding-top:calc(14px + env(safe-area-inset-top))}
+@media(max-width:440px){.safe{padding-top:38px}}
+
+/* Dancinha do mascote */
 .m-body{transform-origin:0 130px;animation:m-body 1.2s ease-in-out infinite}
 .m-armL{transform-origin:-42px 34px;animation:m-armL .6s ease-in-out infinite alternate}
 .m-armR{transform-origin:48px 0;animation:m-armR .6s ease-in-out infinite alternate}
@@ -58,52 +65,95 @@ button,summary,a.btn{cursor:pointer;font:inherit;color:inherit}
 .stage .mascot{cursor:pointer}
 .mascot.spin{animation:spin .8s cubic-bezier(.3,1.5,.5,1)}
 @keyframes spin{40%{translate:0 -40px}to{rotate:1turn}}
-.ic{width:1.45em;height:1.45em;flex:none;vertical-align:-.35em;overflow:visible}
-#home{background:var(--yel);min-height:inherit;display:flex;flex-direction:column;padding-bottom:28px}
+
+/* Turma do rodapé */
+.mon{animation:mon 1.6s ease-in-out infinite;cursor:pointer}
+.blink{transform-origin:0 -12px;animation:blink 4s infinite}
+.chomp{transform-origin:0 14px;animation:chomp 1.6s ease-in-out infinite}
+@keyframes mon{0%,60%,100%{transform:translateY(0) rotate(0)}20%{transform:translateY(-16px) rotate(-6deg)}40%{transform:translateY(2px) rotate(4deg)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+@keyframes chomp{20%{transform:scale(1.12,1.35)}40%{transform:scale(1,.8)}}
+
+.ic{width:1.6em;height:1.6em;flex:none;vertical-align:-.45em;overflow:visible}
+
+/* Início */
+#home{background:var(--yel);min-height:inherit;display:flex;flex-direction:column}
 .homebar{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;padding-left:18px;padding-right:18px}
 .hero{display:grid;gap:22px;padding:22px 18px 0}
-.hero h1{font-size:clamp(34px,9.5vw,58px);text-align:center}
-.hero h1 em{font-style:normal;color:var(--cream);-webkit-text-stroke:6px var(--ink);paint-order:stroke fill;display:block}
+.hero h1{font-size:clamp(36px,10.5vw,62px);text-align:center}
+.hero h1 em{font-style:normal;color:var(--cream);-webkit-text-stroke:7px var(--ink);paint-order:stroke fill;display:block}
 .hero .sub{text-align:center;font-weight:700;max-width:40ch;margin:12px auto 0}
 .chips{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-top:12px}
-.stage{position:relative;height:260px;display:grid;place-items:center;margin-top:10px}
-.stage .big{position:absolute;font:84px/.92 "Dela Gothic One",system-ui;color:var(--red);text-align:center}
-.stage .mascot{position:relative;width:190px}
-.stack{display:grid;gap:12px}
+.stage{position:relative;height:290px;display:grid;place-items:center}
+.stage .big{position:absolute;font:92px/.92 "Dela Gothic One",system-ui;color:var(--red);text-align:center}
+.stage .mascot{position:relative;width:205px}
+.stack{display:grid;gap:13px}
 .drop{display:grid;gap:13px;text-align:center;border-style:dashed}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.two .btn{padding-inline:8px;font-size:13px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.two .btn{padding-inline:8px;font-size:13.5px}
 details{border:var(--line);border-radius:18px;background:var(--cream);overflow:hidden}
-summary{min-height:50px;display:flex;align-items:center;justify-content:space-between;padding:10px 16px;font-weight:800;list-style:none}
+summary{min-height:52px;display:flex;align-items:center;justify-content:space-between;padding:10px 16px;font-weight:800;list-style:none}
 summary::after{content:"+";font:22px "Dela Gothic One"}
 details[open] summary::after{content:"–"}
-details ol{list-style:none;counter-reset:s;padding:0 16px 14px;display:grid;gap:10px}
-details li{counter-increment:s;display:flex;gap:10px;align-items:center;font-size:13.5px}
-details li::before{content:counter(s);flex:none;width:28px;height:28px;border-radius:50%;background:var(--red);color:var(--cream);display:grid;place-items:center;font:12px "Dela Gothic One";border:2px solid var(--ink)}
-.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:var(--cream);padding:10px 16px;border-radius:999px;font-size:12.5px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s ease;z-index:30;white-space:nowrap}
+details ol{list-style:none;counter-reset:s;padding:0 16px 8px;display:grid;gap:10px}
+details li{counter-increment:s;display:flex;gap:10px;align-items:center}
+details li::before{content:counter(s);flex:none;width:30px;height:30px;border-radius:50%;background:var(--red);color:var(--cream);display:grid;place-items:center;font:13px "Dela Gothic One";border:2px solid var(--ink)}
+details .btn{margin:8px 16px 18px;width:calc(100% - 32px)}
+.herocrowd{height:190px;margin-top:auto;padding-top:0}
+.toast{position:fixed;left:50%;bottom:20px;translate:-50% 0;background:var(--ink);color:var(--cream);border:2px solid var(--cream);border-radius:30px;padding:11px 20px;font-weight:700;z-index:40;width:max-content;max-width:90vw;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s}
 .toast.show{opacity:1}
+
+/* Celular: rola normal, sem barra de rolagem aparecendo */
+@media(max-width:959px),(pointer:coarse){*{scrollbar-width:none}*::-webkit-scrollbar{display:none}}
+
 @media(min-width:840px){
-  .homebar{padding-left:40px;padding-right:40px;padding-top:22px}
   .hero{grid-template-columns:1.05fr .95fr;align-items:start;padding:26px 40px 0}
   .hero h1,.hero .sub{text-align:left;margin-left:0}
   .chips{justify-content:flex-start}
-  .stage{height:310px}
+  .stage{height:330px}
+}
+
+/* Desktop 960px+: fiel ao original (100dvh, zero scroll, turma no rodapé) */
+@media(min-width:960px){
+  html,body{height:100%;overflow:hidden;background:var(--yel)}
+  .app{max-width:none;height:100vh;height:100dvh;max-height:100dvh;display:flex;flex-direction:column;overflow:hidden;background:var(--yel);position:relative}
+  #home{flex:1;min-height:0;overflow:hidden}
+  .homebar{padding:14px max(36px,calc(50% - 590px)) 0;flex:none;min-height:66px;align-items:center}
+  .homebar .logo{font-size:clamp(20px,2.5vh,24px)}
+  .homebar .logo svg{width:clamp(42px,5.2vh,52px);height:clamp(42px,5.2vh,52px)}
+  .hero{flex:1;min-height:0;width:100%;max-width:1240px;margin:auto;padding:clamp(8px,1.5vh,18px) 40px;grid-template-columns:1.08fr .92fr;gap:clamp(32px,4.5vw,64px);align-items:center;align-content:center}
+  .hero h1{font-size:clamp(34px,min(4.7vw,6.6vh),66px)}
+  .hero .sub{margin-top:clamp(6px,1vh,12px);font-size:clamp(14px,1.7vh,16px)}
+  .chips{margin-top:clamp(8px,1.2vh,14px);gap:7px}
+  .chips .pill{padding:5px 13px;font-size:12.5px}
+  .stage{height:clamp(150px,26vh,280px);margin-top:clamp(6px,1.2vh,14px)}
+  .stage .big{font-size:clamp(64px,10vh,94px)}
+  .stage .mascot{height:clamp(144px,25vh,270px);width:auto}
+  .stage .key{width:46px;height:42px;font-size:16px}
+  .hero>.stack{max-width:470px;width:100%;justify-self:end;gap:10px;overflow:visible}
+  .hero .drop{padding:clamp(14px,2vh,20px);gap:clamp(9px,1.2vh,13px)}
+  .hero .btn{min-height:clamp(44px,5.4vh,50px);padding:10px 18px;font-size:14.5px}
+  .hero summary{min-height:44px;padding:8px 16px;font-size:14px}
+  .hero details ol{padding:0 14px 6px;gap:6px;font-size:13px}
+  .hero details .btn{margin:4px 14px 12px;width:calc(100% - 28px);min-height:40px;font-size:13px}
+  .herocrowd{height:clamp(100px,16.5vh,170px);flex:none;margin-top:0}
 }
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-<symbol id="raio" viewBox="-160 -175 320 370" overflow="visible"><g stroke="#17120f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"><g class="m-shadow"><ellipse cx="0" cy="184" rx="90" ry="9" fill="#17120f" opacity=".18" stroke="none"/></g><path d="M-18 46Q-62 92-40 142M16 68q30 34 26 74" fill="none" stroke-width="12"/><g class="m-footL"><g transform="translate(-40 152) scale(-1 1)"><path d="M-16-14h26q4 12 24 14 12 3 10 18h-60z" fill="#ee3b12"/><path d="M-18 16h64v10q0 6-7 6h-50q-7 0-7-6z" fill="#fffdf8"/><path d="M22 2q14 2 20 14H18z" fill="#fffdf8"/><path d="M-4-6l14 6M-7 2l14 6" stroke="#fffdf8" stroke-width="4"/><path d="M-8 24h46" stroke-width="3"/></g></g><g class="m-footR"><g transform="translate(44 152) scale(1 1)"><path d="M-16-14h26q4 12 24 14 12 3 10 18h-60z" fill="#ee3b12"/><path d="M-18 16h64v10q0 6-7 6h-50q-7 0-7-6z" fill="#fffdf8"/><path d="M22 2q14 2 20 14H18z" fill="#fffdf8"/><path d="M-4-6l14 6M-7 2l14 6" stroke="#fffdf8" stroke-width="4"/><path d="M-8 24h46" stroke-width="3"/></g></g><g class="m-body"><g class="m-armL"><path d="M-42 34q-60 22-62-30" fill="none" stroke-width="11"/><g transform="translate(-106 -8) rotate(-15) scale(-1 1)"><path d="M-12 10q-16-8-8-22 4-5 8 2-4-20 5-21t8 17q0-20 9-18t6 20q5-13 12-8t-4 22q-4 18-18 19t-18-11z" fill="#fffdf8"/><path d="M-14 12q14 10 30 0l4 10q-18 12-38 0z" fill="#ee3b12"/></g></g><g class="m-armR"><path d="M48 0q54 22 64-40" fill="none" stroke-width="11"/><g transform="translate(116 -58) rotate(20) scale(1 1)"><path d="M-12 10q-16-8-8-22 4-5 8 2-4-20 5-21t8 17q0-20 9-18t6 20q5-13 12-8t-4 22q-4 18-18 19t-18-11z" fill="#fffdf8"/><path d="M-14 12q14 10 30 0l4 10q-18 12-38 0z" fill="#ee3b12"/></g></g><path d="M20-130L-70 14h52L-34 130 74-30H18l40-100z" fill="#fffdf8" stroke="#fffdf8" stroke-width="28"/><path d="M20-130L-70 14h52L-34 130 74-30H18l40-100z" fill="#ffc52e" stroke-width="8"/><path d="M54-124L12-30h56L-26 108-12 8 4 6l-6-8h14z" fill="#f29a1f" stroke="none"/><path d="M20-130L-70 14h52L-34 130 74-30H18l40-100z" fill="none" stroke-width="8"/><path d="M20-118L-44-2M-20 52l-8 46" fill="none" stroke="#fffdf8" stroke-width="7"/><g class="m-cap"><path d="M10-122q2-40 40-40t30 42q-34-10-70-2z" fill="#ee3b12"/><path d="M70-124q30-6 44 12-24 6-42 0z" fill="#ee3b12"/><circle cx="46" cy="-163" r="6" fill="#fffdf8"/><path d="M30-150q14-8 30-2" fill="none" stroke="#fffdf8" stroke-width="5"/></g><g class="m-brow"><path d="M-48-40q14-14 34-4M10-48q20-14 36 0" fill="none" stroke-width="7"/></g><g class="m-shades"><path d="M-52-28h46l-4 22q-4 14-20 14t-19-14zM4-32h46l-3 22q-4 14-20 14T9-10z" fill="#17120f"/><path d="M-8-22q6-6 14-2M-52-26l-14-6M50-30l14-8" fill="none"/><path d="M-42-18l12-4M-38-7l22-9M14-22l12-4M18-11l22-9" stroke="#fffdf8" stroke-width="4"/></g><g class="m-mouth"><path d="M-30 20q32 10 58-8-2 40-30 42t-28-34z" fill="#17120f"/><path d="M-24 23q26 6 46-6l-3 10q-20 10-40 4z" fill="#fffdf8" stroke="none"/><path d="M-14 46q10-14 30-6-14 18-30 6z" fill="#ee3b12" stroke="none"/></g><circle cx="-42" cy="16" r="7" fill="#ee3b12" stroke="none"/><circle cx="42" cy="4" r="7" fill="#ee3b12" stroke="none"/></g><g class="m-lines"><path d="M-112-112l18 16M-134-70h22M104 60l26 10M96 96l16 18M-98 70l-22 14" fill="none" stroke-width="7"/></g><g class="m-stars"><path d="M-80-150l6 14 14 6-14 6-6 14-6-14-14-6 14-6zM128 0l5 11 11 5-11 5-5 11-5-11-11-5 11-5z" fill="#fffdf8" stroke-width="4"/></g></g></symbol>
+<symbol id="raio" viewBox="-160 -175 320 370" overflow="visible"><g stroke="#17120f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"><g class="m-shadow"><ellipse cx="0" cy="184" rx="90" ry="9" fill="#17120f" opacity=".18" stroke="none"/></g><path d="M-18 46Q-62 92-40 142M16 68q30 34 26 74" fill="none" stroke-width="12"/><g class="m-footL"><g transform="translate(-40 152) scale(-1 1)"><path d="M-16-14h26q4 12 24 14 12 3 10 18h-60z" fill="#ee3b12"/><path d="M-18 16h64v10q0 6-7 6h-50q-7 0-7-6z" fill="#fffdf8"/><path d="M22 2q14 2 20 14H18z" fill="#fffdf8"/><path d="M-4-6l14 6M-7 2l14 6" stroke="#fffdf8" stroke-width="4"/><path d="M-8 24h46" stroke-width="3"/></g></g><g class="m-footR"><g transform="translate(44 152) scale(1 1)"><path d="M-16-14h26q4 12 24 14 12 3 10 18h-60z" fill="#ee3b12"/><path d="M-18 16h64v10q0 6-7 6h-50q-7 0-7-6z" fill="#fffdf8"/><path d="M22 2q14 2 20 14H18z" fill="#fffdf8"/><path d="M-4-6l14 6M-7 2l14 6" stroke="#fffdf8" stroke-width="4"/><path d="M-8 24h46" stroke-width="3"/></g></g><g class="m-body"><g class="m-armL"><path d="M-42 34q-60 22-62-30" fill="none" stroke-width="11"/><g transform="translate(-106 -8) rotate(-15) scale(-1 1)"><path d="M-12 10q-16-8-8-22 4-5 8 2-4-20 5-21t8 17q0-20 9-18t6 20q5-13 12-8t-4 22q-4 18-18 19t-18-11z" fill="#fffdf8"/><path d="M-14 12q14 10 30 0l4 10q-18 12-38 0z" fill="#ee3b12"/></g></g><g class="m-armR"><path d="M48 0q54 22 64-40" fill="none" stroke-width="11"/><g transform="translate(116 -58) rotate(20) scale(1 1)"><path d="M-12 10q-16-8-8-22 4-5 8 2-4-20 5-21t8 17q0-20 9-18t6 20q5-13 12-8t-4 22q-4 18-18 19t-18-11z" fill="#fffdf8"/><path d="M-14 12q14 10 30 0l4 10q-18 12-38 0z" fill="#ee3b12"/></g></g><path d="M20-130L-70 14h52L-34 130 74-30H18l40-100z" fill="#fffdf8" stroke="#fffdf8" stroke-width="28"/><path d="M20-130L-70 14h52L-34 130 74-30H18l40-100z" fill="#ffc52e" stroke-width="8"/><path d="M54-124L12-30h56L-26 108-12 8 4 6l-6-8h14z" fill="#f29a1f" stroke="none"/><path d="M20-130L-70 14h52L-34 130 74-30H18l40-100z" fill="none" stroke-width="8"/><path d="M20-118L-44-2M-20 52l-8 46" fill="none" stroke="#fffdf8" stroke-width="7"/><g fill="#17120f" stroke="none" opacity=".35"><circle cx="30" cy="30" r="3"/><circle cx="18" cy="42" r="3"/><circle cx="6" cy="56" r="3"/><circle cx="18" cy="24" r="3"/><circle cx="6" cy="40" r="3"/><circle cx="-4" cy="70" r="2.5"/></g><g class="m-cap"><path d="M10-122q2-40 40-40t30 42q-34-10-70-2z" fill="#ee3b12"/><path d="M70-124q30-6 44 12-24 6-42 0z" fill="#ee3b12"/><circle cx="46" cy="-163" r="6" fill="#fffdf8"/><path d="M30-150q14-8 30-2" fill="none" stroke="#fffdf8" stroke-width="5"/></g><g class="m-brow"><path d="M-48-40q14-14 34-4M10-48q20-14 36 0" fill="none" stroke-width="7"/></g><g class="m-shades"><path d="M-52-28h46l-4 22q-4 14-20 14t-19-14zM4-32h46l-3 22q-4 14-20 14T9-10z" fill="#17120f"/><path d="M-8-22q6-6 14-2M-52-26l-14-6M50-30l14-8" fill="none"/><path d="M-42-18l12-4M-38-7l22-9M14-22l12-4M18-11l22-9" stroke="#fffdf8" stroke-width="4"/></g><g class="m-mouth"><path d="M-30 20q32 10 58-8-2 40-30 42t-28-34z" fill="#17120f"/><path d="M-24 23q26 6 46-6l-3 10q-20 10-40 4z" fill="#fffdf8" stroke="none"/><path d="M-14 46q10-14 30-6-14 18-30 6z" fill="#ee3b12" stroke="none"/></g><circle cx="-42" cy="16" r="7" fill="#ee3b12" stroke="none"/><circle cx="42" cy="4" r="7" fill="#ee3b12" stroke="none"/></g><g class="m-lines"><path d="M-112-112l18 16M-134-70h22M104 60l26 10M96 96l16 18M-98 70l-22 14" fill="none" stroke-width="7"/></g><g class="m-stars"><path d="M-80-150l6 14 14 6-14 6-6 14-6-14-14-6 14-6zM128 0l5 11 11 5-11 5-5 11-5-11-11-5 11-5z" fill="#fffdf8" stroke-width="4"/></g></g></symbol>
 <symbol id="d-lock" viewBox="0 0 48 48" overflow="visible"><g stroke-linejoin="round" stroke-linecap="round"><path d="M15 22v-7a9 9 0 0 1 18 0v7" fill="none" stroke="#17120f" stroke-width="5"/><path d="M9 21h30v20q0 4-4 4H13q-4 0-4-4z" fill="#ffc52e" stroke="#17120f" stroke-width="3"/><circle cx="19" cy="31" r="2.4" fill="#17120f"/><circle cx="29" cy="31" r="2.4" fill="#17120f"/><path d="M20 35q4 4.8 8 0" fill="none" stroke="#17120f" stroke-width="2.6"/></g></symbol>
 <symbol id="d-clip" viewBox="0 0 48 48" overflow="visible"><g stroke-linejoin="round" stroke-linecap="round"><path d="M10 5h20l9 9v29H10z" fill="#fffdf8" stroke="#17120f" stroke-width="3"/><path d="M30 5v9h9z" fill="#ffc52e" stroke="#17120f" stroke-width="2.5"/><circle cx="19" cy="25" r="2.4" fill="#17120f"/><circle cx="29" cy="25" r="2.4" fill="#17120f"/><path d="M19 31q5 6 10 0" fill="none" stroke="#17120f" stroke-width="2.6"/></g></symbol>
-<symbol id="d-fire" viewBox="0 0 48 48" overflow="visible"><g stroke-linejoin="round" stroke-linecap="round"><path d="M24 3q3 9 10 15l3-6q7 9 7 18 0 15-20 15T4 30q0-9 8-16l3 7q9-7 9-18z" fill="#ee3b12" stroke="#17120f" stroke-width="3"/><path d="M24 22q11 9 10 15-2 7-10 7t-10-7q0-6 10-15z" fill="#ffc52e" stroke="#17120f" stroke-width="2.5"/></g></symbol>
-<symbol id="d-heart" viewBox="0 0 48 48" overflow="visible"><g stroke-linejoin="round" stroke-linecap="round"><path d="M24 43C10 34 4 26 4 17a10 10 0 0 1 20-3 10 10 0 0 1 20 3c0 9-6 17-20 26z" fill="#ee3b12" stroke="#17120f" stroke-width="3"/><circle cx="17.5" cy="21" r="2.4" fill="#17120f"/><circle cx="30.5" cy="21" r="2.4" fill="#17120f"/></g></symbol>
-<symbol id="d-spark" viewBox="0 0 48 48" overflow="visible"><g stroke-linejoin="round" stroke-linecap="round"><path d="M20 4l5 14 14 6-14 6-5 14-5-14-13-6 13-6z" fill="#ffc52e" stroke="#17120f" stroke-width="3"/></g></symbol>
-<symbol id="d-game" viewBox="0 0 48 48" overflow="visible"><g stroke-linejoin="round" stroke-linecap="round"><path d="M13 13h22q9 0 10 12l1 9q0 8-7 8-5 0-8-7H17q-3 7-8 7-7 0-7-8l1-9q1-12 10-12z" fill="#ffc52e" stroke="#17120f" stroke-width="3"/></g></symbol>
-<symbol id="d-chart" viewBox="0 0 48 48" overflow="visible"><g stroke-linejoin="round" stroke-linecap="round"><path d="M5 27h10v17H5z" fill="#ffc52e" stroke="#17120f" stroke-width="3"/><path d="M19 6h10v38H19z" fill="#ee3b12" stroke="#17120f" stroke-width="3"/><path d="M33 18h10v26H33z" fill="#fffdf8" stroke="#17120f" stroke-width="3"/></g></symbol>
-<symbol id="d-hour" viewBox="0 0 48 48" overflow="visible"><g stroke-linejoin="round" stroke-linecap="round"><path d="M11 6h26q0 12-9 18 9 6 9 18H11q0-12 9-18-9-6-9-18z" fill="#fffdf8" stroke="#17120f" stroke-width="3"/><path d="M8 5h32M8 43h32" fill="none" stroke="#17120f" stroke-width="5"/></g></symbol>
-<symbol id="d-lens" viewBox="0 0 48 48" overflow="visible"><g stroke-linejoin="round" stroke-linecap="round"><path d="M31 31l12 12" fill="none" stroke="#17120f" stroke-width="8"/><circle cx="20" cy="20" r="15" fill="#fffdf8" stroke="#17120f" stroke-width="4"/></g></symbol>
-<symbol id="logo" viewBox="0 0 100 100"><clipPath id="logoclip"><rect width="100" height="100" rx="23"/></clipPath><g clip-path="url(#logoclip)"><rect width="100" height="100" fill="#ee3b12"/><svg x="0" y="0" width="100" height="100" viewBox="-108 -184 252 252"><g stroke="#17120f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"><path d="M20-130L-70 14h52L-34 130 74-30H18l40-100z" fill="#fffdf8" stroke="#fffdf8" stroke-width="28"/><path d="M20-130L-70 14h52L-34 130 74-30H18l40-100z" fill="#ffc52e" stroke-width="8"/><path d="M10-122q2-40 40-40t30 42q-34-10-70-2z" fill="#ee3b12"/><path d="M-52-28h46l-4 22q-4 14-20 14t-19-14zM4-32h46l-3 22q-4 14-20 14T9-10z" fill="#17120f"/><path d="M-30 20q32 10 58-8-2 40-30 42t-28-34z" fill="#17120f"/></g></svg></g></symbol>
+<symbol id="d-fire" viewBox="0 0 48 48" overflow="visible"><g stroke-linejoin="round" stroke-linecap="round"><path d="M24 3q3 9 10 15l3-6q7 9 7 18 0 15-20 15T4 30q0-9 8-16l3 7q9-7 9-18z" fill="#ee3b12" stroke="#17120f" stroke-width="3"/><path d="M24 22q11 9 10 15-2 7-10 7t-10-7q0-6 10-15z" fill="#ffc52e" stroke="#17120f" stroke-width="2.5"/><circle cx="20" cy="33" r="2.4" fill="#17120f"/><circle cx="28" cy="33" r="2.4" fill="#17120f"/><path d="M20.5 37q3.5 4.2 7 0" fill="none" stroke="#17120f" stroke-width="2.6"/></g></symbol>
+<symbol id="d-heart" viewBox="0 0 48 48" overflow="visible"><g stroke-linejoin="round" stroke-linecap="round"><path d="M24 43C10 34 4 26 4 17a10 10 0 0 1 20-3 10 10 0 0 1 20 3c0 9-6 17-20 26z" fill="#ee3b12" stroke="#17120f" stroke-width="3"/><circle cx="17.5" cy="21" r="2.4" fill="#17120f"/><circle cx="30.5" cy="21" r="2.4" fill="#17120f"/><path d="M18 26q6 9 12 0z" fill="#fffdf8" stroke="#17120f" stroke-width="2"/></g></symbol>
+<symbol id="d-spark" viewBox="0 0 48 48" overflow="visible"><g stroke-linejoin="round" stroke-linecap="round"><path d="M20 4l5 14 14 6-14 6-5 14-5-14-13-6 13-6z" fill="#ffc52e" stroke="#17120f" stroke-width="3"/><path d="M38 3l2 6 6 2-6 3-2 6-3-6-5-3 5-2z" fill="#fffdf8" stroke="#17120f" stroke-width="2.5"/></g></symbol>
+<symbol id="d-game" viewBox="0 0 48 48" overflow="visible"><g stroke-linejoin="round" stroke-linecap="round"><path d="M13 13h22q9 0 10 12l1 9q0 8-7 8-5 0-8-7H17q-3 7-8 7-7 0-7-8l1-9q1-12 10-12z" fill="#ffc52e" stroke="#17120f" stroke-width="3"/><path d="M14 21v10M9 26h10" fill="none" stroke="#17120f" stroke-width="3"/><circle cx="32" cy="23" r="3" fill="#ee3b12"/><circle cx="38" cy="28" r="3" fill="#17120f"/></g></symbol>
+<symbol id="d-chart" viewBox="0 0 48 48" overflow="visible"><g stroke-linejoin="round" stroke-linecap="round"><path d="M5 27h10v17H5z" fill="#ffc52e" stroke="#17120f" stroke-width="3"/><path d="M19 6h10v38H19z" fill="#ee3b12" stroke="#17120f" stroke-width="3"/><path d="M33 18h10v26H33z" fill="#fffdf8" stroke="#17120f" stroke-width="3"/><circle cx="22" cy="17" r="2.4" fill="#17120f"/><circle cx="26" cy="17" r="2.4" fill="#17120f"/></g></symbol>
+<symbol id="d-hour" viewBox="0 0 48 48" overflow="visible"><g stroke-linejoin="round" stroke-linecap="round"><path d="M11 6h26q0 12-9 18 9 6 9 18H11q0-12 9-18-9-6-9-18z" fill="#fffdf8" stroke="#17120f" stroke-width="3"/><path d="M17 13h14q-2 6-7 9-5-3-7-9zM16 40q2-8 8-9 6 1 8 9z" fill="#ffc52e" stroke="#17120f" stroke-width="2"/><path d="M8 5h32M8 43h32" fill="none" stroke="#17120f" stroke-width="5"/></g></symbol>
+<symbol id="d-lens" viewBox="0 0 48 48" overflow="visible"><g stroke-linejoin="round" stroke-linecap="round"><path d="M31 31l12 12" fill="none" stroke="#17120f" stroke-width="8"/><circle cx="20" cy="20" r="15" fill="#fffdf8" stroke="#17120f" stroke-width="4"/><circle cx="15" cy="18" r="2.4" fill="#17120f"/><circle cx="25" cy="18" r="2.4" fill="#17120f"/><path d="M15 24q5 6 10 0" fill="none" stroke="#17120f" stroke-width="2.6"/></g></symbol>
+<symbol id="d-go" viewBox="0 0 48 48" overflow="visible"><g stroke-linejoin="round" stroke-linecap="round"><path d="M10 24h26M26 14l10 10-10 10" fill="none" stroke="currentColor" stroke-width="5"/></g></symbol>
+<symbol id="logo" viewBox="0 0 100 100"><clipPath id="logoclip"><rect width="100" height="100" rx="23"/></clipPath><g clip-path="url(#logoclip)"><rect width="100" height="100" fill="#ee3b12"/><svg x="0" y="0" width="100" height="100" viewBox="-108 -184 252 252"><g stroke="#17120f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"><path d="M20-130L-70 14h52L-34 130 74-30H18l40-100z" fill="#fffdf8" stroke="#fffdf8" stroke-width="28"/><path d="M20-130L-70 14h52L-34 130 74-30H18l40-100z" fill="#ffc52e" stroke-width="8"/><path d="M54-124L12-30h56L-26 108-12 8 4 6l-6-8h14z" fill="#f29a1f" stroke="none"/><path d="M20-130L-70 14h52L-34 130 74-30H18l40-100z" fill="none" stroke-width="8"/><path d="M10-122q2-40 40-40t30 42q-34-10-70-2z" fill="#ee3b12"/><path d="M70-124q30-6 44 12-24 6-42 0z" fill="#ee3b12"/><circle cx="46" cy="-163" r="6" fill="#fffdf8"/><path d="M-52-28h46l-4 22q-4 14-20 14t-19-14zM4-32h46l-3 22q-4 14-20 14T9-10z" fill="#17120f"/><path d="M-30 20q32 10 58-8-2 40-30 42t-28-34z" fill="#17120f"/><path d="M-24 23q26 6 46-6l-3 10q-20 10-40 4z" fill="#fffdf8" stroke="none"/><path d="M-14 46q10-14 30-6-14 18-30 6z" fill="#ee3b12" stroke="none"/><circle cx="-42" cy="16" r="7" fill="#ee3b12" stroke="none"/><circle cx="42" cy="4" r="7" fill="#ee3b12" stroke="none"/></g></svg></g></symbol>
 </svg>
 
 <main class="app">
@@ -133,7 +183,7 @@ details li::before{content:counter(s);flex:none;width:28px;height:28px;border-ra
         </div>
       </div>
       <div class="stack">
-        <div class="card drop">
+        <div class="card drop" id="dropzone">
           <span class="kicker">Comece aqui</span>
           <button type="button" class="btn red full" onclick="toast('Preview visual — tela inicial real do ZapWrap')">
             <svg class="ic" aria-hidden="true"><use href="#d-clip"/></svg> Escolher arquivo
@@ -148,51 +198,111 @@ details li::before{content:counter(s);flex:none;width:28px;height:28px;border-ra
             </button>
           </div>
         </div>
-        <details>
+        <details id="installTip">
           <summary>Como instalar no celular e privacidade</summary>
           <ol>
             <li><b>100% no seu aparelho:</b> tudo roda localmente no navegador e suas mensagens nunca saem do celular</li>
-            <li><b>No iPhone (Safari):</b> toque em Compartilhar e em Adicionar à Tela de Início</li>
-            <li><b>No Android (Chrome):</b> toque nos três pontinhos e em Instalar aplicativo</li>
+            <li><b>No iPhone (Safari):</b> toque em <b>Compartilhar</b> na barra de baixo e depois em <b>Adicionar à Tela de Início</b></li>
+            <li><b>No Android (Chrome):</b> toque nos três pontinhos e em <b>Instalar aplicativo</b> para receber conversas direto do WhatsApp</li>
           </ol>
         </details>
-        <details>
+        <details data-os="ios">
           <summary>Como exportar no iPhone</summary>
           <ol>
             <li>Abra a conversa e toque no nome dela</li>
-            <li>Toque em Exportar conversa</li>
-            <li>Escolha Sem mídia ou Anexar mídia</li>
-            <li>Toque em Salvar em Arquivos</li>
+            <li>Toque em <b>Exportar conversa</b></li>
+            <li><b>Sem mídia</b> (rápido) ou <b>Anexar mídia</b> (libera fotos e figurinhas)</li>
+            <li>Toque em <b>Salvar em Arquivos</b></li>
           </ol>
+          <button type="button" class="btn dark" onclick="toast('Preview visual — abre WhatsApp no app real')">
+            Abrir WhatsApp agora <svg class="ic" aria-hidden="true"><use href="#d-go"/></svg>
+          </button>
         </details>
-        <details>
+        <details data-os="android">
           <summary>Como importar no Android</summary>
           <ol>
             <li>Abra a conversa e toque nos três pontinhos</li>
-            <li>Mais → Exportar conversa → Sem mídia</li>
-            <li>Compartilhe direto com o ZapWrap</li>
+            <li>Mais, <b>Exportar conversa</b></li>
+            <li>Escolha <b>Sem mídia</b></li>
+            <li>Compartilhe direto com o <b>ZapWrap</b></li>
           </ol>
+          <button type="button" class="btn dark" onclick="toast('Preview visual — abre WhatsApp no app real')">
+            Abrir WhatsApp agora <svg class="ic" aria-hidden="true"><use href="#d-go"/></svg>
+          </button>
         </details>
       </div>
     </div>
+    <div class="herocrowd" aria-hidden="true"><svg class="crowd" data-crowd="7"></svg></div>
   </section>
 </main>
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status"></div>
+
 <script>
-const t = document.getElementById('toast');
-let timer;
-function toast(msg){
-  t.textContent = msg;
-  t.classList.add('show');
-  clearTimeout(timer);
-  timer = setTimeout(() => t.classList.remove('show'), 2200);
-}
 const m = document.getElementById('mascot');
 m.addEventListener('click', () => {
   m.classList.remove('spin');
   void m.offsetWidth;
   m.classList.add('spin');
 });
+
+function drawCrowd(svg) {
+  const box = svg.parentElement.getBoundingClientRect();
+  if (!box.width || !box.height) return;
+  let seed = +svg.dataset.crowd || 7;
+  const r = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const W = Math.round(box.width);
+  const H = Math.round(box.height);
+  const C = ['#ee3b12', '#fffdf8', '#fffdf8', '#ffc52e'];
+  const eye = (x, s) =>
+    `<circle cx="${x}" cy="-12" r="${s}" fill="#fffdf8"/><circle cx="${x + 2}" cy="-10" r="${s * 0.45}" fill="#17120f" stroke="none"/>`;
+  let out = '';
+  let col = 0;
+  const fit = Math.min(1, Math.max(0.65, H / 120));
+  const stepX = Math.round(72 * fit);
+  const stepY = Math.round(50 * fit);
+  const yStart = Math.round(H * 0.78);
+  for (let row = 0, y = yStart; y < H + 60; row++, y += stepY) {
+    for (let x = (row % 2) * (stepX >> 1) - 6; x < W + 40; x += stepX) {
+      const c = C[(r() * 4) | 0];
+      const k = r();
+      const e = r();
+      const s = (0.76 + r() * 0.26) * fit;
+      const a = r() * 34 - 17;
+      const d = -(x / 260 + row * 0.18 + (col++ % 3) * 0.12).toFixed(2);
+      out +=
+        `<g transform="translate(${x} ${y}) rotate(${a}) scale(${s})"><g class="mon" style="animation-delay:${d}s">` +
+        (k < 0.4
+          ? `<path d="M-34-30l-8-34 30 18M34-30l8-34-30 18" fill="${c}"/>`
+          : k < 0.6
+          ? `<path d="M0-40v-24" fill="none"/><circle cy="-70" r="9" fill="${c}"/>`
+          : '') +
+        `<path d="M-46 62q-8-110 46-110t46 110z" fill="${c}"/>` +
+        `<g class="blink" style="animation-delay:${-(k * 4).toFixed(2)}s">` +
+        (e < 0.33
+          ? eye(0, 18)
+          : e < 0.7
+          ? eye(-15, 13) + eye(15, 13)
+          : eye(-23, 10) + eye(0, 10) + eye(23, 10)) +
+        `</g>` +
+        `<g class="chomp" style="animation-delay:${d}s"><path d="M-24 14q24 34 48 0z" fill="#17120f"/><path d="M-18 15l6 10 6-10 6 10 6-10 6 10 6-10" fill="#fffdf8" stroke-width="2"/></g></g></g>`;
+    }
+  }
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  svg.innerHTML = `<g stroke="#17120f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${out}</g>`;
+}
+
+const crowdSvg = document.querySelector('.crowd');
+drawCrowd(crowdSvg);
+window.addEventListener('resize', () => drawCrowd(crowdSvg));
+
+let timer;
+function toast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(timer);
+  timer = setTimeout(() => el.classList.remove('show'), 2200);
+}
 </script>
 </body>
 </html>

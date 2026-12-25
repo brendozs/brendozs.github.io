@@ -61,8 +61,8 @@ function RealisticPhoneMockup({
     <div
       className={
         isCorner
-          ? "relative flex h-[min(560px,70dvh)] aspect-[390/844] max-w-[274px] items-center justify-center"
-          : "relative flex h-[min(800px,calc(100dvh-84px))] aspect-[390/844] max-w-[min(390px,calc(100vw-40px))] items-center justify-center"
+          ? "relative flex h-[min(500px,64dvh)] aspect-[9/19.5] max-w-[238px] items-center justify-center"
+          : "relative flex h-[min(750px,calc(100dvh-88px))] aspect-[9/19.5] max-w-[min(346px,calc(100vw-40px))] items-center justify-center"
       }
     >
       {/* Botões físicos laterais esquerda (Ação + Volume + / -) */}
