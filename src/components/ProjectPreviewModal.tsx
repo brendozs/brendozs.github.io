@@ -19,14 +19,145 @@ interface ProjectPreviewModalProps {
   onClose: () => void;
 }
 
+function RealisticPhoneMockup({
+  src,
+  title,
+  size = "large",
+  iframeKey,
+}: {
+  src: string;
+  title: string;
+  size?: "large" | "corner";
+  iframeKey: string;
+}) {
+  const isCorner = size === "corner";
+  return (
+    <div
+      className={
+        isCorner
+          ? "relative flex h-[min(540px,68dvh)] aspect-[9/19.2] max-w-[272px] items-center justify-center"
+          : "relative flex h-[min(780px,calc(100dvh-84px))] aspect-[9/19.2] max-w-[min(384px,calc(100vw-40px))] items-center justify-center"
+      }
+    >
+      {/* Botões físicos laterais esquerda (Ação + Volume + / -) */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-[3px] top-[15%] h-[4.2%] w-[3.5px] rounded-l-[3px] bg-gradient-to-b from-zinc-400 via-zinc-700 to-zinc-900 shadow-[-1px_0_3px_rgba(0,0,0,0.8)]"
+      />
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-[3px] top-[23%] h-[8.2%] w-[3.5px] rounded-l-[3px] bg-gradient-to-b from-zinc-400 via-zinc-700 to-zinc-900 shadow-[-1px_0_3px_rgba(0,0,0,0.8)]"
+      />
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-[3px] top-[33.5%] h-[8.2%] w-[3.5px] rounded-l-[3px] bg-gradient-to-b from-zinc-400 via-zinc-700 to-zinc-900 shadow-[-1px_0_3px_rgba(0,0,0,0.8)]"
+      />
+      {/* Botão físico lateral direita (Power) */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-[3px] top-[26%] h-[11.5%] w-[3.5px] rounded-r-[3px] bg-gradient-to-b from-zinc-400 via-zinc-700 to-zinc-900 shadow-[1px_0_3px_rgba(0,0,0,0.8)]"
+      />
+
+      {/* Chassi externo metálico Titânio Preto */}
+      <div
+        className={`relative flex h-full w-full flex-col ${
+          isCorner ? "rounded-[40px] p-[3px]" : "rounded-[50px] p-[3.5px]"
+        } shadow-[0_32px_90px_rgba(0,0,0,0.92),0_0_0_1px_rgba(255,255,255,0.14)]`}
+        style={{
+          background:
+            "linear-gradient(145deg, #565a62 0%, #202227 16%, #0c0d10 48%, #262930 82%, #52565e 100%)",
+        }}
+      >
+        {/* Bandas sutis de antena */}
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute left-0 top-[10%] h-[3px] w-[3.5px] bg-zinc-500/45"
+        />
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute right-0 top-[10%] h-[3px] w-[3.5px] bg-zinc-500/45"
+        />
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute left-0 bottom-[10%] h-[3px] w-[3.5px] bg-zinc-500/45"
+        />
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute right-0 bottom-[10%] h-[3px] w-[3.5px] bg-zinc-500/45"
+        />
+
+        {/* Moldura interna de vidro preto (bezel) */}
+        <div
+          className={`relative flex h-full w-full flex-col overflow-hidden bg-[#040406] ring-1 ring-inset ring-white/10 ${
+            isCorner ? "rounded-[37px] p-[7px]" : "rounded-[46.5px] p-[9px]"
+          }`}
+        >
+          {/* Display ativo com cantos reais */}
+          <div
+            className={`relative h-full w-full overflow-hidden bg-black ring-1 ring-white/[0.06] ${
+              isCorner ? "rounded-[30px]" : "rounded-[38px]"
+            }`}
+          >
+            {/* Dynamic Island com lente de câmera realista */}
+            <div
+              aria-hidden="true"
+              className={`pointer-events-none absolute left-1/2 z-20 flex -translate-x-1/2 items-center justify-end rounded-full bg-[#050507] shadow-[0_2px_10px_rgba(0,0,0,0.7)] ring-1 ring-white/[0.08] ${
+                isCorner
+                  ? "top-[8px] h-[18px] w-[72px] px-2"
+                  : "top-[11px] h-[24px] w-[96px] px-2.5"
+              }`}
+            >
+              <span
+                className={`rounded-full ring-1 ring-white/10 ${
+                  isCorner ? "h-[7.5px] w-[7.5px]" : "h-[10px] w-[10px]"
+                }`}
+                style={{
+                  background:
+                    "radial-gradient(circle at 35% 35%, #3b5582 0%, #10192b 45%, #040508 100%)",
+                }}
+              />
+            </div>
+
+            <iframe
+              key={iframeKey}
+              src={src}
+              title={title}
+              allow="autoplay"
+              className="h-full w-full border-0 bg-black"
+            />
+
+            {/* Indicador Home iOS sutil */}
+            <div
+              aria-hidden="true"
+              className={`pointer-events-none absolute left-1/2 z-20 -translate-x-1/2 rounded-full bg-white/45 mix-blend-difference ${
+                isCorner
+                  ? "bottom-[5px] h-[3px] w-[84px]"
+                  : "bottom-[7px] h-[4px] w-[112px]"
+              }`}
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function ProjectPreviewModal({
   project,
   onClose,
 }: ProjectPreviewModalProps) {
-  const [viewport, setViewport] = useState<"desktop" | "mobile">("desktop");
+  // Padrão: "combined" = Desktop em tela cheia + mockup realista de iPhone no canto em uma única preview
+  const [viewport, setViewport] = useState<"combined" | "desktop" | "mobile">(
+    "combined"
+  );
 
-  // 1. MODO TELA CHEIA COM CABEÇALHO FINO PRETO + TOGGLE DESKTOP / CELULAR
+  // 1. MODO TELA CHEIA COM CABEÇALHO FINO PRETO
   if (project.showcase.previewHtmlSrc) {
+    const baseSrc = project.showcase.previewHtmlSrc;
+    const mutedCornerSrc = baseSrc.includes("?")
+      ? `${baseSrc}&muted=1`
+      : `${baseSrc}?muted=1`;
+
     return (
       <div
         className="fixed inset-0 z-50 flex h-dvh w-screen flex-col bg-[#08080a] text-white"
@@ -58,13 +189,24 @@ export function ProjectPreviewModal({
                 {project.name}
               </span>
               <span className="font-tech rounded-full border border-white/10 bg-white/5 px-2 py-0.5 text-[10px] text-zinc-400">
-                Preview · Tela inicial
+                Início {project.showcase.startedAt}
               </span>
             </div>
           </div>
 
-          {/* Toggle Desktop / Celular no centro */}
+          {/* Toggle Unificada (Desktop + iPhone) / Desktop / Celular */}
           <div className="flex items-center rounded-full border border-white/12 bg-zinc-950 p-0.5">
+            <button
+              type="button"
+              onClick={() => setViewport("combined")}
+              className={`hidden rounded-full px-3 py-1 text-[11px] font-semibold transition cursor-pointer lg:inline-flex ${
+                viewport === "combined"
+                  ? "bg-white text-black"
+                  : "text-zinc-400 hover:text-white"
+              }`}
+            >
+              Desktop + iPhone
+            </button>
             <button
               type="button"
               onClick={() => setViewport("desktop")}
@@ -99,17 +241,9 @@ export function ProjectPreviewModal({
           </button>
         </header>
 
-        {/* Área do Preview Real (Desktop 100% ou Moldura de Celular centralizada) */}
+        {/* Área do Preview Real */}
         <div className="relative flex min-h-0 flex-1 items-center justify-center overflow-hidden bg-[#0a0a0d]">
-          {viewport === "desktop" ? (
-            <iframe
-              key={`${project.id}-desktop`}
-              src={project.showcase.previewHtmlSrc}
-              title={`Tela inicial Desktop — ${project.name}`}
-              allow="autoplay"
-              className="h-full w-full border-0 bg-black"
-            />
-          ) : (
+          {viewport === "mobile" ? (
             <div
               className="flex h-full w-full items-center justify-center p-4 sm:p-6"
               style={{
@@ -117,88 +251,34 @@ export function ProjectPreviewModal({
                   "radial-gradient(circle at 50% 38%, rgba(255,255,255,0.06) 0%, rgba(10,10,13,0) 56%), #08080b",
               }}
             >
-              {/* Maquete realista de iPhone Modern Black (chassi titânio + botões laterais + Dynamic Island + lente) */}
-              <div className="relative flex h-[min(780px,calc(100dvh-84px))] aspect-[9/19.2] max-w-[min(384px,calc(100vw-40px))] items-center justify-center">
-                {/* Botões físicos laterais esquerda (Ação + Volume + / -) */}
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -left-[3px] top-[15%] h-[4.2%] w-[3.5px] rounded-l-[3px] bg-gradient-to-b from-zinc-400 via-zinc-700 to-zinc-900 shadow-[-1px_0_3px_rgba(0,0,0,0.8)]"
-                />
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -left-[3px] top-[23%] h-[8.2%] w-[3.5px] rounded-l-[3px] bg-gradient-to-b from-zinc-400 via-zinc-700 to-zinc-900 shadow-[-1px_0_3px_rgba(0,0,0,0.8)]"
-                />
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -left-[3px] top-[33.5%] h-[8.2%] w-[3.5px] rounded-l-[3px] bg-gradient-to-b from-zinc-400 via-zinc-700 to-zinc-900 shadow-[-1px_0_3px_rgba(0,0,0,0.8)]"
-                />
-                {/* Botão físico lateral direita (Power) */}
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -right-[3px] top-[26%] h-[11.5%] w-[3.5px] rounded-r-[3px] bg-gradient-to-b from-zinc-400 via-zinc-700 to-zinc-900 shadow-[1px_0_3px_rgba(0,0,0,0.8)]"
-                />
+              <RealisticPhoneMockup
+                src={baseSrc}
+                title={`Tela inicial Celular — ${project.name}`}
+                size="large"
+                iframeKey={`${project.id}-mobile-full`}
+              />
+            </div>
+          ) : (
+            <div className="relative h-full w-full">
+              <iframe
+                key={`${project.id}-desktop`}
+                src={baseSrc}
+                title={`Tela inicial Desktop — ${project.name}`}
+                allow="autoplay"
+                className="h-full w-full border-0 bg-black"
+              />
 
-                {/* Chassi externo metálico Titânio Preto */}
-                <div
-                  className="relative flex h-full w-full flex-col rounded-[50px] p-[3.5px] shadow-[0_38px_95px_rgba(0,0,0,0.92),0_0_0_1px_rgba(255,255,255,0.12)]"
-                  style={{
-                    background:
-                      "linear-gradient(145deg, #52555c 0%, #202227 16%, #0c0d10 48%, #262930 82%, #4e5158 100%)",
-                  }}
-                >
-                  {/* Bandas sutis de antena */}
-                  <span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute left-0 top-[10%] h-[3px] w-[3.5px] bg-zinc-500/45"
+              {/* Mockup realista de iPhone no canto (uma única preview Desktop + Mobile) */}
+              {viewport === "combined" && (
+                <div className="pointer-events-auto absolute right-6 bottom-5 z-30 hidden flex-col items-end gap-2 lg:flex">
+                  <RealisticPhoneMockup
+                    src={mutedCornerSrc}
+                    title={`Versão Celular — ${project.name}`}
+                    size="corner"
+                    iframeKey={`${project.id}-mobile-corner`}
                   />
-                  <span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute right-0 top-[10%] h-[3px] w-[3.5px] bg-zinc-500/45"
-                  />
-                  <span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute left-0 bottom-[10%] h-[3px] w-[3.5px] bg-zinc-500/45"
-                  />
-                  <span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute right-0 bottom-[10%] h-[3px] w-[3.5px] bg-zinc-500/45"
-                  />
-
-                  {/* Moldura interna de vidro preto (bezel) */}
-                  <div className="relative flex h-full w-full flex-col overflow-hidden rounded-[46.5px] bg-[#040406] p-[9px] ring-1 ring-inset ring-white/10">
-                    {/* Display ativo com cantos reais */}
-                    <div className="relative h-full w-full overflow-hidden rounded-[38px] bg-black ring-1 ring-white/[0.06]">
-                      {/* Dynamic Island com lente de câmera realista */}
-                      <div
-                        aria-hidden="true"
-                        className="pointer-events-none absolute top-[11px] left-1/2 z-20 flex h-[24px] w-[96px] -translate-x-1/2 items-center justify-end rounded-full bg-[#050507] px-2.5 shadow-[0_2px_10px_rgba(0,0,0,0.7)] ring-1 ring-white/[0.08]"
-                      >
-                        <span
-                          className="h-[10px] w-[10px] rounded-full ring-1 ring-white/10"
-                          style={{
-                            background:
-                              "radial-gradient(circle at 35% 35%, #3b5582 0%, #10192b 45%, #040508 100%)",
-                          }}
-                        />
-                      </div>
-
-                      <iframe
-                        key={`${project.id}-mobile`}
-                        src={project.showcase.previewHtmlSrc}
-                        title={`Tela inicial Celular — ${project.name}`}
-                        allow="autoplay"
-                        className="h-full w-full border-0 bg-black"
-                      />
-
-                      {/* Indicador Home iOS sutil */}
-                      <div
-                        aria-hidden="true"
-                        className="pointer-events-none absolute bottom-[7px] left-1/2 z-20 h-[4px] w-[112px] -translate-x-1/2 rounded-full bg-white/45 mix-blend-difference"
-                      />
-                    </div>
-                  </div>
                 </div>
-              </div>
+              )}
             </div>
           )}
         </div>
@@ -230,7 +310,7 @@ export function ProjectPreviewModal({
                 {project.kind === "technical"
                   ? "⌘ Arquitetura Técnica"
                   : "◈ Projeto"}{" "}
-                · {project.language}
+                · {project.language} · Início {project.showcase.startedAt}
               </span>
               <h2 className="mt-0.5 m-0 text-xl font-extrabold text-[var(--fg)]">
                 {project.name}
@@ -302,7 +382,7 @@ export function ProjectPreviewModal({
 
         <div className="mt-5 flex items-center justify-between gap-2 border-t border-[var(--border-subtle)] pt-3.5">
           <span className="font-tech text-[11px] text-[var(--muted)]">
-            🔒 Projeto privado · Preview direto no portfólio
+            🔒 Projeto privado · Início {project.showcase.startedAt}
           </span>
           <button
             type="button"

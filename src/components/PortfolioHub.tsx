@@ -574,9 +574,14 @@ export function PortfolioHub() {
                       </div>
 
                       <div className="relative z-10 mt-auto space-y-0.5">
-                        <h3 className="m-0 truncate text-sm font-bold text-[var(--fg)]">
-                          {project.name}
-                        </h3>
+                        <div className="flex items-center justify-between gap-2">
+                          <h3 className="m-0 truncate text-sm font-bold text-[var(--fg)]">
+                            {project.name}
+                          </h3>
+                          <span className="font-tech shrink-0 text-[9.5px] text-[var(--muted)]">
+                            {project.showcase.startedAt}
+                          </span>
+                        </div>
                         <p className="m-0 line-clamp-2 text-[11px] leading-snug text-[var(--muted)]">
                           {project.description}
                         </p>
@@ -613,7 +618,7 @@ export function PortfolioHub() {
                         {activeProject.kind === "technical"
                           ? "Sistema Técnico · Pipeline"
                           : "App / PWA"}{" "}
-                        · {activeProject.language}
+                        · {activeProject.language} · Início {activeProject.showcase.startedAt}
                       </span>
                     </div>
                   </div>
@@ -667,7 +672,12 @@ export function PortfolioHub() {
                         </p>
                       </div>
                     </div>
-                    <span className="text-sm text-[var(--muted)]">›</span>
+                    <div className="flex shrink-0 items-center gap-2">
+                      <span className="font-tech hidden text-[10px] text-[var(--muted)] sm:inline">
+                        {project.showcase.startedAt}
+                      </span>
+                      <span className="text-sm text-[var(--muted)]">›</span>
+                    </div>
                   </button>
                 );
               })}

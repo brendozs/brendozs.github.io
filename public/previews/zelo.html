@@ -13,40 +13,57 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0B0E13;color:#F4F4F
 .shell{position:relative;display:flex;flex-direction:column;justify-content:space-between;width:100%;height:100dvh;overflow:hidden}
 .bg-wrap{position:fixed;inset:0;pointer-events:none;overflow:hidden}
 .bg-img,.bg-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
-.bg-vignette{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.32) 0%,rgba(0,0,0,.05) 48%,rgba(0,0,0,.56) 100%)}
-.top{position:relative;z-index:20;max-width:1152px;width:100%;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:24px 24px 0;font-size:11px;font-weight:500;letter-spacing:.14em;color:rgba(255,255,255,.82)}
+.bg-vignette{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.30) 0%,rgba(0,0,0,0) 48%,rgba(0,0,0,.52) 100%)}
+
+/* Header fiel ao WelcomeAuthScreen.tsx (safe-area para Dynamic Island no celular) */
+.top{position:relative;z-index:20;max-width:1152px;width:100%;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:42px 24px 0;font-size:11px;font-weight:500;letter-spacing:.14em;color:rgba(255,255,255,.82)}
 .year{display:none;font-family:"IBM Plex Mono",monospace;color:rgba(255,255,255,.55)}
-.wind-btn{display:inline-flex;align-items:center;gap:7px;border-radius:999px;border:1px solid rgba(242,220,122,.45);background:rgba(0,0,0,.35);color:#F2DC7A;padding:6px 14px;font-size:11px;letter-spacing:0;cursor:pointer;backdrop-filter:blur(8px);transition:.2s}
-.wind-btn.off{border-color:rgba(255,255,255,.18);background:rgba(0,0,0,.25);color:rgba(255,255,255,.78)}
+.wind-btn{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border:0;background:transparent;color:rgba(255,255,255,.85);cursor:pointer;transition:color .2s ease,transform .15s ease}
+.wind-btn:hover{color:#fff}
+.wind-btn:active{transform:scale(.9)}
+.wind-btn.off{color:rgba(255,255,255,.45)}
+.wind-btn.off:hover{color:rgba(255,255,255,.78)}
+
+/* Centro editorial fiel (subtítulo oculto no celular igual hidden sm:block) */
 .center{position:relative;z-index:20;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}
-.logo{height:clamp(54px,8vw,86px);width:auto;filter:drop-shadow(0 10px 36px rgba(0,0,0,.45))}
-.sub{margin-top:14px;max-width:420px;font-size:14.5px;font-weight:300;letter-spacing:.02em;color:rgba(255,255,255,.84);line-height:1.5}
-.actions{margin-top:34px;display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
-.btn-primary{border:0;border-radius:999px;background:#F4F4F0;color:#0E100D;padding:12px 34px;font-size:12px;font-weight:600;letter-spacing:.03em;cursor:pointer;transition:.2s;box-shadow:0 10px 28px rgba(0,0,0,.3)}
+.logo{height:68px;width:auto;filter:drop-shadow(0 10px 36px rgba(0,0,0,.45))}
+.sub{display:none;margin-top:12px;max-width:448px;font-size:15px;font-weight:300;letter-spacing:.02em;color:rgba(255,255,255,.82);line-height:1.5}
+.actions{margin-top:36px;display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+.btn-primary{border:0;border-radius:999px;background:#F4F4F0;color:#0E100D;padding:12px 36px;font-size:12px;font-weight:600;letter-spacing:.03em;cursor:pointer;transition:.2s;box-shadow:0 10px 28px rgba(0,0,0,.3)}
 .btn-primary:hover{background:#ffffff;transform:translateY(-1px)}
-.btn-glass{border:1px solid rgba(255,255,255,.26);border-radius:999px;background:rgba(0,0,0,.28);backdrop-filter:blur(10px);color:#F4F4F0;padding:12px 28px;font-size:12px;font-weight:500;letter-spacing:.03em;cursor:pointer;transition:.2s}
-.btn-glass:hover{background:rgba(0,0,0,.45);border-color:rgba(255,255,255,.45)}
-.auth-box{display:none;width:100%;max-width:340px;text-align:left;background:rgba(11,14,19,.52);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.14);border-radius:24px;padding:22px}
+.btn-glass{border:1px solid rgba(255,255,255,.24);border-radius:999px;background:rgba(255,255,255,.08);backdrop-filter:blur(12px);color:#F4F4F0;padding:12px 28px;font-size:12px;font-weight:500;letter-spacing:.03em;cursor:pointer;transition:.2s}
+.btn-glass:hover{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.42)}
+
+/* Auth minimalista direto sobre o vídeo (sem caixa escura) */
+.auth-box{display:none;width:100%;max-width:340px;text-align:left}
 .auth-box.open{display:block}
-.auth-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
-.back-btn{background:none;border:0;color:rgba(255,255,255,.72);font-size:12px;cursor:pointer}
+.auth-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:32px}
+.back-btn{display:inline-flex;align-items:center;gap:6px;background:none;border:0;color:rgba(255,255,255,.70);font-size:12px;cursor:pointer;transition:.2s}
 .back-btn:hover{color:#fff}
-.tabs{display:flex;gap:22px;border-bottom:1px solid rgba(255,255,255,.15);padding-bottom:10px;margin-bottom:18px;font-size:12px}
-.tabs button{background:none;border:0;color:rgba(255,255,255,.55);font:inherit;cursor:pointer;padding-bottom:4px}
+.tabs{display:flex;gap:24px;border-bottom:1px solid rgba(255,255,255,.15);padding-bottom:10px;margin-bottom:24px;font-size:12px}
+.tabs button{background:none;border:0;color:rgba(255,255,255,.55);font:inherit;font-weight:500;cursor:pointer;padding-bottom:4px;transition:.2s}
 .tabs button.active{color:#fff;border-bottom:1px solid #F2DC7A}
-.line-input{width:100%;background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,.25);padding:10px 2px;color:#fff;font:13px inherit;outline:none;margin-bottom:14px}
+.line-input{width:100%;background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,.26);padding:10px 2px;color:#fff;font:13px inherit;outline:none;margin-bottom:18px}
 .line-input:focus{border-bottom-color:#F2DC7A}
-.line-input::placeholder{color:rgba(255,255,255,.48)}
-.foot{position:relative;z-index:20;max-width:1152px;width:100%;margin:0 auto;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding:0 24px 24px;font-size:11px;color:rgba(255,255,255,.62)}
-.foot p{max-width:260px;line-height:1.55}
-.offline-btn{background:none;border:0;color:rgba(255,255,255,.78);font:inherit;cursor:pointer;white-space:nowrap}
+.line-input::placeholder{color:rgba(255,255,255,.50)}
+
+/* Footer silencioso fiel ao WelcomeAuthScreen.tsx */
+.foot{position:relative;z-index:20;max-width:1152px;width:100%;margin:0 auto;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding:0 24px 28px;font-size:11px;color:rgba(255,255,255,.60)}
+.foot p{max-width:210px;line-height:1.55}
+.offline-btn{flex-shrink:0;background:none;border:0;color:rgba(255,255,255,.75);font:inherit;cursor:pointer;white-space:nowrap;transition:.2s}
 .offline-btn:hover{color:#fff}
-.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:rgba(14,16,13,.9);border:1px solid rgba(242,220,122,.35);color:#F4F4F0;padding:8px 16px;border-radius:999px;font-size:11.5px;opacity:0;pointer-events:none;transition:.2s;z-index:40}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:rgba(14,16,13,.9);border:1px solid rgba(242,220,122,.35);color:#F4F4F0;padding:8px 16px;border-radius:999px;font-size:11.5px;opacity:0;pointer-events:none;transition:.2s;z-index:40;white-space:nowrap}
 .toast.show{opacity:1}
+
 @media(min-width:640px){
-  .top{padding:34px 48px 0}
+  .top{padding:36px 48px 0}
   .year{display:inline}
+  .center{padding-bottom:56px}
+  .logo{height:84px}
+  .sub{display:block}
   .foot{padding:0 48px 32px}
+  .foot p{max-width:320px}
 }
 </style>
 </head>
@@ -74,15 +91,19 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0B0E13;color:#F4F4F
   <header class="top">
     <span style="text-transform:uppercase">Zelo Studio</span>
     <span class="year">2026</span>
-    <button type="button" class="wind-btn" id="windBtn" onclick="toggleWind(event)">
-      <span id="windIcon" style="display:inline-flex;align-items:center">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/>
-          <path d="M16 9a5 5 0 0 1 0 6"/>
-          <path d="M19.364 18.364a9 9 0 0 0 0-12.728"/>
-        </svg>
-      </span>
-      <span id="windTxt">Vento</span>
+    <button
+      type="button"
+      class="wind-btn"
+      id="windBtn"
+      aria-label="Silenciar vento"
+      title="Silenciar vento"
+      onclick="toggleWind(event)"
+    >
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/>
+        <path d="M16 9a5 5 0 0 1 0 6"/>
+        <path d="M19.364 18.364a9 9 0 0 0 0-12.728"/>
+      </svg>
     </button>
   </header>
 
@@ -99,7 +120,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0B0E13;color:#F4F4F
     <div class="auth-box" id="authStep">
       <div class="auth-top">
         <button type="button" class="back-btn" onclick="closeAuth()">← Início</button>
-        <img src="/projects/zelo/zelo-logo.svg" alt="Zelo" style="height:22px">
+        <img src="/projects/zelo/zelo-logo.svg" alt="Zelo" style="height:24px">
       </div>
       <div class="tabs">
         <button type="button" id="tabLogin" class="active" onclick="setMode('login')">Entrar</button>
@@ -109,7 +130,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0B0E13;color:#F4F4F
         <input class="line-input" id="nameInput" type="text" placeholder="Seu nome" style="display:none">
         <input class="line-input" type="email" placeholder="E-mail">
         <input class="line-input" type="password" placeholder="Senha">
-        <button type="submit" class="btn-primary" id="submitBtn" style="width:100%;margin-top:6px">Continuar</button>
+        <button type="submit" class="btn-primary" id="submitBtn" style="width:100%;margin-top:8px">Continuar</button>
       </form>
     </div>
   </main>
@@ -138,21 +159,23 @@ function syncVideoSource(){
 syncVideoSource();
 window.addEventListener('resize', syncVideoSource);
 
-// 2. Áudio contínuo de vento com autoplay + unlock no primeiro clique/toque
+// 2. Áudio contínuo de vento (respeita ?muted=1 no mockup flutuante para evitar eco duplo)
+const params = new URLSearchParams(window.location.search);
+const startMuted = params.get('muted') === '1';
+
 const audio = document.getElementById('windAudio');
 const windBtn = document.getElementById('windBtn');
-const windTxt = document.getElementById('windTxt');
-const windIcon = document.getElementById('windIcon');
-audio.volume = 0.65;
-let windWanted = true;
+audio.volume = 0.38;
+let windWanted = !startMuted;
 
-const SVG_VOL_ON = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.364 18.364a9 9 0 0 0 0-12.728"/></svg>';
-const SVG_VOL_OFF = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><line x1="22" x2="16" y1="9" y2="15"/><line x1="16" x2="22" y1="9" y2="15"/></svg>';
+const SVG_VOL_ON = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.364 18.364a9 9 0 0 0 0-12.728"/></svg>';
+const SVG_VOL_OFF = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><line x1="22" x2="16" y1="9" y2="15"/><line x1="16" x2="22" y1="9" y2="15"/></svg>';
 
 function updateWindUI(isPlaying){
   windBtn.classList.toggle('off', !isPlaying);
-  windTxt.textContent = isPlaying ? 'Vento' : 'Som';
-  windIcon.innerHTML = isPlaying ? SVG_VOL_ON : SVG_VOL_OFF;
+  windBtn.setAttribute('aria-label', isPlaying ? 'Silenciar vento' : 'Ouvir vento');
+  windBtn.setAttribute('title', isPlaying ? 'Silenciar vento' : 'Ouvir vento');
+  windBtn.innerHTML = isPlaying ? SVG_VOL_ON : SVG_VOL_OFF;
 }
 
 function removeUnlock(){
@@ -169,14 +192,18 @@ function unlockAudio(){
   }).catch(() => {});
 }
 
-audio.play().then(() => {
-  updateWindUI(true);
-}).catch(() => {
+if (startMuted) {
   updateWindUI(false);
-  window.addEventListener('pointerdown', unlockAudio, { passive: true });
-  window.addEventListener('click', unlockAudio, { passive: true });
-  window.addEventListener('keydown', unlockAudio, { passive: true });
-});
+} else {
+  audio.play().then(() => {
+    updateWindUI(true);
+  }).catch(() => {
+    updateWindUI(false);
+    window.addEventListener('pointerdown', unlockAudio, { passive: true });
+    window.addEventListener('click', unlockAudio, { passive: true });
+    window.addEventListener('keydown', unlockAudio, { passive: true });
+  });
+}
 
 function toggleWind(e){
   e.stopPropagation();
@@ -187,7 +214,7 @@ function toggleWind(e){
     removeUnlock();
   } else {
     windWanted = true;
-    audio.volume = 0.65;
+    audio.volume = 0.38;
     audio.play().then(() => updateWindUI(true)).catch(() => updateWindUI(false));
   }
 }

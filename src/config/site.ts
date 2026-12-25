@@ -41,6 +41,8 @@ export interface ShowcaseProject {
   pipelineSteps?: PipelineStep[];
   status: ProjectStatus;
   statusLabel?: string;
+  /** Data de início do projeto (ex: 21/12/2026) */
+  startedAt: string;
   language: string;
   /** Deixe vazio para não expor nenhum link externo */
   liveUrl?: string;
@@ -98,6 +100,7 @@ export const siteConfig = {
       mascoteSrc: "/projects/zapwrap/mascote-clean.png",
       mascoteAlt: "Mascote do ZapWrap",
       status: "funciona",
+      startedAt: "23/12/2026",
       language: "TypeScript",
       why: "O Wrapped interativo do seu grupo ou conversa do WhatsApp: 20 perfis automáticos, trilha sonora procedural com Tone.js e Pôster PNG em alta resolução (9:16 e 1:1) em Canvas 2D — zero servidores e zero cadastro.",
       challenge:
@@ -129,6 +132,7 @@ export const siteConfig = {
       ],
       status: "funciona",
       statusLabel: "Pipeline",
+      startedAt: "04/11/2026",
       language: "TypeScript",
       why: "Projeto privado de estudo para praticar automação, web scraping responsável (apenas dados públicos com pausas entre requisições) e modelagem de dados.",
       challenge:
@@ -151,6 +155,7 @@ export const siteConfig = {
       gradient: "linear-gradient(135deg, #2a2a32 0%, #19191f 55%, #0f0f13 100%)",
       accentGlow: "rgba(228, 228, 236, 0.14)",
       status: "obras",
+      startedAt: "21/12/2026",
       language: "TypeScript",
       why: "Criar uma ferramenta rápida e visual para manipular e gerenciar conteúdo sem depender de apps pesados.",
       challenge:
@@ -175,6 +180,7 @@ export const siteConfig = {
       previewHtmlSrc: "/previews/zelo.html",
       status: "funciona",
       statusLabel: "Em Produção",
+      startedAt: "21/12/2026",
       language: "TypeScript",
       why: "Centralizar notas, agenda, controle de ponto, treinos e rotina guiada por IA em um workspace pessoal minimalista e offline-first.",
       challenge:
