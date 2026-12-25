@@ -696,7 +696,7 @@ export function PortfolioHub() {
                     <span className="text-[10px] text-[var(--muted)]">
                       Portfólio
                     </span>
-                    <span className="text-xl font-extrabold tracking-tight text-[var(--fg)] sm:text-2xl">
+                    <span className="text-lg font-extrabold tracking-tight text-[var(--fg)] sm:text-xl">
                       {allProjects.length} projetos
                     </span>
                   </div>

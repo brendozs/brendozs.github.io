@@ -110,16 +110,94 @@ export function ProjectPreviewModal({
               className="h-full w-full border-0 bg-black"
             />
           ) : (
-            <div className="flex h-full w-full items-center justify-center p-4">
-              <div className="relative flex h-[min(812px,100%)] w-[min(390px,100%)] flex-col overflow-hidden rounded-[42px] border-[8px] border-zinc-800 bg-black shadow-[0_30px_90px_rgba(0,0,0,0.8)] ring-1 ring-white/15">
-                <div className="pointer-events-none absolute top-2.5 left-1/2 z-20 h-5 w-24 -translate-x-1/2 rounded-full bg-black/90" />
-                <iframe
-                  key={`${project.id}-mobile`}
-                  src={project.showcase.previewHtmlSrc}
-                  title={`Tela inicial Celular — ${project.name}`}
-                  allow="autoplay"
-                  className="h-full w-full border-0 bg-black"
+            <div
+              className="flex h-full w-full items-center justify-center p-4 sm:p-6"
+              style={{
+                background:
+                  "radial-gradient(circle at 50% 38%, rgba(255,255,255,0.06) 0%, rgba(10,10,13,0) 56%), #08080b",
+              }}
+            >
+              {/* Maquete realista de iPhone Modern Black (chassi titânio + botões laterais + Dynamic Island + lente) */}
+              <div className="relative flex h-[min(780px,calc(100dvh-84px))] aspect-[9/19.2] max-w-[min(384px,calc(100vw-40px))] items-center justify-center">
+                {/* Botões físicos laterais esquerda (Ação + Volume + / -) */}
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -left-[3px] top-[15%] h-[4.2%] w-[3.5px] rounded-l-[3px] bg-gradient-to-b from-zinc-400 via-zinc-700 to-zinc-900 shadow-[-1px_0_3px_rgba(0,0,0,0.8)]"
                 />
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -left-[3px] top-[23%] h-[8.2%] w-[3.5px] rounded-l-[3px] bg-gradient-to-b from-zinc-400 via-zinc-700 to-zinc-900 shadow-[-1px_0_3px_rgba(0,0,0,0.8)]"
+                />
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -left-[3px] top-[33.5%] h-[8.2%] w-[3.5px] rounded-l-[3px] bg-gradient-to-b from-zinc-400 via-zinc-700 to-zinc-900 shadow-[-1px_0_3px_rgba(0,0,0,0.8)]"
+                />
+                {/* Botão físico lateral direita (Power) */}
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -right-[3px] top-[26%] h-[11.5%] w-[3.5px] rounded-r-[3px] bg-gradient-to-b from-zinc-400 via-zinc-700 to-zinc-900 shadow-[1px_0_3px_rgba(0,0,0,0.8)]"
+                />
+
+                {/* Chassi externo metálico Titânio Preto */}
+                <div
+                  className="relative flex h-full w-full flex-col rounded-[50px] p-[3.5px] shadow-[0_38px_95px_rgba(0,0,0,0.92),0_0_0_1px_rgba(255,255,255,0.12)]"
+                  style={{
+                    background:
+                      "linear-gradient(145deg, #52555c 0%, #202227 16%, #0c0d10 48%, #262930 82%, #4e5158 100%)",
+                  }}
+                >
+                  {/* Bandas sutis de antena */}
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute left-0 top-[10%] h-[3px] w-[3.5px] bg-zinc-500/45"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute right-0 top-[10%] h-[3px] w-[3.5px] bg-zinc-500/45"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute left-0 bottom-[10%] h-[3px] w-[3.5px] bg-zinc-500/45"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute right-0 bottom-[10%] h-[3px] w-[3.5px] bg-zinc-500/45"
+                  />
+
+                  {/* Moldura interna de vidro preto (bezel) */}
+                  <div className="relative flex h-full w-full flex-col overflow-hidden rounded-[46.5px] bg-[#040406] p-[9px] ring-1 ring-inset ring-white/10">
+                    {/* Display ativo com cantos reais */}
+                    <div className="relative h-full w-full overflow-hidden rounded-[38px] bg-black ring-1 ring-white/[0.06]">
+                      {/* Dynamic Island com lente de câmera realista */}
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute top-[11px] left-1/2 z-20 flex h-[24px] w-[96px] -translate-x-1/2 items-center justify-end rounded-full bg-[#050507] px-2.5 shadow-[0_2px_10px_rgba(0,0,0,0.7)] ring-1 ring-white/[0.08]"
+                      >
+                        <span
+                          className="h-[10px] w-[10px] rounded-full ring-1 ring-white/10"
+                          style={{
+                            background:
+                              "radial-gradient(circle at 35% 35%, #3b5582 0%, #10192b 45%, #040508 100%)",
+                          }}
+                        />
+                      </div>
+
+                      <iframe
+                        key={`${project.id}-mobile`}
+                        src={project.showcase.previewHtmlSrc}
+                        title={`Tela inicial Celular — ${project.name}`}
+                        allow="autoplay"
+                        className="h-full w-full border-0 bg-black"
+                      />
+
+                      {/* Indicador Home iOS sutil */}
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute bottom-[7px] left-1/2 z-20 h-[4px] w-[112px] -translate-x-1/2 rounded-full bg-white/45 mix-blend-difference"
+                      />
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           )}

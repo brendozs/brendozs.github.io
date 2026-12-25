@@ -114,38 +114,16 @@ export function ZeloCard({
           </div>
         </div>
 
-        {/* Mockup de iPhone saindo livre acima do topo e cortado rente na base */}
+        {/* Mockup 3D Modern Black saindo livre acima do topo e cortado rente na base */}
         <div className="zl-art-clip" aria-hidden="true">
           <div className="zl-phone-anchor">
-            <div className="zl-phone">
-              <div className="zl-phone-screen">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  className="zl-phone-bg"
-                  src="/projects/zelo/zelo-bg-capa.jpg"
-                  alt=""
-                />
-                <div className="zl-phone-vignette" />
-                <div className="zl-island" />
-
-                <div className="zl-phone-hero">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src="/projects/zelo/zelo-logo.svg" alt="" />
-                  <span className="zl-phone-sub">
-                    Organização silenciosa para projetos, tempo e constância.
-                  </span>
-                  <span className="zl-phone-btn">Entrar</span>
-                </div>
-
-                <div className="zl-phone-dock">
-                  <div>
-                    <div className="zl-dock-kicker">Ritmo Semanal</div>
-                    <div className="zl-dock-val">45m foco · 5km</div>
-                  </div>
-                  <span className="zl-dock-pill">IA Ativa</span>
-                </div>
-              </div>
-            </div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              className="zl-phone-3d"
+              src="/projects/zelo/zelo-phone-3d.png"
+              alt=""
+              draggable={false}
+            />
 
             <div className="zl-float-chip">
               <div className="zl-float-icon">
