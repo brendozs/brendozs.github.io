@@ -120,7 +120,7 @@ export const siteConfig = {
       language: "TypeScript",
       why: "O Wrapped interativo do seu grupo ou conversa do WhatsApp: 20 perfis automáticos, trilha sonora procedural com Tone.js e Pôster PNG em alta resolução (9:16 e 1:1) em Canvas 2D — zero servidores e zero cadastro.",
       whyCreated:
-        "O ZapWrap nasceu de forma bem espontânea: eu estava com tempo livre e decidi tirar do papel a primeira ideia que veio à mente — criar uma experiência no estilo Spotify Wrapped para conversas do WhatsApp, rodando com custo zero de infraestrutura e privacidade total. O usuário importa o histórico exportado (.txt ou .zip) e todo o processamento acontece 100% no próprio aparelho (PWA estático), sem backend e sem enviar mensagens para nenhum servidor.",
+        "Na verdade, o ZapWrap nem começou como um grande projeto — era só uma ideia vaga num tempo livre. Decidi tirar do papel sem nem saber ao certo se seria possível criar uma experiência no estilo Spotify Wrapped para conversas do WhatsApp rodando 100% no próprio aparelho (PWA estático, sem servidor e com custo zero). Conforme fui avançando, acabei esbarrando em várias limitações reais da web móvel que aprendi na prática durante o caminho. No fim, funcionou, rendeu bastante aprendizado e foi muito divertido montar.",
       builtHighlights: [
         "Parser local de exportações do WhatsApp (Android e iOS, com ou sem mídia).",
         "Classificação automática de perfil da conversa/grupo (casal, paquera, família, rapaziada, negócios/clientes, igreja, rivais, games, estudos, etc.).",
