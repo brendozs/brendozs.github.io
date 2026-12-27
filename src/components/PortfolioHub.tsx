@@ -14,6 +14,7 @@ import {
 import { ZapWrapCard } from "./ZapWrapCard";
 import { ZeloCard } from "./ZeloCard";
 import { DeLimaCard } from "./DeLimaCard";
+import { ClipStickCard } from "./ClipStickCard";
 import { ProjectPreviewModal } from "./ProjectPreviewModal";
 import { ProjectStoryModal } from "./ProjectStoryModal";
 
@@ -339,6 +340,17 @@ export function PortfolioHub() {
               />
             ) : activeProject?.id === "zelo-app" ? (
               <ZeloCard
+                onOpenPreview={() => setPreviewProject(activeProject)}
+                onOpenStory={() => setStoryProject(activeProject)}
+                navItems={allProjects.map((p) => ({
+                  id: p.id,
+                  name: p.name,
+                }))}
+                activeId={activeProject.id}
+                onSelect={(id) => setActiveId(id)}
+              />
+            ) : activeProject?.id === "clipstick" ? (
+              <ClipStickCard
                 onOpenPreview={() => setPreviewProject(activeProject)}
                 onOpenStory={() => setStoryProject(activeProject)}
                 navItems={allProjects.map((p) => ({

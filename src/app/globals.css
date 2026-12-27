@@ -907,6 +907,92 @@
   color: #e6e8a5;
 }
 
+/* Variação ClipStick (fiel ao clipstick-card.png: verde floresta #1f4436, laranja #f2611d, rosa #f5bcc4, creme #f6efe4) */
+.cs-card {
+  background:
+    radial-gradient(circle at 78% 22%, rgba(245, 188, 196, 0.14) 0%, transparent 45%),
+    radial-gradient(circle at 18% 88%, rgba(242, 97, 29, 0.12) 0%, transparent 42%),
+    linear-gradient(124deg, #21493a 0%, #173429 55%, #10251d 100%);
+  border-color: rgba(246, 239, 228, 0.14);
+}
+
+.cs-card:hover {
+  border-color: rgba(242, 97, 29, 0.5);
+}
+
+.cs-pill-orange {
+  background: #f2611d;
+  color: #fffaf2;
+}
+
+.cs-pill-pink {
+  background: #f5bcc4;
+  color: #161412;
+}
+
+.cs-title {
+  margin: 0;
+  font-size: clamp(26px, min(5.4cqi, 5vh), 48px);
+  font-weight: 900;
+  line-height: 0.96;
+  letter-spacing: -0.035em;
+}
+
+.cs-title-clip {
+  color: #f6efe4;
+}
+
+.cs-title-stick {
+  color: #f2611d;
+}
+
+.cs-desc {
+  color: rgba(246, 239, 228, 0.84);
+}
+
+.cs-app-icon {
+  width: clamp(26px, min(4.2cqi, 3.6vh), 38px);
+  height: clamp(26px, min(4.2cqi, 3.6vh), 38px);
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  flex: none;
+  background: #f6efe4;
+}
+
+.cs-app-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cs-cta-pill {
+  background: #f6efe4;
+  color: #161412;
+}
+
+.cs-card:hover .cs-cta-pill {
+  background: #f2611d;
+  color: #fffaf2;
+}
+
+.cs-mascot-svg {
+  position: absolute;
+  right: 1%;
+  bottom: -6%;
+  height: 122%;
+  width: auto;
+  max-width: 47%;
+  display: block;
+  filter: drop-shadow(0 16px 28px rgba(0, 0, 0, 0.48));
+  transform-origin: center bottom;
+  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cs-card:hover .cs-mascot-svg {
+  transform: translateY(-6px) scale(1.025);
+}
+
 @media (max-width: 767px) {
   .zl-stage-wrap {
     min-height: 0;

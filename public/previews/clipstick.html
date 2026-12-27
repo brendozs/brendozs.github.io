@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ClipStick — Preview Tela Inicial</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Caveat:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f6efe4;--ink:#161412;--orange:#f2611d;--green:#1f4436;--pink:#f5bcc4;--sage:#98a58a;--muted:#6b645c;--card:#fffaf2}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;min-height:100vh;min-height:100dvh;overflow-x:hidden;padding:calc(env(safe-area-inset-top) + 10px) env(safe-area-inset-right) calc(env(safe-area-inset-bottom) + 12px) env(safe-area-inset-left)}
+@media(max-width:440px){body{padding-top:38px}}
+@media(max-width:959px){*{scrollbar-width:none}*::-webkit-scrollbar{display:none}}
+main{max-width:1080px;width:100%;margin:auto;padding:clamp(14px,4vw,36px);display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
+section{min-width:0;width:100%;max-width:520px;margin-inline:auto}
+.hand,.tab,.go,.paste,.q span,.chip-btn,.acct-link{font-family:Caveat,cursive;font-weight:700}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font:28px 'DM Serif Display',serif;color:inherit;text-decoration:none}
+.hdr-right{display:flex;align-items:center;gap:14px}
+.acct-link{font-size:21px;padding:6px 14px;border:2px solid var(--ink);border-radius:12px 15px 10px 14px;background:var(--green);color:var(--paper);text-decoration:none;box-shadow:3px 3px 0 var(--ink);white-space:nowrap;display:inline-flex;align-items:center;gap:8px;cursor:pointer}
+.art-wrap{position:relative;width:min(100%,430px);margin:0 auto 6px}
+.art-wrap .note{position:absolute;top:-6px;right:4px;font-size:21px;line-height:1;transform:rotate(-6deg);text-align:center;border-bottom:2px solid var(--ink);background:var(--paper);padding:2px 8px 4px;border-radius:8px}
+.art{width:min(100%,430px);height:auto;display:block;margin:0 auto}
+.art text{font-family:Caveat,cursive;font-weight:700;text-anchor:middle}
+h1{font:clamp(36px,11vw,58px)/1 'DM Serif Display',serif}
+h1 em{display:block;font:700 1em/1.1 Caveat,cursive;color:var(--orange);transform:rotate(-2deg)}
+.sub{color:var(--muted);margin-top:14px;max-width:38ch}
+nav{display:flex;gap:6px;border-bottom:2px solid var(--ink)}
+.tab{flex:1;min-width:0;min-height:48px;background:none;border:0;font-size:clamp(19px,6vw,24px);padding:8px 2px;border-radius:14px 18px 0 0;cursor:pointer;color:var(--ink);white-space:nowrap}
+.tab[aria-selected=true]{background:var(--green);color:var(--paper)}
+.panel{background:var(--card);border:2px solid var(--ink);border-top:0;border-radius:0 0 18px 16px;padding:clamp(14px,4.5vw,22px);box-shadow:5px 6px 0 var(--ink);display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-content:start}
+.panel[hidden]{display:none}
+label.t{font:22px 'DM Serif Display',serif}
+.url{display:flex;gap:8px;min-width:0}
+input[type=url],input[type=number],select{flex:1;min-width:0;font:16px Inter,sans-serif;padding:14px;border:2px solid var(--ink);border-radius:12px 9px 13px 8px;background:#fff;color:var(--ink);width:100%}
+.paste{flex:none;min-height:48px;font-size:23px;padding:0 clamp(12px,3.5vw,18px);background:var(--pink);border:2px solid var(--ink);border-radius:10px 14px 9px 13px;cursor:pointer;color:var(--ink)}
+.quals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.q{display:block;position:relative}
+.q input{position:absolute;opacity:0}
+.q span{display:grid;place-items:center;min-height:48px;text-align:center;font-size:clamp(20px,6vw,23px);padding:8px 4px;border:2px solid var(--ink);border-radius:14px 10px 15px 9px;cursor:pointer}
+.q input:checked+span{background:var(--orange);transform:rotate(-1.5deg);box-shadow:3px 3px 0 var(--ink)}
+.go{background:var(--ink);color:var(--paper);border:0;min-height:56px;font-size:clamp(23px,7vw,29px);padding:13px;border-radius:6px 9px 5px 10px;cursor:pointer;width:100%;text-align:center;display:block}
+.go b{color:var(--orange)}
+.go.green{background:var(--green);color:var(--paper)}
+.chip-btn{font-size:21px;padding:8px 14px;border:2px solid var(--ink);border-radius:10px 14px 9px 13px;background:var(--paper);color:var(--ink);cursor:pointer;text-decoration:none;text-align:center;display:inline-flex;align-items:center;justify-content:center}
+.chip-btn.pink{background:var(--pink)}
+.row-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lib-item{border:2px solid var(--ink);border-radius:14px;padding:12px;background:#fff;display:grid;gap:6px}
+.lib-title{font:18px 'DM Serif Display',serif}
+.lib-meta{font-size:12.5px;color:var(--muted)}
+footer{color:var(--muted);font-size:13px;text-align:center;margin-top:16px}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:9px 16px;border-radius:999px;font-size:12.5px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;z-index:40;white-space:nowrap}
+.toast.show{opacity:1}
+@media(max-width:859px){.art{width:auto!important;height:clamp(96px,18vh,150px)!important;max-width:100%;margin:0 auto 4px}}
+@media(min-width:860px){
+  main{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px clamp(24px,5vw,64px);align-content:center;min-height:100dvh;padding:28px 36px}
+  header{grid-column:1/-1}
+  h1{font-size:clamp(36px,5.4vw,66px);text-align:left}
+  .sub{margin-inline:0;text-align:left}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <a class="logo" href="#" onclick="event.preventDefault()">ClipStick</a>
+  <div class="hdr-right">
+    <button type="button" class="acct-link" onclick="showToast('Preview visual — 3 créditos gratuitos no app')">Brendo · 3 créditos</button>
+  </div>
+</header>
+
+<section>
+<div class="art-wrap">
+<div class="hand note">Cole, baixe,<br>mande no zap</div>
+<svg class="art" viewBox="0 0 400 280" aria-hidden="true">
+<g stroke="#161412" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="200" cy="145" r="128" fill="#f5bcc4" stroke="none"/>
+<g transform="rotate(-12 70 80)"><rect x="24" y="30" width="92" height="112" rx="10" fill="#1f4436"/><path d="M55 62l38 23-38 23z" fill="#fffaf2"/></g>
+<g transform="rotate(10 335 75)"><rect x="292" y="24" width="90" height="106" rx="10" fill="#98a58a"/><path d="M322 96V55l32-8v40" fill="none"/><circle cx="313" cy="97" r="10" fill="#161412"/><circle cx="345" cy="89" r="10" fill="#161412"/></g>
+<g transform="rotate(-8 65 220)"><rect x="18" y="188" width="92" height="66" rx="10" fill="#fffaf2"/><text x="64" y="230" font-size="30" stroke="none">kkkk</text></g>
+<g transform="rotate(8 335 210)"><rect x="290" y="178" width="86" height="72" rx="10" fill="#f2611d"/><path d="M333 232c-42-26-12-52 0-30 12-22 42 4 0 30z" fill="#fffaf2"/></g>
+<path d="M115 62q0-22 22-22h126q22 0 22 22v105l-68 68h-80q-22 0-22-22z" fill="#f2611d"/>
+<path d="M285 167h-48q-20 0-20 20v48z" fill="#fffaf2"/>
+<path d="M118 76c5-52 70-58 90-40 38-18 80 8 74 48-28 2-52-8-66-24-22 22-60 30-98 16z" fill="#161412"/>
+<path d="M150 104q12-12 24 0M226 104q12-12 24 0" fill="none" stroke-width="5"/>
+<circle cx="140" cy="126" r="11" fill="#f5bcc4" stroke="none"/><circle cx="260" cy="126" r="11" fill="#f5bcc4" stroke="none"/>
+<path d="M174 124q26 42 52 0z" fill="#fffaf2"/>
+<rect x="160" y="170" width="54" height="92" rx="10" fill="#161412" transform="rotate(-9 187 216)"/>
+<path d="M177 201l24 13-23 16z" fill="#fffaf2" stroke="none"/>
+<path d="M115 170q5 55 49 52M285 130q45 5 40-25" fill="none" stroke-width="7"/>
+<circle cx="167" cy="224" r="12" fill="#fffaf2"/>
+<path d="M145 24l-8-16M200 20V5M255 24l9-16" fill="none" stroke="#f2611d" stroke-width="4"/>
+</g></svg>
+</div>
+<h1>Baixe o vídeo.<em>Vire figurinha.</em></h1>
+<p class="sub">Cole um link, guarde na biblioteca e crie figurinhas animadas para o WhatsApp direto do celular.</p>
+</section>
+
+<section>
+<nav role="tablist">
+ <button class="tab" role="tab" aria-selected="true" data-p="baixar">Baixar</button>
+ <button class="tab" role="tab" aria-selected="false" data-p="figurinha">Figurinha</button>
+ <button class="tab" role="tab" aria-selected="false" data-p="biblioteca">Biblioteca (2)</button>
+</nav>
+
+<form class="panel" id="baixar" onsubmit="event.preventDefault(); showToast('Preview visual — no app real baixa via yt-dlp + FFmpeg')">
+ <label class="t" for="url">Qual é o vídeo?</label>
+ <div class="url"><input id="url" type="url" placeholder="Link do YouTube, Reels…"><button type="button" class="paste" onclick="document.getElementById('url').value='https://youtube.com/watch?v=demo'; showToast('Link exemplo colado')">Colar</button></div>
+ <div class="quals">
+  <label class="q"><input type="radio" name="q" value="best" checked><span>Melhor MP4</span></label>
+  <label class="q"><input type="radio" name="q" value="1080"><span>Até 1080p</span></label>
+  <label class="q"><input type="radio" name="q" value="720"><span>Até 720p</span></label>
+  <label class="q"><input type="radio" name="q" value="mp3"><span>Áudio MP3</span></label>
+ </div>
+ <button class="go" type="submit">Baixar e salvar vídeo <b>→</b></button>
+</form>
+
+<div class="panel" id="figurinha" hidden>
+ <label class="t">Sua figurinha</label>
+ <p style="color:var(--muted);font-size:14px">Escolha um vídeo já baixado ou envie direto da galeria do celular. A figurinha sai em <b>WebP animado 512×512, sem áudio</b> (padrão do WhatsApp, até 500 KB).</p>
+ <div class="row-2">
+   <button type="button" class="chip-btn pink" onclick="showToast('Preview visual — upload de até 100 MB da galeria')">Enviar da galeria</button>
+   <select><option>Clipe exemplo (0:14)</option><option>Meme grupo (0:08)</option></select>
+ </div>
+ <div class="row-2">
+   <div><label style="font-size:13px;font-weight:600">Início (s)</label><input type="number" min="0" step="0.5" value="0"></div>
+   <div><label style="font-size:13px;font-weight:600">Duração (1–6s)</label><input type="number" min="1" max="6" step="0.5" value="5"></div>
+ </div>
+ <button type="button" class="go green" onclick="showToast('Preview visual — converte com FFmpeg para WebP 512×512')">Gerar figurinha <b>→</b></button>
+</div>
+
+<div class="panel" id="biblioteca" hidden>
+ <label class="t">Sua estante</label>
+ <div class="lib-item">
+   <div class="lib-title">Clipe de exemplo — 1080p MP4</div>
+   <div class="lib-meta">Salvo no SQLite · 14s · Pronto para virar figurinha</div>
+ </div>
+ <div class="lib-item">
+   <div class="lib-title">Figurinha animada — 512×512 WebP</div>
+   <div class="lib-meta">342 KB · Padrão WhatsApp (&lt;= 500 KB)</div>
+ </div>
+</div>
+
+<footer>No iPhone, instale pelo Safari: <b>Compartilhar → Adicionar à Tela de Início</b>.<br>Para usar no WhatsApp, toque em <b>Enviar no Zap</b> ou abra o arquivo .webp no Sticker Maker.</footer>
+</section>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+document.querySelectorAll('.tab').forEach(t => {
+  t.onclick = () => {
+    document.querySelectorAll('.tab').forEach(x => {
+      const on = x === t;
+      x.setAttribute('aria-selected', on);
+      document.getElementById(x.dataset.p).hidden = !on;
+    });
+  };
+});
+let tmr;
+function showToast(msg){
+  const el = document.getElementById('toast');
+  el.textContent = msg; el.classList.add('show');
+  clearTimeout(tmr); tmr = setTimeout(() => el.classList.remove('show'), 2200);
+}
+</script>
+</body>
+</html>

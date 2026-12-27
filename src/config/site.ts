@@ -271,22 +271,54 @@ export const siteConfig = {
       name: "ClipStick",
       kind: "app",
       isPrivate: true,
-      badge: "Em obras",
-      platforms: ["WEB", "UI"],
-      stackTags: ["TypeScript", "React", "Web App"],
+      badge: "Finalizado · Pausado",
+      platforms: ["PWA", "DOCKER"],
+      stackTags: ["Python", "SQLite", "FFmpeg", "yt-dlp", "PWA", "Docker"],
       description:
-        "App focado em agilidade para organizar e compartilhar clipes e figurinhas sem fricção direto do navegador.",
+        "Do vídeo à figurinha animada do WhatsApp: baixe vídeos via link ou suba da galeria, corte o trecho e exporte em WebP 512×512 (<= 500 KB) direto do celular.",
       pillText: "Ver preview",
-      chips: ["⚡", "✂️", "🎨"],
-      gradient: "linear-gradient(135deg, #2a2a32 0%, #19191f 55%, #0f0f13 100%)",
-      accentGlow: "rgba(228, 228, 236, 0.14)",
-      status: "obras",
+      chips: ["🎬", "✂️", "🎨"],
+      gradient: "linear-gradient(124deg, #21493a 0%, #173429 55%, #10251d 100%)",
+      accentGlow: "rgba(242, 97, 29, 0.18)",
+      iconSrc: "/projects/clipstick/icon-192.png",
+      previewHtmlSrc: "/previews/clipstick.html",
+      status: "finalizado",
+      statusLabel: "Finalizado · Pausado",
       startedAt: "21/12/2026",
-      language: "TypeScript",
-      why: "Criar uma ferramenta rápida e visual para manipular e gerenciar conteúdo sem depender de apps pesados.",
+      language: "Python",
+      why: "Baixar vídeos rápidos da internet ou subir da galeria e transformar qualquer trecho em figurinha animada do WhatsApp (WebP 512×512 até 500 KB) direto pelo navegador/PWA.",
+      whyCreated:
+        "O ClipStick nasceu para resolver um problema prático do dia a dia: baixar vídeos rápidos da internet (YouTube, Instagram, TikTok, X, Vimeo) ou subir vídeos da galeria do celular e transformar qualquer trecho em figurinha animada do WhatsApp (WebP 512×512 até 500 KB) direto pelo navegador/PWA, sem depender de apps cheios de anúncios invasivos.",
+      builtHighlights: [
+        "Backend em Python + SQLite + FFmpeg empacotado em Docker (pronto para rodar local ou grátis no Hugging Face Spaces).",
+        "Download de vídeos via URL (yt-dlp) e upload direto da galeria do celular (até 100 MB).",
+        "Recorte de trecho e conversão automática para figurinha animada no padrão do WhatsApp (WebP 512×512, otimizado para <= 500 KB).",
+        "Sistema de conta, créditos de download, tela de apresentação editorial e suporte a PWA instalável no iPhone/Android.",
+        "Identidade visual autoral (verde floresta, laranja figurinha, creme papel, mascote próprio e logos em SVG/PNG).",
+      ],
+      stoppedTitle: "Por que parei · Limitações reais (por ser PWA / Web)",
+      whyStopped:
+        "O projeto está finalizado e funciona bem, mas decidi encerrar novas evoluções por conta das barreiras práticas do ecossistema web/PWA para figurinhas:",
+      stoppedPoints: [
+        {
+          title: "Sem envio direto para o pacote de figurinhas do WhatsApp",
+          detail:
+            "O WhatsApp só aceita importação direta de packs de figurinhas via apps nativos (Android/iOS SDK); um PWA só consegue baixar o arquivo .webp ou abrir a folha padrão de compartilhamento do celular.",
+        },
+        {
+          title: "Sem figurinhas com áudio",
+          detail:
+            "O formato WebP animado padrão de figurinhas não suporta faixa de áudio embutida no fluxo web/PWA.",
+        },
+        {
+          title: "Instabilidade em downloads de redes sociais",
+          detail:
+            "Plataformas como YouTube, Instagram e TikTok bloqueiam IPs de servidores compartilhados com frequência, exigindo manutenção constante de cookies/yt-dlp.",
+        },
+      ],
       challenge:
-        "Equilibrar velocidade de interação no desktop e fluidez no fluxo de conta do usuário.",
-      nextStep: "Finalizar a nova interface e preparar a versão estável.",
+        "Orquestrar download via yt-dlp, corte e compressão com FFmpeg para WebP 512×512 <= 500 KB dentro de um container Docker gratuito mantendo uma interface PWA rápida no iPhone.",
+      nextStep: "Projeto finalizado e arquivado com aprendizado completo em FFmpeg, yt-dlp e Docker.",
     },
     {
       id: "zelo-app",
