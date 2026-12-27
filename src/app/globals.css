@@ -504,7 +504,7 @@
 
   .zw-nav-dots {
     top: 4px;
-    right: 8px;
+    left: 8px;
   }
 
   .zw-card {
@@ -613,8 +613,8 @@
 
 .zl-nav-dots {
   position: absolute;
-  top: clamp(4px, 0.8vh, 10px);
-  right: 12px;
+  top: clamp(2px, 0.5vh, 8px);
+  left: 16px;
   z-index: 20;
   display: flex;
   align-items: center;
@@ -998,6 +998,11 @@
     min-height: 0;
     height: auto;
     padding-top: 24px;
+  }
+
+  .zl-nav-dots {
+    top: 4px;
+    left: 8px;
   }
 
   .zl-card {

@@ -59,6 +59,7 @@ export function PortfolioHub() {
     siteConfig.showcaseProjects[0]?.id ?? "zapwrap"
   );
   const [tilePage, setTilePage] = useState(0);
+  const [isHeroPaused, setIsHeroPaused] = useState(false);
 
   // Modais internos (Preview Visual do Projeto + História + Contato)
   const [previewProject, setPreviewProject] = useState<PortfolioItem | null>(
@@ -127,6 +128,38 @@ export function PortfolioHub() {
       showcase: sp,
     }));
   }, []);
+
+  // Rotação automática dos cards do hero a cada 6s (pausa no hover, busca ou modal aberto)
+  useEffect(() => {
+    if (
+      isHeroPaused ||
+      previewProject ||
+      storyProject ||
+      showContactModal ||
+      search.trim().length > 0 ||
+      allProjects.length <= 1
+    ) {
+      return;
+    }
+
+    const id = window.setInterval(() => {
+      setActiveId((current) => {
+        const idx = allProjects.findIndex((p) => p.id === current);
+        const nextIdx = idx >= 0 ? (idx + 1) % allProjects.length : 0;
+        return allProjects[nextIdx]?.id ?? current;
+      });
+    }, 6000);
+
+    return () => window.clearInterval(id);
+  }, [
+    isHeroPaused,
+    previewProject,
+    storyProject,
+    showContactModal,
+    search,
+    allProjects,
+    activeId,
+  ]);
 
   const filteredProjects = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -316,6 +349,11 @@ export function PortfolioHub() {
           {/* COLUNA ESQUERDA */}
           <div className="grid min-h-0 min-w-0 grid-rows-[auto_auto_auto] gap-3 lg:grid-rows-[minmax(0,1.45fr)_minmax(0,1.05fr)_minmax(0,0.62fr)] lg:gap-[clamp(10px,1vw,14px)]">
             {/* A) BANNER SHOWCASE PRINCIPAL */}
+            <div
+              className="flex min-h-0 min-w-0 flex-col"
+              onMouseEnter={() => setIsHeroPaused(true)}
+              onMouseLeave={() => setIsHeroPaused(false)}
+            >
             {activeProject?.id === "delima-analytics" ? (
               <DeLimaCard
                 onOpenPreview={() => setPreviewProject(activeProject)}
@@ -362,43 +400,43 @@ export function PortfolioHub() {
               />
             ) : activeProject?.kind === "technical" ? (
               /* MÓDULO TÉCNICO MONOCROMÁTICO PLATINUM (SPC SCRAPER) */
-              <section className="tech-blueprint flex min-h-[210px] flex-col justify-between overflow-hidden rounded-[24px] border border-white/12 p-5 text-white lg:min-h-0">
-                <div className="relative z-10 flex items-center justify-between gap-2">
-                  <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="font-tech rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[11px] font-medium text-zinc-100">
-                      {activeShowcase.badge}
-                    </span>
-                    {activeShowcase.platforms.map((p) => (
-                      <span
-                        key={p}
-                        className="font-tech rounded-lg border border-zinc-700 bg-zinc-900/90 px-2 py-0.5 text-[10px] text-zinc-300"
-                      >
-                        {p}
-                      </span>
-                    ))}
-                  </div>
-
-                  <div className="flex items-center gap-1.5">
-                    {allProjects.map((item) => {
-                      const isCurrent = item.id === activeProject.id;
-                      return (
-                        <button
-                          key={item.id}
-                          type="button"
-                          aria-label={`Selecionar ${item.name}`}
-                          onClick={() => setActiveId(item.id)}
-                          className="h-1.5 rounded-full border-0 transition-all cursor-pointer"
-                          style={{
-                            width: isCurrent ? "22px" : "9px",
-                            background: isCurrent
-                              ? "#ffffff"
-                              : "rgba(255,255,255,0.3)",
-                          }}
-                        />
-                      );
-                    })}
-                  </div>
+              <div className="zl-stage-wrap">
+                <div className="zl-nav-dots">
+                  {allProjects.map((item) => {
+                    const isCurrent = item.id === activeProject.id;
+                    return (
+                      <button
+                        key={item.id}
+                        type="button"
+                        aria-label={`Selecionar ${item.name}`}
+                        onClick={() => setActiveId(item.id)}
+                        className="h-1.5 rounded-full border-0 transition-all cursor-pointer"
+                        style={{
+                          width: isCurrent ? "24px" : "10px",
+                          background: isCurrent
+                            ? "#ffffff"
+                            : "rgba(255,255,255,0.35)",
+                        }}
+                      />
+                    );
+                  })}
                 </div>
+                <section className="tech-blueprint flex min-h-0 flex-1 flex-col justify-between overflow-hidden rounded-[24px] border border-white/12 p-5 text-white">
+                  <div className="relative z-10 flex items-center justify-between gap-2">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span className="font-tech rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[11px] font-medium text-zinc-100">
+                        {activeShowcase.badge}
+                      </span>
+                      {activeShowcase.platforms.map((p) => (
+                        <span
+                          key={p}
+                          className="font-tech rounded-lg border border-zinc-700 bg-zinc-900/90 px-2 py-0.5 text-[10px] text-zinc-300"
+                        >
+                          {p}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
 
                 <div className="relative z-10 my-auto flex flex-col gap-3 py-2 sm:flex-row sm:items-center sm:justify-between">
                   <div className="max-w-[54%] space-y-1.5">
@@ -462,6 +500,7 @@ export function PortfolioHub() {
                   </span>
                 </div>
               </section>
+              </div>
             ) : (
               /* MÓDULO PLATINUM PADRÃO (ClipStick, Zelo) */
               <section className="relative flex min-h-[210px] flex-col justify-between overflow-hidden rounded-[24px] border border-[var(--border-subtle)] bg-gradient-to-br from-zinc-800 via-zinc-900 to-zinc-950 p-5 text-white lg:min-h-0">
@@ -550,6 +589,7 @@ export function PortfolioHub() {
                 </div>
               </section>
             )}
+            </div>
 
             {/* B) FAIXA "PROJETOS & SISTEMAS" */}
             <section className="flex min-h-0 flex-col gap-2">
