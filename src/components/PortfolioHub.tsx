@@ -17,8 +17,11 @@ import { DeLimaCard } from "./DeLimaCard";
 import { ClipStickCard } from "./ClipStickCard";
 import { ProjectPreviewModal } from "./ProjectPreviewModal";
 import { ProjectStoryModal } from "./ProjectStoryModal";
+import { ArchitecturePage } from "./ArchitecturePage";
+import { EbooksPage } from "./EbooksPage";
 
 type CategoryFilter = "all" | "app" | "technical";
+type PortfolioPage = "home" | "architecture" | "ebooks";
 
 interface PortfolioItem {
   id: string;
@@ -52,7 +55,8 @@ export function PortfolioHub() {
     null
   );
 
-  // Navegação e filtros
+  // Navegação por páginas distintas (Apps Hub | Arquitetura SPC -> DeLima | E-books) e filtros
+  const [activePage, setActivePage] = useState<PortfolioPage>("home");
   const [category, setCategory] = useState<CategoryFilter>("all");
   const [search, setSearch] = useState("");
   const [activeId, setActiveId] = useState<string>(
@@ -228,11 +232,12 @@ export function PortfolioHub() {
         <button
           type="button"
           onClick={() => {
+            setActivePage("home");
             setCategory("all");
             setSearch("");
             setTilePage(0);
           }}
-          title="Portfólio"
+          title="Portfólio — Início"
           className="flex h-10 w-10 items-center justify-center rounded-2xl text-base font-extrabold tracking-tighter text-[var(--fg)] transition hover:bg-white/10 cursor-pointer"
         >
           {siteConfig.brand}
@@ -241,19 +246,19 @@ export function PortfolioHub() {
         <nav className="flex flex-row items-center gap-2 lg:flex-col lg:gap-3">
           {(
             [
-              { id: "all", icon: "⌂", label: "Todos os projetos" },
-              { id: "app", icon: "◈", label: "Apps & PWAs" },
-              { id: "technical", icon: "⌘", label: "Sistemas & Pipelines" },
+              { id: "home", icon: "⌂", label: "Apps & PWAs" },
+              { id: "architecture", icon: "⌘", label: "Arquitetura · SPC → DeLima" },
+              { id: "ebooks", icon: "▤", label: "E-books & Materiais" },
             ] as const
           ).map((item) => {
-            const active = category === item.id;
+            const active = activePage === item.id;
             return (
               <button
                 key={item.id}
                 type="button"
                 title={item.label}
                 onClick={() => {
-                  setCategory(item.id);
+                  setActivePage(item.id);
                   setTilePage(0);
                 }}
                 className={`flex h-10 w-10 items-center justify-center rounded-2xl text-base transition cursor-pointer ${
@@ -309,30 +314,59 @@ export function PortfolioHub() {
             </span>
           </div>
 
-          <div className="flex flex-1 items-center justify-end gap-2 sm:flex-initial">
-            <div className="hub-pill relative flex w-full max-w-[260px] items-center px-3.5 py-1.5 sm:w-[230px]">
-              <span className="mr-2 text-xs text-[var(--muted)]">⌕</span>
-              <input
-                type="text"
-                value={search}
-                onChange={(e) => {
-                  setSearch(e.target.value);
-                  setTilePage(0);
-                }}
-                placeholder="Buscar projeto ou stack..."
-                aria-label="Buscar projeto ou stack"
-                className="w-full bg-transparent text-xs text-[var(--fg)] placeholder:text-[var(--muted)] focus:outline-none"
-              />
-              {search && (
-                <button
-                  type="button"
-                  onClick={() => setSearch("")}
-                  className="ml-1 text-xs text-[var(--muted)] hover:text-[var(--fg)] cursor-pointer"
-                >
-                  ×
-                </button>
-              )}
+          <div className="flex flex-1 flex-wrap items-center justify-end gap-2 sm:flex-initial">
+            {/* Seletor visual de páginas/módulos */}
+            <div className="hub-pill inline-flex items-center p-0.5 text-[11px]">
+              {(
+                [
+                  { id: "home", label: "Apps" },
+                  { id: "architecture", label: "Arquitetura" },
+                  { id: "ebooks", label: "E-books" },
+                ] as const
+              ).map((tab) => {
+                const isTab = activePage === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => setActivePage(tab.id)}
+                    className={`rounded-full px-2.5 py-1 font-semibold transition cursor-pointer ${
+                      isTab
+                        ? "hub-accent-btn shadow"
+                        : "text-[var(--muted)] hover:text-[var(--fg)]"
+                    }`}
+                  >
+                    {tab.label}
+                  </button>
+                );
+              })}
             </div>
+
+            {activePage === "home" && (
+              <div className="hub-pill relative flex w-full max-w-[220px] items-center px-3 py-1.5 sm:w-[190px]">
+                <span className="mr-2 text-xs text-[var(--muted)]">⌕</span>
+                <input
+                  type="text"
+                  value={search}
+                  onChange={(e) => {
+                    setSearch(e.target.value);
+                    setTilePage(0);
+                  }}
+                  placeholder="Buscar projeto..."
+                  aria-label="Buscar projeto ou stack"
+                  className="w-full bg-transparent text-xs text-[var(--fg)] placeholder:text-[var(--muted)] focus:outline-none"
+                />
+                {search && (
+                  <button
+                    type="button"
+                    onClick={() => setSearch("")}
+                    className="ml-1 text-xs text-[var(--muted)] hover:text-[var(--fg)] cursor-pointer"
+                  >
+                    ×
+                  </button>
+                )}
+              </div>
+            )}
 
             <button
               type="button"
@@ -344,7 +378,29 @@ export function PortfolioHub() {
           </div>
         </header>
 
-        {/* CORPO PRINCIPAL EM 2 COLUNAS */}
+        {/* PÁGINAS DISTINTAS: ARQUITETURA | E-BOOKS | APPS HUB */}
+        {activePage === "architecture" ? (
+          <ArchitecturePage
+            onOpenDeLimaPreview={() => {
+              const dl = allProjects.find((p) => p.id === "delima-analytics");
+              if (dl) setPreviewProject(dl);
+            }}
+            onOpenSpcDetails={() => {
+              const spc = allProjects.find((p) => p.id === "spc");
+              if (spc) setPreviewProject(spc);
+            }}
+            onOpenDeLimaStory={() => {
+              const dl = allProjects.find((p) => p.id === "delima-analytics");
+              if (dl) setStoryProject(dl);
+            }}
+          />
+        ) : activePage === "ebooks" ? (
+          <EbooksPage
+            ebooks={siteConfig.ebooks}
+            onOpenContact={() => setShowContactModal(true)}
+          />
+        ) : (
+        /* CORPO PRINCIPAL EM 2 COLUNAS (APPS & PWAS) */
         <div className="grid min-h-0 flex-1 grid-cols-1 gap-3 lg:grid-cols-[minmax(0,1.75fr)_minmax(0,1fr)] lg:gap-[clamp(10px,1.1vw,18px)]">
           {/* COLUNA ESQUERDA */}
           <div className="grid min-h-0 min-w-0 grid-rows-[auto_auto_auto] gap-3 lg:grid-rows-[minmax(0,1.45fr)_minmax(0,1.05fr)_minmax(0,0.62fr)] lg:gap-[clamp(10px,1vw,14px)]">
@@ -741,42 +797,59 @@ export function PortfolioHub() {
           </div>
 
           {/* COLUNA DIREITA INTERNA */}
-          <div className="grid min-h-0 min-w-0 grid-rows-[auto_auto] gap-3 lg:grid-rows-[minmax(0,1fr)_minmax(0,1.22fr)] lg:gap-[clamp(10px,1vw,14px)]">
-            {/* 1. LISTA RÁPIDA DE PROJETOS */}
-            <section className="flex min-h-0 flex-col justify-between gap-1.5">
-              {allProjects.slice(0, 5).map((project) => {
-                const isSelected = project.id === activeProject?.id;
-                const isTech = project.kind === "technical";
-                return (
-                  <button
-                    key={project.id}
-                    type="button"
-                    data-active={isSelected}
-                    onClick={() => setActiveId(project.id)}
-                    className="hub-list-item flex min-h-0 flex-1 items-center justify-between gap-3 rounded-[16px] px-3 py-1.5 text-left cursor-pointer"
-                  >
-                    <div className="flex min-w-0 items-center gap-2.5">
-                      {renderProjectIcon(project, "h-9 w-9")}
-                      <div className="min-w-0">
-                        <p className="m-0 truncate text-xs font-bold text-[var(--fg)] sm:text-[13px]">
-                          {project.name}
-                        </p>
-                        <p className="m-0 truncate text-[11px] text-[var(--muted)]">
-                          {isTech
-                            ? "Node · Puppeteer · Docker"
-                            : project.stackTags.slice(0, 2).join(" · ")}
-                        </p>
-                      </div>
-                    </div>
-                    <div className="flex shrink-0 items-center gap-2">
-                      <span className="font-tech hidden text-[10px] text-[var(--muted)] sm:inline">
-                        {project.showcase.startedAt}
-                      </span>
-                      <span className="text-sm text-[var(--muted)]">›</span>
-                    </div>
-                  </button>
-                );
-              })}
+          <div className="grid min-h-0 min-w-0 grid-rows-[auto_auto] gap-3 lg:grid-rows-[auto_minmax(0,1fr)] lg:gap-[clamp(10px,1vw,14px)]">
+            {/* 1. DOCK RÁPIDO — SOMENTE ÍCONES DOS PROJETOS */}
+            <section className="hub-card flex shrink-0 flex-col gap-3 p-3.5">
+              <div className="flex items-center justify-between gap-2">
+                <h2 className="m-0 text-xs font-bold uppercase tracking-wider text-[var(--muted)]">
+                  Acesso rápido
+                </h2>
+                <button
+                  type="button"
+                  onClick={() => setActivePage("architecture")}
+                  className="font-tech text-[10.5px] text-[var(--muted)] transition hover:text-[var(--fg)] cursor-pointer"
+                >
+                  Diagrama SPC → DeLima
+                </button>
+              </div>
+
+              <div className="grid grid-cols-5 gap-2">
+                {allProjects.map((project) => {
+                  const isSelected = project.id === activeProject?.id;
+                  const meta = STATUS_META[project.status];
+                  return (
+                    <button
+                      key={project.id}
+                      type="button"
+                      title={`${project.name} · Início ${project.showcase.startedAt}`}
+                      aria-label={project.name}
+                      onClick={() => setActiveId(project.id)}
+                      className={`group relative flex aspect-square items-center justify-center rounded-2xl border p-1.5 transition cursor-pointer ${
+                        isSelected
+                          ? "border-[var(--border-strong)] bg-white/12 shadow-[0_8px_22px_rgba(0,0,0,0.45)] scale-[1.04]"
+                          : "border-[var(--border-subtle)] bg-[var(--pill-bg)] hover:border-[var(--border-strong)] hover:scale-[1.03]"
+                      }`}
+                    >
+                      {renderProjectIcon(project, "h-full w-full")}
+                      <span
+                        className="absolute right-1 bottom-1 h-2 w-2 rounded-full ring-2 ring-black/80"
+                        style={{ backgroundColor: meta.color }}
+                      />
+                    </button>
+                  );
+                })}
+              </div>
+
+              {activeProject && (
+                <div className="flex items-center justify-between gap-2 border-t border-[var(--border-subtle)] pt-2 text-[11px]">
+                  <span className="truncate font-semibold text-[var(--fg)]">
+                    {activeProject.name}
+                  </span>
+                  <span className="font-tech shrink-0 text-[10px] text-[var(--muted)]">
+                    Início {activeProject.showcase.startedAt}
+                  </span>
+                </div>
+              )}
             </section>
 
             {/* 2. CARD "VISÃO GERAL" (Orb Platinum Metálico) */}
@@ -838,6 +911,7 @@ export function PortfolioHub() {
             </section>
           </div>
         </div>
+        )}
       </div>
 
       {/* 3. RAIL DIREITA */}

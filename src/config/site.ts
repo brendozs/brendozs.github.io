@@ -20,6 +20,17 @@ export interface PipelineStep {
   tone?: "cyan" | "emerald" | "amber" | "zinc";
 }
 
+export interface EbookItem {
+  id: string;
+  title: string;
+  description: string;
+  year: string;
+  pages?: string;
+  tags: string[];
+  coverSrc?: string;
+  previewUrl?: string;
+}
+
 export interface ShowcaseProject {
   id: string;
   name: string;
@@ -346,6 +357,11 @@ export const siteConfig = {
       nextStep: "Evoluir planos semanais adaptativos de rotina com IA.",
     },
   ] as ShowcaseProject[],
+
+  /**
+   * E-books autorais exibidos na página dedicada de E-books.
+   */
+  ebooks: [] as EbookItem[],
 
   /**
    * Notas personalizadas por nome exato de repositório público do GitHub (opcional).
