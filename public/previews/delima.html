@@ -6,7 +6,7 @@
   <title>DeLima Analytics — Tela de Início</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Manrope:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Manrope:wght@200;300;400;500;600;700;800&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #09090b;
@@ -45,14 +45,13 @@
       overflow-x: clip;
     }
 
-    @media (max-width: 959px) {
+    @media (max-width: 820px) {
       * { scrollbar-width: none; }
       *::-webkit-scrollbar { display: none; }
     }
 
     body {
       min-height: 100dvh;
-      padding-bottom: 104px;
     }
 
     ::selection {
@@ -68,8 +67,627 @@
       display: none;
     }
 
-    /* ─── 1. HERO HEADER ─────────────────────────────────────────── */
-    .dl-hero {
+    /* ═══════════════════════════════════════════════════════════════
+       BARRA DE NAVEGAÇÃO MOBILE (MobileFloatingSpiralNav — <= 820px)
+       ═══════════════════════════════════════════════════════════════ */
+    .dl-mobile-spiral-nav {
+      position: fixed;
+      left: 50%;
+      bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+      transform: translateX(-50%) translateY(0);
+      width: 276px;
+      max-width: calc(100% - 2rem);
+      height: 52px;
+      border-radius: 999px;
+      background: rgba(16, 16, 20, 0.94);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      backdrop-filter: blur(18px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.52), 0 0 0 1px rgba(0, 0, 0, 0.22);
+      z-index: 70;
+      user-select: none;
+      overflow: hidden;
+      transition: transform 0.2s ease-out, opacity 0.2s ease-out;
+    }
+
+    .dl-mobile-spiral-nav.is-hidden {
+      transform: translateX(-50%) translateY(96px);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .dl-spiral-track {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      padding: 0 6px;
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.16s ease;
+    }
+
+    .dl-spiral-track.is-main.hidden-track {
+      opacity: 0;
+      transform: translateY(-16px) scale(0.95);
+      pointer-events: none;
+    }
+
+    .dl-spiral-track.is-archived.hidden-track {
+      opacity: 0;
+      transform: translateY(16px) scale(0.95);
+      pointer-events: none;
+    }
+
+    .dl-spiral-btn {
+      width: 44px;
+      height: 38px;
+      border-radius: 999px;
+      border: 0;
+      background: transparent;
+      color: #e4e4e7;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.1s ease, background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .dl-spiral-track.is-archived .dl-spiral-btn {
+      width: 38px;
+    }
+
+    .dl-spiral-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+    }
+
+    .dl-spiral-btn:active {
+      transform: scale(0.9);
+    }
+
+    .dl-spiral-btn.active {
+      color: #09090b;
+      background: linear-gradient(135deg, #c5cdb8 0%, #e6e8a5 52%, #cfcbf2 100%);
+      box-shadow: 0 4px 16px rgba(230, 232, 165, 0.3);
+    }
+
+    .dl-spiral-sep {
+      width: 1px;
+      height: 16px;
+      background: rgba(255, 255, 255, 0.2);
+      flex: none;
+    }
+
+    .dl-spiral-back {
+      width: 36px;
+      height: 38px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.12);
+      color: #f4f4f5;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.1s ease, background-color 0.15s ease;
+    }
+
+    .dl-spiral-back:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .dl-spiral-back:active {
+      transform: scale(0.9);
+    }
+
+    /* ═══════════════════════════════════════════════════════════════
+       BARRA LATERAL TABLET & DESKTOP (LurnSidebarShell — >= 821px)
+       ═══════════════════════════════════════════════════════════════ */
+    .dl-lurn-side,
+    .dl-lurn-frame-bg,
+    .dl-lurn-corner-caps {
+      display: none;
+    }
+
+    .dl-lurn-app {
+      width: 100%;
+      min-height: 100dvh;
+      padding-bottom: 92px;
+      background: var(--bg);
+    }
+
+    @media (min-width: 768px) {
+      .dl-hide-desktop-chat,
+      .dl-hide-desktop-theme {
+        display: none !important;
+      }
+    }
+
+    @media (min-width: 821px) {
+      html, body {
+        overflow: hidden;
+        height: 100dvh;
+      }
+
+      .dl-mobile-spiral-nav,
+      .dl-hide-brand-on-shell {
+        display: none !important;
+      }
+
+      .dl-topbar {
+        justify-content: flex-end !important;
+      }
+
+      .dl-lurn-frame-bg {
+        display: block;
+        position: fixed;
+        z-index: 0;
+        inset: 0;
+        pointer-events: none;
+        background:
+          radial-gradient(60% 40% at 0% 0%, rgba(255, 255, 255, 0.05), transparent 70%),
+          linear-gradient(180deg, #171719, #0e0e10);
+      }
+
+      .dl-lurn-corner-caps {
+        display: block;
+        position: fixed;
+        z-index: 60;
+        left: 77px;
+        top: 0;
+        bottom: 0;
+        width: 29px;
+        pointer-events: none;
+      }
+
+      .dl-lurn-corner-caps::before,
+      .dl-lurn-corner-caps::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        width: 29px;
+        height: 28px;
+        background:
+          radial-gradient(60% 40% at 0% 0%, rgba(255, 255, 255, 0.05), transparent 70%),
+          linear-gradient(180deg, #171719, #0e0e10);
+        background-size: 100vw 100dvh;
+        background-repeat: no-repeat;
+      }
+
+      .dl-lurn-corner-caps::before {
+        top: 0;
+        background-position: -77px 0;
+        -webkit-mask-image: radial-gradient(circle at 29px 28px, transparent 27.6px, #000 28.2px);
+        mask-image: radial-gradient(circle at 29px 28px, transparent 27.6px, #000 28.2px);
+      }
+
+      .dl-lurn-corner-caps::after {
+        bottom: 0;
+        background-position: -77px 100%;
+        -webkit-mask-image: radial-gradient(circle at 29px 0px, transparent 27.6px, #000 28.2px);
+        mask-image: radial-gradient(circle at 29px 0px, transparent 27.6px, #000 28.2px);
+      }
+
+      .dl-lurn-side {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        position: fixed;
+        z-index: 70;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 78px;
+        padding: 16px 10px;
+        --dl-side-pad: 10px;
+        --dl-join-r: 16px;
+        --dl-tab-bg-top: #cbd0b5;
+        --dl-tab-bg: #d2d6b0;
+        --dl-tab-bg-bot: #d8dcac;
+        --dl-tab-fg: #09090b;
+        overflow-y: auto;
+        overflow-x: hidden;
+        color: #f5f5f2;
+        font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        scrollbar-width: none;
+      }
+
+      .dl-lurn-side::-webkit-scrollbar {
+        display: none;
+      }
+
+      .dl-lurn-top-row {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin-bottom: 10px;
+        flex: none;
+      }
+
+      .dl-lurn-brand-row {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .dl-lurn-sl {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 4px 0;
+        background: none;
+        border: 0;
+        color: inherit;
+        cursor: pointer;
+      }
+
+      .dl-lurn-lg {
+        display: inline-flex;
+        flex-direction: column;
+        width: max-content;
+      }
+
+      .dl-lurn-wordmark {
+        font-size: 15.5px;
+        font-weight: 300;
+        letter-spacing: -0.03em;
+        line-height: 1;
+        color: #f5f5f2;
+      }
+
+      .dl-lurn-wordmark b {
+        font-weight: 600;
+      }
+
+      .dl-lurn-analytics {
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        margin-top: 2.5px;
+        padding: 0 0.5px;
+      }
+
+      .dl-lurn-analytics span {
+        font: 600 5.5px/1 var(--mono);
+        color: rgba(245, 245, 242, 0.56);
+      }
+
+      .dl-lurn-theme-btn,
+      .dl-lurn-sgm,
+      .dl-lurn-lbl,
+      .dl-lurn-ni-lbl,
+      .dl-lurn-chev,
+      .dl-lurn-submenu,
+      .dl-pf-wrap {
+        display: none;
+      }
+
+      .dl-lurn-rail-sep {
+        width: 24px;
+        height: 1px;
+        margin: 5px auto;
+        background: rgba(255, 255, 255, 0.1);
+        flex: none;
+      }
+
+      .dl-lurn-ni {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 11px;
+        height: 38px;
+        flex: none;
+        border-radius: 13px;
+        padding: 0 12px;
+        color: rgba(245, 245, 242, 0.52);
+        font-size: 13.5px;
+        font-weight: 400;
+        white-space: nowrap;
+        width: 100%;
+        text-align: left;
+        background: none;
+        border: 0;
+        cursor: pointer;
+        transition: background-color 0.12s ease, color 0.12s ease;
+      }
+
+      .dl-lurn-ni:hover {
+        color: #f5f5f2;
+        background: rgba(255, 255, 255, 0.04);
+      }
+
+      /* Aba ativa fundida à borda esquerda do painel com curvas côncavas */
+      .dl-lurn-side .dl-lurn-ni.on,
+      .dl-lurn-side .dl-lurn-ni.on:hover {
+        position: relative;
+        width: calc(100% + var(--dl-side-pad));
+        padding-right: calc(12px + var(--dl-side-pad));
+        border-radius: 13px 0 0 13px;
+        background: linear-gradient(180deg, var(--dl-tab-bg-top) 0%, var(--dl-tab-bg) 50%, var(--dl-tab-bg-bot) 100%);
+        color: var(--dl-tab-fg);
+        font-weight: 500;
+        transition: none;
+      }
+
+      .dl-lurn-side .dl-lurn-ni.on::before,
+      .dl-lurn-side .dl-lurn-ni.on::after {
+        content: "";
+        position: absolute;
+        right: 0;
+        width: var(--dl-join-r);
+        height: var(--dl-join-r);
+        pointer-events: none;
+      }
+
+      .dl-lurn-side .dl-lurn-ni.on::before {
+        bottom: 100%;
+        background: radial-gradient(circle at 0 0, transparent var(--dl-join-r), var(--dl-tab-bg-top) calc(var(--dl-join-r) + 0.5px));
+      }
+
+      .dl-lurn-side .dl-lurn-ni.on::after {
+        top: 100%;
+        background: radial-gradient(circle at 0 100%, transparent var(--dl-join-r), var(--dl-tab-bg-bot) calc(var(--dl-join-r) + 0.5px));
+      }
+
+      .dl-lurn-sp {
+        flex: 1;
+      }
+
+      .dl-lurn-app {
+        position: fixed;
+        z-index: 2;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 78px;
+        min-height: 0;
+        padding-bottom: 40px;
+        overflow-y: auto;
+        overflow-x: hidden;
+        -webkit-overflow-scrolling: touch;
+        border-radius: 28px 0 0 28px;
+        background: var(--bg);
+        isolation: isolate;
+      }
+    }
+
+    @media (min-width: 1100px) {
+      .dl-lurn-side {
+        width: 216px;
+        padding: 16px 12px;
+        --dl-side-pad: 12px;
+        gap: 1px;
+      }
+
+      .dl-lurn-rail-sep {
+        display: none;
+      }
+
+      .dl-lurn-side[data-mode="main"] .dl-lurn-group-archived {
+        display: none;
+      }
+
+      .dl-lurn-side[data-mode="archived"] .dl-lurn-group-main {
+        display: none;
+      }
+
+      .dl-lurn-top-row {
+        align-items: stretch;
+        gap: 10px;
+        padding: 0 2px;
+        margin-bottom: 6px;
+      }
+
+      .dl-lurn-brand-row {
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .dl-lurn-sl {
+        justify-content: flex-start;
+        padding: 0 4px;
+      }
+
+      .dl-lurn-wordmark {
+        font-size: 21px;
+        font-weight: 300;
+        letter-spacing: -0.02em;
+      }
+
+      .dl-lurn-wordmark b {
+        font-weight: 500;
+      }
+
+      .dl-lurn-analytics {
+        margin-top: 3px;
+      }
+
+      .dl-lurn-analytics span {
+        font-size: 7.5px;
+      }
+
+      .dl-lurn-theme-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 30px;
+        height: 30px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        background: rgba(255, 255, 255, 0.045);
+        color: rgba(245, 245, 242, 0.72);
+        cursor: pointer;
+        flex: none;
+      }
+
+      .dl-lurn-theme-btn:hover {
+        background: rgba(255, 255, 255, 0.1);
+        color: #f5f5f2;
+      }
+
+      .dl-lurn-sgm {
+        display: flex;
+        align-items: center;
+        width: 100%;
+        padding: 2px;
+        border-radius: 999px;
+        background: #151517;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .dl-lurn-sgm button {
+        flex: 1;
+        height: 24px;
+        padding: 0 6px;
+        border-radius: 999px;
+        border: 0;
+        background: none;
+        color: rgba(245, 245, 242, 0.52);
+        font-size: 11px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: background-color 0.2s ease, color 0.2s ease;
+      }
+
+      .dl-lurn-sgm button.on {
+        background: #f1f1ee;
+        color: #111;
+      }
+
+      .dl-lurn-lbl {
+        display: block;
+        margin: 6px 12px 2px;
+        font-size: 11.5px;
+        color: rgba(245, 245, 242, 0.48);
+      }
+
+      .dl-lurn-ni {
+        justify-content: flex-start;
+        height: 36px;
+      }
+
+      .dl-lurn-ni-lbl {
+        display: block;
+      }
+
+      .dl-lurn-chev {
+        display: flex;
+        margin-left: auto;
+        color: rgba(245, 245, 242, 0.45);
+        transition: transform 0.2s ease;
+      }
+
+      .dl-lurn-chev.open {
+        transform: rotate(180deg);
+      }
+
+      .dl-lurn-submenu {
+        display: none;
+        flex-direction: column;
+        gap: 1px;
+        padding-left: 12px;
+        margin-bottom: 2px;
+      }
+
+      .dl-lurn-submenu.open {
+        display: flex;
+      }
+
+      .dl-lurn-sub-ni {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        height: 30px;
+        padding: 0 10px;
+        border-radius: 10px;
+        border: 0;
+        background: none;
+        color: rgba(245, 245, 242, 0.54);
+        font-size: 13px;
+        cursor: pointer;
+        width: 100%;
+        text-align: left;
+      }
+
+      .dl-lurn-sub-ni:hover {
+        color: #f5f5f2;
+        background: rgba(255, 255, 255, 0.06);
+      }
+
+      /* Card de Portfólio no rodapé da barra lateral */
+      .dl-pf-wrap {
+        display: block;
+        width: 100%;
+        flex: none;
+        margin-top: 6px;
+        font-family: 'Outfit', 'Inter', sans-serif;
+      }
+
+      .dl-pf-card {
+        position: relative;
+        padding: 10px 11px;
+        border-radius: 18px;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, #000 100%);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+      }
+
+      .dl-pf-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 12px;
+        font-weight: 500;
+        color: #d6d6de;
+      }
+
+      .dl-pf-big {
+        display: flex;
+        align-items: baseline;
+        gap: 7px;
+        margin-top: 6px;
+      }
+
+      .dl-pf-val {
+        font-size: 22px;
+        font-weight: 300;
+        letter-spacing: -0.03em;
+        color: #f4f4f7;
+      }
+
+      .dl-pf-up {
+        font-size: 12px;
+        color: #5fd4a0;
+      }
+
+      .dl-pf-sub {
+        margin-top: 4px;
+        font-size: 10.5px;
+        color: #8e8e9a;
+      }
+
+      .dl-lurn-corner-caps {
+        left: 215px;
+      }
+
+      .dl-lurn-corner-caps::before {
+        background-position: -215px 0;
+      }
+
+      .dl-lurn-corner-caps::after {
+        background-position: -215px 100%;
+      }
+
+      .dl-lurn-app {
+        left: 216px;
+      }
+    }
+
+    /* ═══════════════════════════════════════════════════════════════
+       1. HERO HEADER (Hub.tsx)
+       ═══════════════════════════════════════════════════════════════ */
+    .dl-hub-hero {
       width: 100%;
       color: #09090b;
       background-color: #c8d0b8;
@@ -82,14 +700,13 @@
     }
 
     @media (max-width: 440px) {
-      .dl-hero {
+      .dl-hub-hero {
         padding-top: 42px;
       }
     }
 
     .dl-container {
-      max-width: 1220px;
-      margin: 0 auto;
+      width: 100%;
     }
 
     .dl-topbar {
@@ -225,7 +842,7 @@
 
     .dl-h1 {
       margin: 0;
-      font-size: clamp(34px, 5vw, 42px);
+      font-size: clamp(34px, 4.5vw, 40px);
       line-height: 1.05;
       letter-spacing: -0.03em;
       font-weight: 300;
@@ -402,12 +1019,24 @@
 
     /* ─── 2. AUCTION HOUSE SECTIONS ──────────────────────────────── */
     .dl-main {
-      max-width: 1220px;
-      margin: 0 auto;
+      width: 100%;
       padding: 24px 20px 0;
       display: flex;
       flex-direction: column;
       gap: 32px;
+    }
+
+    @media (min-width: 640px) {
+      .dl-hub-hero {
+        padding: 20px 24px 28px;
+      }
+      .dl-main {
+        padding: 24px 32px 0;
+      }
+      .dl-carousel {
+        padding: 4px 24px 8px;
+        margin: 0 -24px;
+      }
     }
 
     .dl-house {
@@ -733,58 +1362,11 @@
       cursor: pointer;
     }
 
-    /* ─── FLOATING BOTTOM NAVIGATION ─────────────────────────────── */
-    .dl-nav-dock {
-      position: fixed;
-      left: 50%;
-      bottom: calc(14px + env(safe-area-inset-bottom, 0px));
-      transform: translateX(-50%);
-      z-index: 40;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px;
-      border-radius: 999px;
-      background: rgba(18, 18, 22, 0.86);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.65);
-    }
-
-    .dl-nav-item {
-      height: 44px;
-      padding: 0 15px;
-      border-radius: 999px;
-      border: 0;
-      background: transparent;
-      color: var(--muted);
-      font-family: var(--font);
-      font-size: 12px;
-      font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      cursor: pointer;
-      transition: all 0.16s ease;
-    }
-
-    .dl-nav-item.active {
-      background: var(--hero-grad);
-      color: #09090b;
-      font-weight: 700;
-    }
-
-    .dl-nav-item:not(.active):hover {
-      color: var(--ink);
-      background: rgba(255, 255, 255, 0.06);
-    }
-
-    /* ─── FEE MODAL ──────────────────────────────────────────────── */
+    /* ─── MODAL: AJUSTE DE TAXAS ─────────────────────────────────── */
     .dl-modal-backdrop {
       position: fixed;
       inset: 0;
-      z-index: 80;
+      z-index: 90;
       background: rgba(0, 0, 0, 0.72);
       backdrop-filter: blur(6px);
       display: none;
@@ -870,367 +1452,501 @@
       0%, 100% { opacity: 1; }
       50% { opacity: 0.45; }
     }
-
-    @media (max-width: 520px) {
-      .dl-nav-item span { display: none; }
-      .dl-nav-item.active span { display: inline; }
-    }
   </style>
 </head>
 <body>
-  <!-- ─── 1. HERO HEADER ─────────────────────────────────────────── -->
-  <section class="dl-hero">
-    <div class="dl-container">
-      <header class="dl-topbar">
-        <div class="dl-brand">
-          <div class="dl-brand-name">De<b>Lima</b>.</div>
-          <div class="dl-brand-sub" aria-label="ANALYTICS">
-            <span>A</span><span>N</span><span>A</span><span>L</span><span>Y</span><span>T</span><span>I</span><span>C</span><span>S</span>
+  <!-- ═══ FUNDO + CANTOS ARREDONDADOS DO SHELL DESKTOP (LurnSidebarShell) ═══ -->
+  <div class="dl-lurn-frame-bg" aria-hidden="true"></div>
+  <div class="dl-lurn-corner-caps" aria-hidden="true"></div>
+
+  <!-- ═══ BARRA LATERAL DESKTOP / TABLET (LurnSidebarShell) ═══ -->
+  <aside id="lurnSidebar" class="dl-lurn-side" data-mode="main" aria-label="Menu lateral">
+    <div class="dl-lurn-top-row">
+      <div class="dl-lurn-brand-row">
+        <button type="button" class="dl-lurn-sl" title="DeLima Analytics · Visão Geral">
+          <div class="dl-lurn-lg">
+            <div class="dl-lurn-wordmark">De<b>Lima</b></div>
+            <div class="dl-lurn-analytics" aria-label="ANALYTICS">
+              <span>A</span><span>N</span><span>A</span><span>L</span><span>Y</span><span>T</span><span>I</span><span>C</span><span>S</span>
+            </div>
           </div>
-        </div>
+        </button>
 
-        <div class="dl-actions">
-          <button type="button" class="dl-icon-btn" title="Alternar tema" aria-label="Alternar tema">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
-          </button>
-
-          <button type="button" class="dl-icon-btn" title="Assistente Inteligente" aria-label="Assistente IA">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>
-            <span class="dl-bot-dot"></span>
-          </button>
-
-          <button type="button" class="dl-avatar" title="Perfil do usuário" aria-label="Perfil do usuário">
-            DL
-            <span class="dl-online-dot" aria-label="Online"></span>
-          </button>
-        </div>
-      </header>
-
-      <div class="dl-title-row">
-        <h1 class="dl-h1">Leilões<br /><b>de Hoje</b></h1>
-        <button type="button" class="dl-explore-btn" title="Abrir todos os lotes" aria-label="Abrir todos os lotes">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+        <button type="button" class="dl-lurn-theme-btn" title="Alternar tema" aria-label="Alternar tema">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
         </button>
       </div>
 
-      <!-- Today's Live Auction Cards Carousel -->
-      <div class="dl-carousel no-scrollbar">
-        <article class="dl-live-card">
-          <div class="dl-live-head">
-            <div>
-              <div class="dl-live-name">COPART</div>
-              <div class="dl-live-sub">LEILÃO DE VEÍCULOS</div>
-            </div>
-            <div class="dl-live-pill"><span class="dl-ping-dot"></span>AO VIVO</div>
-          </div>
-
-          <div class="dl-live-mid">
-            <div>
-              <div class="dl-mono-label">INÍCIO DO LEILÃO</div>
-              <div class="dl-live-time">10:00</div>
-            </div>
-            <div class="dl-live-status" style="color: #5cc8f0;">EM ANDAMENTO</div>
-          </div>
-
-          <div class="dl-progress">
-            <div class="dl-progress-bar" style="width: 72%; background: #5cc8f0;"></div>
-          </div>
-
-          <div class="dl-live-foot">
-            <span>1.061 lotes · OSASCO - SP</span>
-            <button type="button">Detalhes</button>
-          </div>
-        </article>
-
-        <article class="dl-live-card">
-          <div class="dl-live-head">
-            <div>
-              <div class="dl-live-name">FREITAS</div>
-              <div class="dl-live-sub">LEILÃO DE VEÍCULOS</div>
-            </div>
-            <div class="dl-live-pill"><span class="dl-ping-dot"></span>AO VIVO</div>
-          </div>
-
-          <div class="dl-live-mid">
-            <div>
-              <div class="dl-mono-label">INÍCIO DO LEILÃO</div>
-              <div class="dl-live-time">10:00</div>
-            </div>
-            <div class="dl-live-status" style="color: #f5a652;">CONFIRMADO</div>
-          </div>
-
-          <div class="dl-progress">
-            <div class="dl-progress-bar" style="width: 40%; background: #f5a652;"></div>
-          </div>
-
-          <div class="dl-live-foot">
-            <span>316 lotes · SÃO PAULO - SP</span>
-            <button type="button">Detalhes</button>
-          </div>
-        </article>
-
-        <article class="dl-live-card">
-          <div class="dl-live-head">
-            <div>
-              <div class="dl-live-name">PALÁCIO DOS LEILÕES</div>
-              <div class="dl-live-sub">LEILÃO DE VEÍCULOS</div>
-            </div>
-            <div class="dl-live-pill"><span class="dl-ping-dot"></span>AO VIVO</div>
-          </div>
-
-          <div class="dl-live-mid">
-            <div>
-              <div class="dl-mono-label">INÍCIO DO LEILÃO</div>
-              <div class="dl-live-time">09:30</div>
-            </div>
-            <div class="dl-live-status" style="color: #5cc8f0;">EM ANDAMENTO</div>
-          </div>
-
-          <div class="dl-progress">
-            <div class="dl-progress-bar" style="width: 64%; background: #5cc8f0;"></div>
-          </div>
-
-          <div class="dl-live-foot">
-            <span>428 lotes · BETIM - MG</span>
-            <button type="button">Detalhes</button>
-          </div>
-        </article>
+      <div class="dl-lurn-sgm" role="tablist" aria-label="Grupo de navegação">
+        <button type="button" id="segMain" class="on" onclick="setSidebarMode('main')">Principal</button>
+        <button type="button" id="segArch" onclick="setSidebarMode('archived')">Ferramentas</button>
       </div>
     </div>
-  </section>
 
-  <!-- ─── 2. AUCTION HOUSE SECTIONS ──────────────────────────────── -->
-  <main class="dl-main">
-    <!-- COPART -->
-    <section class="dl-house">
-      <div class="dl-house-head">
-        <div class="dl-house-badge" style="color: #5cc8f0;">CP</div>
-        <div style="min-width: 0;">
-          <div class="dl-house-title-row">
-            <span class="dl-house-name">Copart</span>
-            <span class="dl-count-pill">1.061 ativos</span>
-          </div>
-          <div class="dl-house-meta">Próximo: 06/11/2026 · 3 pátios</div>
+    <div class="dl-lurn-lbl">Navegação</div>
+
+    <!-- Grupo Principal -->
+    <button type="button" class="dl-lurn-ni dl-lurn-group-main on" data-nav="overview" title="Visão Geral">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <span class="dl-lurn-ni-lbl">Visão Geral</span>
+    </button>
+
+    <button type="button" class="dl-lurn-ni dl-lurn-group-main" data-nav="list" title="Lotes">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 12.5-8 8a2.119 2.119 0 1 1-3-3l8-8"/><path d="m16 16 6-6"/><path d="m8 8 6-6"/><path d="m9 7 8 8"/><path d="m21 11-8-8"/></svg>
+      <span class="dl-lurn-ni-lbl">Lotes</span>
+    </button>
+
+    <button type="button" class="dl-lurn-ni dl-lurn-group-main" data-nav="watchlist" title="Watchlist">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+      <span class="dl-lurn-ni-lbl">Watchlist</span>
+    </button>
+
+    <button type="button" class="dl-lurn-ni dl-lurn-group-main" data-nav="history" title="Histórico">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>
+      <span class="dl-lurn-ni-lbl">Histórico</span>
+    </button>
+
+    <div class="dl-lurn-rail-sep" aria-hidden="true"></div>
+
+    <!-- Grupo Ferramentas / Arquivados -->
+    <button type="button" class="dl-lurn-ni dl-lurn-group-archived" data-nav="monitoring" title="Monitoramento">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></svg>
+      <span class="dl-lurn-ni-lbl">Monitoramento</span>
+    </button>
+
+    <button type="button" class="dl-lurn-ni dl-lurn-group-archived" data-nav="calculator" title="Simulador">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg>
+      <span class="dl-lurn-ni-lbl">Simulador</span>
+    </button>
+
+    <button type="button" class="dl-lurn-ni dl-lurn-group-archived" data-nav="personal" title="Portfólio" onclick="togglePortfolioSubmenu()">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg>
+      <span class="dl-lurn-ni-lbl">Portfólio</span>
+      <span id="pfChev" class="dl-lurn-chev">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+      </span>
+    </button>
+    <div id="pfSubmenu" class="dl-lurn-submenu dl-lurn-group-archived">
+      <button type="button" class="dl-lurn-sub-ni">Painel</button>
+      <button type="button" class="dl-lurn-sub-ni">Estoque</button>
+      <button type="button" class="dl-lurn-sub-ni">Compras</button>
+    </div>
+
+    <button type="button" class="dl-lurn-ni dl-lurn-group-archived" data-nav="parts" title="Peças">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+      <span class="dl-lurn-ni-lbl">Peças</span>
+    </button>
+
+    <button type="button" class="dl-lurn-ni dl-lurn-group-archived" data-nav="fipe" title="Consulta FIPE">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="9" y2="9"/><line x1="4" x2="20" y1="15" y2="15"/><line x1="10" x2="8" y1="3" y2="21"/><line x1="16" x2="14" y1="3" y2="21"/></svg>
+      <span class="dl-lurn-ni-lbl">Consulta FIPE</span>
+    </button>
+
+    <span class="dl-lurn-sp"></span>
+
+    <!-- Card compacto de Portfólio no rodapé da sidebar (Desktop >=1100px) -->
+    <div class="dl-pf-wrap">
+      <div class="dl-pf-card">
+        <div class="dl-pf-head">
+          <span>Portfólio</span>
+          <span style="font-size:10px;color:#8e8e9a;font-family:var(--mono)">3 veículos</span>
         </div>
-        <button type="button" class="dl-fee-btn" onclick="openFeeModal('Copart')" title="Ajustar taxas da Copart" aria-label="Ajustar taxas">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/></svg>
-        </button>
+        <div class="dl-pf-big">
+          <span class="dl-pf-val">R$ 184k</span>
+          <span class="dl-pf-up">+18,4%</span>
+        </div>
+        <div class="dl-pf-sub">Margem média estimada</div>
+        <svg viewBox="0 0 170 34" width="100%" height="34" style="margin-top:8px;display:block">
+          <defs>
+            <linearGradient id="pfGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#5fd4a0" stop-opacity="0.32" />
+              <stop offset="100%" stop-color="#5fd4a0" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+          <path d="M2,28 C25,24 40,26 62,18 C88,9 108,16 132,8 C148,3 158,6 168,2 L168,34 L2,34 Z" fill="url(#pfGrad)" />
+          <path d="M2,28 C25,24 40,26 62,18 C88,9 108,16 132,8 C148,3 158,6 168,2" fill="none" stroke="#5fd4a0" stroke-width="1.8" stroke-linecap="round" />
+        </svg>
       </div>
+    </div>
+  </aside>
 
-      <div class="dl-pills-row no-scrollbar" data-pill-group="copart-date">
-        <button type="button" class="dl-date-pill active"><span>06/11</span><span class="cnt">512</span></button>
-        <button type="button" class="dl-date-pill"><span>07/11</span><span class="cnt">349</span></button>
-        <button type="button" class="dl-date-pill"><span>10/11</span><span class="cnt">200</span></button>
-      </div>
+  <!-- ═══ PAINEL PRINCIPAL (Hub.tsx) ═══ -->
+  <div id="appPanel" class="dl-lurn-app">
+    <!-- ─── 1. HERO HEADER ─────────────────────────────────────── -->
+    <section id="hubHero" class="dl-hub-hero">
+      <div class="dl-container">
+        <header class="dl-topbar">
+          <div class="dl-brand dl-hide-brand-on-shell">
+            <div class="dl-brand-name">De<b>Lima</b>.</div>
+            <div class="dl-brand-sub" aria-label="ANALYTICS">
+              <span>A</span><span>N</span><span>A</span><span>L</span><span>Y</span><span>T</span><span>I</span><span>C</span><span>S</span>
+            </div>
+          </div>
 
-      <div class="dl-pills-row no-scrollbar" data-pill-group="copart-yard">
-        <button type="button" class="dl-yard-pill active">OSASCO - SP</button>
-        <button type="button" class="dl-yard-pill">RECIFE - PE</button>
-        <button type="button" class="dl-yard-pill">MANAUS - AM</button>
-      </div>
+          <div class="dl-actions">
+            <button type="button" class="dl-icon-btn dl-hide-desktop-theme" title="Alternar tema" aria-label="Alternar tema">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+            </button>
 
-      <div class="dl-carousel no-scrollbar">
-        <article class="dl-lot-card">
-          <div class="dl-lot-media">
-            <svg class="car-ph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>
-            <div class="dl-lot-live"><span class="dot"></span>AO VIVO</div>
-            <div class="dl-lot-overlay">
-              <div class="dl-lot-title"><b>VOLKSWAGEN GOLF GTI</b><span>2019</span></div>
-              <div class="dl-tags">
-                <span class="dl-tag tag-orange">COLISÃO</span>
-                <span class="dl-tag tag-green">PEQUENA MONTA</span>
-                <span class="dl-tag tag-green">FUNCIONA</span>
-              </div>
-            </div>
-          </div>
-          <div class="dl-lot-body">
-            <div class="dl-lot-meta">
-              <span>Recife - PE</span>
-              <span class="mono">06/11 11:15</span>
-            </div>
-            <div class="dl-lot-price-row">
-              <span class="dl-lot-num">Lote: <b>308</b></span>
-              <div class="dl-price-wrap">
-                <span class="dl-price">R$ 38.200,00</span>
-                <button type="button" class="dl-ext-btn" aria-label="Abrir lote">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
-                </button>
-              </div>
-            </div>
-          </div>
-        </article>
+            <button type="button" class="dl-icon-btn dl-hide-desktop-chat" title="Assistente Inteligente" aria-label="Assistente IA">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>
+              <span class="dl-bot-dot"></span>
+            </button>
 
-        <article class="dl-lot-card">
-          <div class="dl-lot-media">
-            <svg class="car-ph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>
-            <div class="dl-lot-live"><span class="dot"></span>AO VIVO</div>
-            <div class="dl-lot-overlay">
-              <div class="dl-lot-title"><b>BMW X6</b><span>2015</span></div>
-              <div class="dl-tags">
-                <span class="dl-tag tag-purple">FINANCIAMENTO</span>
-                <span class="dl-tag tag-green">FUNCIONA</span>
-              </div>
-            </div>
+            <button type="button" class="dl-avatar" title="Perfil do usuário" aria-label="Perfil do usuário">
+              DL
+              <span class="dl-online-dot" aria-label="Online"></span>
+            </button>
           </div>
-          <div class="dl-lot-body">
-            <div class="dl-lot-meta">
-              <span>Manaus - AM</span>
-              <span class="mono">06/11 10:00</span>
-            </div>
-            <div class="dl-lot-price-row">
-              <span class="dl-lot-num">Lote: <b>142</b></span>
-              <div class="dl-price-wrap">
-                <span class="dl-price">R$ 45.000,00</span>
-                <button type="button" class="dl-ext-btn" aria-label="Abrir lote">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
-                </button>
-              </div>
-            </div>
-          </div>
-        </article>
+        </header>
 
-        <article class="dl-lot-card">
-          <div class="dl-lot-media">
-            <svg class="car-ph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>
-            <div class="dl-lot-live"><span class="dot"></span>AO VIVO</div>
-            <div class="dl-lot-overlay">
-              <div class="dl-lot-title"><b>FORD KA</b><span>2016/2017</span></div>
-              <div class="dl-tags">
-                <span class="dl-tag tag-orange">COLISÃO</span>
-                <span class="dl-tag tag-yellow">MÉDIA MONTA</span>
+        <div class="dl-title-row">
+          <h1 class="dl-h1">Leilões<br /><b>de Hoje</b></h1>
+          <button type="button" class="dl-explore-btn" title="Abrir todos os lotes" aria-label="Abrir todos os lotes">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+        </div>
+
+        <!-- Today's Live Auction Cards Carousel -->
+        <div class="dl-carousel no-scrollbar">
+          <article class="dl-live-card">
+            <div class="dl-live-head">
+              <div>
+                <div class="dl-live-name">COPART</div>
+                <div class="dl-live-sub">LEILÃO DE VEÍCULOS</div>
               </div>
+              <div class="dl-live-pill"><span class="dl-ping-dot"></span>AO VIVO</div>
             </div>
-          </div>
-          <div class="dl-lot-body">
-            <div class="dl-lot-meta">
-              <span>Vitória de Santo Antão - PE</span>
-              <span class="mono">06/11 08:30</span>
-            </div>
-            <div class="dl-lot-price-row">
-              <span class="dl-lot-num">Lote: <b>0</b></span>
-              <div class="dl-price-wrap">
-                <span class="dl-price">R$ 50,00</span>
-                <button type="button" class="dl-ext-btn" aria-label="Abrir lote">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
-                </button>
+
+            <div class="dl-live-mid">
+              <div>
+                <div class="dl-mono-label">INÍCIO DO LEILÃO</div>
+                <div class="dl-live-time">10:00</div>
               </div>
+              <div class="dl-live-status" style="color: #5cc8f0;">EM ANDAMENTO</div>
             </div>
-          </div>
-        </article>
+
+            <div class="dl-progress">
+              <div class="dl-progress-bar" style="width: 72%; background: #5cc8f0;"></div>
+            </div>
+
+            <div class="dl-live-foot">
+              <span>1.061 lotes · OSASCO - SP</span>
+              <button type="button">Detalhes</button>
+            </div>
+          </article>
+
+          <article class="dl-live-card">
+            <div class="dl-live-head">
+              <div>
+                <div class="dl-live-name">FREITAS</div>
+                <div class="dl-live-sub">LEILÃO DE VEÍCULOS</div>
+              </div>
+              <div class="dl-live-pill"><span class="dl-ping-dot"></span>AO VIVO</div>
+            </div>
+
+            <div class="dl-live-mid">
+              <div>
+                <div class="dl-mono-label">INÍCIO DO LEILÃO</div>
+                <div class="dl-live-time">10:00</div>
+              </div>
+              <div class="dl-live-status" style="color: #f5a652;">CONFIRMADO</div>
+            </div>
+
+            <div class="dl-progress">
+              <div class="dl-progress-bar" style="width: 40%; background: #f5a652;"></div>
+            </div>
+
+            <div class="dl-live-foot">
+              <span>316 lotes · SÃO PAULO - SP</span>
+              <button type="button">Detalhes</button>
+            </div>
+          </article>
+
+          <article class="dl-live-card">
+            <div class="dl-live-head">
+              <div>
+                <div class="dl-live-name">PALÁCIO DOS LEILÕES</div>
+                <div class="dl-live-sub">LEILÃO DE VEÍCULOS</div>
+              </div>
+              <div class="dl-live-pill"><span class="dl-ping-dot"></span>AO VIVO</div>
+            </div>
+
+            <div class="dl-live-mid">
+              <div>
+                <div class="dl-mono-label">INÍCIO DO LEILÃO</div>
+                <div class="dl-live-time">09:30</div>
+              </div>
+              <div class="dl-live-status" style="color: #5cc8f0;">EM ANDAMENTO</div>
+            </div>
+
+            <div class="dl-progress">
+              <div class="dl-progress-bar" style="width: 64%; background: #5cc8f0;"></div>
+            </div>
+
+            <div class="dl-live-foot">
+              <span>428 lotes · BETIM - MG</span>
+              <button type="button">Detalhes</button>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
-    <!-- FREITAS LEILOEIRO -->
-    <section class="dl-house">
-      <div class="dl-house-head">
-        <div class="dl-house-badge" style="color: #f5a652;">FR</div>
-        <div style="min-width: 0;">
-          <div class="dl-house-title-row">
-            <span class="dl-house-name">Freitas Leiloeiro</span>
-            <span class="dl-count-pill">316 ativos</span>
+    <!-- ─── 2. AUCTION HOUSE SECTIONS ──────────────────────────── -->
+    <main class="dl-main">
+      <!-- COPART -->
+      <section class="dl-house">
+        <div class="dl-house-head">
+          <div class="dl-house-badge" style="color: #5cc8f0;">CP</div>
+          <div style="min-width: 0;">
+            <div class="dl-house-title-row">
+              <span class="dl-house-name">Copart</span>
+              <span class="dl-count-pill">1.061 ativos</span>
+            </div>
+            <div class="dl-house-meta">Próximo: 06/11/2026 · 3 pátios</div>
           </div>
-          <div class="dl-house-meta">Próximo: 06/11/2026 · 2 pátios</div>
+          <button type="button" class="dl-fee-btn" onclick="openFeeModal('Copart')" title="Ajustar taxas da Copart" aria-label="Ajustar taxas">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/></svg>
+          </button>
         </div>
-        <button type="button" class="dl-fee-btn" onclick="openFeeModal('Freitas Leiloeiro')" title="Ajustar taxas da Freitas" aria-label="Ajustar taxas">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/></svg>
-        </button>
-      </div>
 
-      <div class="dl-pills-row no-scrollbar" data-pill-group="freitas-date">
-        <button type="button" class="dl-date-pill active"><span>06/11</span><span class="cnt">198</span></button>
-        <button type="button" class="dl-date-pill"><span>09/11</span><span class="cnt">118</span></button>
-      </div>
+        <div class="dl-pills-row no-scrollbar" data-pill-group="copart-date">
+          <button type="button" class="dl-date-pill active"><span>06/11</span><span class="cnt">512</span></button>
+          <button type="button" class="dl-date-pill"><span>07/11</span><span class="cnt">349</span></button>
+          <button type="button" class="dl-date-pill"><span>10/11</span><span class="cnt">200</span></button>
+        </div>
 
-      <div class="dl-pills-row no-scrollbar" data-pill-group="freitas-yard">
-        <button type="button" class="dl-yard-pill active">UTINGA - SP</button>
-        <button type="button" class="dl-yard-pill">SÃO CAETANO - SP</button>
-      </div>
+        <div class="dl-pills-row no-scrollbar" data-pill-group="copart-yard">
+          <button type="button" class="dl-yard-pill active">OSASCO - SP</button>
+          <button type="button" class="dl-yard-pill">RECIFE - PE</button>
+          <button type="button" class="dl-yard-pill">MANAUS - AM</button>
+        </div>
 
-      <div class="dl-carousel no-scrollbar">
-        <article class="dl-lot-card">
-          <div class="dl-lot-media">
-            <svg class="car-ph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>
-            <div class="dl-lot-live"><span class="dot"></span>AO VIVO</div>
-            <div class="dl-lot-overlay">
-              <div class="dl-lot-title"><b>CHEVROLET ONIX PLUS</b><span>2021/2022</span></div>
-              <div class="dl-tags">
-                <span class="dl-tag tag-purple">FINANCIAMENTO</span>
-                <span class="dl-tag tag-green">FUNCIONA</span>
+        <div class="dl-carousel no-scrollbar">
+          <article class="dl-lot-card">
+            <div class="dl-lot-media">
+              <svg class="car-ph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>
+              <div class="dl-lot-live"><span class="dot"></span>AO VIVO</div>
+              <div class="dl-lot-overlay">
+                <div class="dl-lot-title"><b>VOLKSWAGEN GOLF GTI</b><span>2019</span></div>
+                <div class="dl-tags">
+                  <span class="dl-tag tag-orange">COLISÃO</span>
+                  <span class="dl-tag tag-green">PEQUENA MONTA</span>
+                  <span class="dl-tag tag-green">FUNCIONA</span>
+                </div>
               </div>
             </div>
-          </div>
-          <div class="dl-lot-body">
-            <div class="dl-lot-meta">
-              <span>Utinga - SP</span>
-              <span class="mono">06/11 10:00</span>
-            </div>
-            <div class="dl-lot-price-row">
-              <span class="dl-lot-num">Lote: <b>12</b></span>
-              <div class="dl-price-wrap">
-                <span class="dl-price">R$ 22.500,00</span>
-                <button type="button" class="dl-ext-btn" aria-label="Abrir lote">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
-                </button>
+            <div class="dl-lot-body">
+              <div class="dl-lot-meta">
+                <span>Recife - PE</span>
+                <span class="mono">06/11 11:15</span>
+              </div>
+              <div class="dl-lot-price-row">
+                <span class="dl-lot-num">Lote: <b>308</b></span>
+                <div class="dl-price-wrap">
+                  <span class="dl-price">R$ 38.200,00</span>
+                  <button type="button" class="dl-ext-btn" aria-label="Abrir lote">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+                  </button>
+                </div>
               </div>
             </div>
-          </div>
-        </article>
+          </article>
 
-        <article class="dl-lot-card">
-          <div class="dl-lot-media">
-            <svg class="car-ph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>
-            <div class="dl-lot-live"><span class="dot"></span>AO VIVO</div>
-            <div class="dl-lot-overlay">
-              <div class="dl-lot-title"><b>TOYOTA COROLLA XEI</b><span>2020</span></div>
-              <div class="dl-tags">
-                <span class="dl-tag tag-orange">COLISÃO</span>
-                <span class="dl-tag tag-green">PEQUENA MONTA</span>
-                <span class="dl-tag tag-green">FUNCIONA</span>
+          <article class="dl-lot-card">
+            <div class="dl-lot-media">
+              <svg class="car-ph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>
+              <div class="dl-lot-live"><span class="dot"></span>AO VIVO</div>
+              <div class="dl-lot-overlay">
+                <div class="dl-lot-title"><b>BMW X6</b><span>2015</span></div>
+                <div class="dl-tags">
+                  <span class="dl-tag tag-purple">FINANCIAMENTO</span>
+                  <span class="dl-tag tag-green">FUNCIONA</span>
+                </div>
               </div>
             </div>
-          </div>
-          <div class="dl-lot-body">
-            <div class="dl-lot-meta">
-              <span>São Caetano - SP</span>
-              <span class="mono">06/11 11:00</span>
-            </div>
-            <div class="dl-lot-price-row">
-              <span class="dl-lot-num">Lote: <b>45</b></span>
-              <div class="dl-price-wrap">
-                <span class="dl-price">R$ 48.000,00</span>
-                <button type="button" class="dl-ext-btn" aria-label="Abrir lote">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
-                </button>
+            <div class="dl-lot-body">
+              <div class="dl-lot-meta">
+                <span>Manaus - AM</span>
+                <span class="mono">06/11 10:00</span>
+              </div>
+              <div class="dl-lot-price-row">
+                <span class="dl-lot-num">Lote: <b>142</b></span>
+                <div class="dl-price-wrap">
+                  <span class="dl-price">R$ 45.000,00</span>
+                  <button type="button" class="dl-ext-btn" aria-label="Abrir lote">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+                  </button>
+                </div>
               </div>
             </div>
-          </div>
-        </article>
-      </div>
-    </section>
-  </main>
+          </article>
 
-  <!-- ─── FLOATING BOTTOM NAVIGATION ─────────────────────────────── -->
-  <nav class="dl-nav-dock" aria-label="Navegação principal">
-    <button type="button" class="dl-nav-item active">
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-      <span>Início</span>
-    </button>
-    <button type="button" class="dl-nav-item">
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 12.5-8 8a2.119 2.119 0 1 1-3-3l8-8"/><path d="m16 16 6-6"/><path d="m8 8 6-6"/><path d="m9 7 8 8"/><path d="m21 11-8-8"/></svg>
-      <span>Lotes</span>
-    </button>
-    <button type="button" class="dl-nav-item">
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
-      <span>Watchlist</span>
-    </button>
-    <button type="button" class="dl-nav-item">
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>
-      <span>Histórico</span>
-    </button>
-    <button type="button" class="dl-nav-item">
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg>
-      <span>Calc</span>
-    </button>
+          <article class="dl-lot-card">
+            <div class="dl-lot-media">
+              <svg class="car-ph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>
+              <div class="dl-lot-live"><span class="dot"></span>AO VIVO</div>
+              <div class="dl-lot-overlay">
+                <div class="dl-lot-title"><b>FORD KA</b><span>2016/2017</span></div>
+                <div class="dl-tags">
+                  <span class="dl-tag tag-orange">COLISÃO</span>
+                  <span class="dl-tag tag-yellow">MÉDIA MONTA</span>
+                </div>
+              </div>
+            </div>
+            <div class="dl-lot-body">
+              <div class="dl-lot-meta">
+                <span>Vitória de Santo Antão - PE</span>
+                <span class="mono">06/11 08:30</span>
+              </div>
+              <div class="dl-lot-price-row">
+                <span class="dl-lot-num">Lote: <b>0</b></span>
+                <div class="dl-price-wrap">
+                  <span class="dl-price">R$ 50,00</span>
+                  <button type="button" class="dl-ext-btn" aria-label="Abrir lote">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- FREITAS LEILOEIRO -->
+      <section class="dl-house">
+        <div class="dl-house-head">
+          <div class="dl-house-badge" style="color: #f5a652;">FR</div>
+          <div style="min-width: 0;">
+            <div class="dl-house-title-row">
+              <span class="dl-house-name">Freitas Leiloeiro</span>
+              <span class="dl-count-pill">316 ativos</span>
+            </div>
+            <div class="dl-house-meta">Próximo: 06/11/2026 · 2 pátios</div>
+          </div>
+          <button type="button" class="dl-fee-btn" onclick="openFeeModal('Freitas Leiloeiro')" title="Ajustar taxas da Freitas" aria-label="Ajustar taxas">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/></svg>
+          </button>
+        </div>
+
+        <div class="dl-pills-row no-scrollbar" data-pill-group="freitas-date">
+          <button type="button" class="dl-date-pill active"><span>06/11</span><span class="cnt">198</span></button>
+          <button type="button" class="dl-date-pill"><span>09/11</span><span class="cnt">118</span></button>
+        </div>
+
+        <div class="dl-pills-row no-scrollbar" data-pill-group="freitas-yard">
+          <button type="button" class="dl-yard-pill active">UTINGA - SP</button>
+          <button type="button" class="dl-yard-pill">SÃO CAETANO - SP</button>
+        </div>
+
+        <div class="dl-carousel no-scrollbar">
+          <article class="dl-lot-card">
+            <div class="dl-lot-media">
+              <svg class="car-ph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>
+              <div class="dl-lot-live"><span class="dot"></span>AO VIVO</div>
+              <div class="dl-lot-overlay">
+                <div class="dl-lot-title"><b>CHEVROLET ONIX PLUS</b><span>2021/2022</span></div>
+                <div class="dl-tags">
+                  <span class="dl-tag tag-purple">FINANCIAMENTO</span>
+                  <span class="dl-tag tag-green">FUNCIONA</span>
+                </div>
+              </div>
+            </div>
+            <div class="dl-lot-body">
+              <div class="dl-lot-meta">
+                <span>Utinga - SP</span>
+                <span class="mono">06/11 10:00</span>
+              </div>
+              <div class="dl-lot-price-row">
+                <span class="dl-lot-num">Lote: <b>12</b></span>
+                <div class="dl-price-wrap">
+                  <span class="dl-price">R$ 22.500,00</span>
+                  <button type="button" class="dl-ext-btn" aria-label="Abrir lote">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="dl-lot-card">
+            <div class="dl-lot-media">
+              <svg class="car-ph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>
+              <div class="dl-lot-live"><span class="dot"></span>AO VIVO</div>
+              <div class="dl-lot-overlay">
+                <div class="dl-lot-title"><b>TOYOTA COROLLA XEI</b><span>2020</span></div>
+                <div class="dl-tags">
+                  <span class="dl-tag tag-orange">COLISÃO</span>
+                  <span class="dl-tag tag-green">PEQUENA MONTA</span>
+                  <span class="dl-tag tag-green">FUNCIONA</span>
+                </div>
+              </div>
+            </div>
+            <div class="dl-lot-body">
+              <div class="dl-lot-meta">
+                <span>São Caetano - SP</span>
+                <span class="mono">06/11 11:00</span>
+              </div>
+              <div class="dl-lot-price-row">
+                <span class="dl-lot-num">Lote: <b>45</b></span>
+                <div class="dl-price-wrap">
+                  <span class="dl-price">R$ 48.000,00</span>
+                  <button type="button" class="dl-ext-btn" aria-label="Abrir lote">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ═══ BARRA DE NAVEGAÇÃO MOBILE FLUTUANTE (2 TRILHAS) ═══ -->
+  <nav id="mobileSpiralNav" class="dl-mobile-spiral-nav" aria-label="Navegação principal">
+    <!-- Trilha 1: Principal (Visão Geral, Lotes, Watchlist, Histórico + Arquivados) -->
+    <div id="trackMain" class="dl-spiral-track is-main">
+      <button type="button" class="dl-spiral-btn active" title="Visão Geral" aria-label="Visão Geral" aria-current="page">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      </button>
+      <button type="button" class="dl-spiral-btn" title="Lotes" aria-label="Lotes">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 12.5-8 8a2.119 2.119 0 1 1-3-3l8-8"/><path d="m16 16 6-6"/><path d="m8 8 6-6"/><path d="m9 7 8 8"/><path d="m21 11-8-8"/></svg>
+      </button>
+      <button type="button" class="dl-spiral-btn" title="Watchlist" aria-label="Watchlist">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+      </button>
+      <button type="button" class="dl-spiral-btn" title="Histórico" aria-label="Histórico">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>
+      </button>
+      <button type="button" class="dl-spiral-btn" onclick="setMobileTrack('archived')" title="Arquivados (Monitoramento, Simulador, Portfólio, Peças, FIPE)" aria-label="Ferramentas arquivadas">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg>
+      </button>
+    </div>
+
+    <!-- Trilha 2: Arquivados (Monitoramento, Simulador, Portfólio, Peças, FIPE + Voltar) -->
+    <div id="trackArchived" class="dl-spiral-track is-archived hidden-track" aria-hidden="true">
+      <button type="button" class="dl-spiral-btn" title="Monitoramento" aria-label="Monitoramento">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></svg>
+      </button>
+      <button type="button" class="dl-spiral-btn" title="Simulador" aria-label="Simulador">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg>
+      </button>
+      <button type="button" class="dl-spiral-btn" title="Portfólio" aria-label="Portfólio">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg>
+      </button>
+      <button type="button" class="dl-spiral-btn" title="Peças" aria-label="Peças">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+      </button>
+      <button type="button" class="dl-spiral-btn" title="Consulta FIPE" aria-label="Consulta FIPE">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="9" y2="9"/><line x1="4" x2="20" y1="15" y2="15"/><line x1="10" x2="8" y1="3" y2="21"/><line x1="16" x2="14" y1="3" y2="21"/></svg>
+      </button>
+      <div class="dl-spiral-sep" aria-hidden="true"></div>
+      <button type="button" class="dl-spiral-back" onclick="setMobileTrack('main')" title="Voltar para Principal" aria-label="Voltar para menu principal">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+      </button>
+    </div>
   </nav>
 
   <!-- ─── MODAL: AJUSTE DE TAXAS ─────────────────────────────────── -->
@@ -1261,6 +1977,7 @@
   </div>
 
   <script>
+    // Filtro interativo de datas e pátios
     document.querySelectorAll('[data-pill-group]').forEach((group) => {
       group.addEventListener('click', (e) => {
         const btn = e.target.closest('button');
@@ -1270,6 +1987,80 @@
       });
     });
 
+    // Alternância Principal / Ferramentas na barra lateral desktop
+    function setSidebarMode(mode) {
+      const side = document.getElementById('lurnSidebar');
+      side.setAttribute('data-mode', mode);
+      document.getElementById('segMain').classList.toggle('on', mode === 'main');
+      document.getElementById('segArch').classList.toggle('on', mode === 'archived');
+    }
+
+    function togglePortfolioSubmenu() {
+      document.getElementById('pfSubmenu').classList.toggle('open');
+      document.getElementById('pfChev').classList.toggle('open');
+    }
+
+    // Alternância das 2 trilhas na barra flutuante mobile
+    function setMobileTrack(mode) {
+      const main = document.getElementById('trackMain');
+      const arch = document.getElementById('trackArchived');
+      const isArch = mode === 'archived';
+      main.classList.toggle('hidden-track', isArch);
+      main.setAttribute('aria-hidden', String(isArch));
+      arch.classList.toggle('hidden-track', !isArch);
+      arch.setAttribute('aria-hidden', String(!isArch));
+    }
+
+    // Sincroniza a cor da aba ativa da sidebar Lurn com o gradiente do Hero ao rolar
+    const appPanel = document.getElementById('appPanel');
+    const hubHero = document.getElementById('hubHero');
+    const side = document.getElementById('lurnSidebar');
+
+    function sampleHeroRgb(rect, y) {
+      const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
+      const lerp = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+      if (y < rect.top - 4 || y > rect.bottom - 28) return [9, 9, 11];
+      const t = clamp01(Math.max(0, y - rect.top) / Math.max(1, rect.width + rect.height));
+      const c0 = [197, 205, 184], c1 = [230, 232, 165], c2 = [207, 203, 242];
+      return t <= 0.52 ? lerp(c0, c1, t / 0.52) : lerp(c1, c2, (t - 0.52) / 0.48);
+    }
+
+    function rgbToHex(rgb) {
+      return '#' + rgb.map((n) => Math.max(0, Math.min(255, Math.round(n))).toString(16).padStart(2, '0')).join('');
+    }
+
+    function syncLurnActiveTab() {
+      const activeBtn = side.querySelector('.dl-lurn-ni.on');
+      if (!activeBtn || window.innerWidth < 821) return;
+      const bRect = activeBtn.getBoundingClientRect();
+      const hRect = hubHero.getBoundingClientRect();
+      const topRgb = sampleHeroRgb(hRect, bRect.top);
+      const midRgb = sampleHeroRgb(hRect, bRect.top + bRect.height / 2);
+      const botRgb = sampleHeroRgb(hRect, bRect.bottom);
+      const lum = (0.299 * midRgb[0] + 0.587 * midRgb[1] + 0.114 * midRgb[2]) / 255;
+      side.style.setProperty('--dl-tab-bg-top', rgbToHex(topRgb));
+      side.style.setProperty('--dl-tab-bg', rgbToHex(midRgb));
+      side.style.setProperty('--dl-tab-bg-bot', rgbToHex(botRgb));
+      side.style.setProperty('--dl-tab-fg', lum > 0.54 ? '#09090b' : '#f5f5f2');
+    }
+
+    appPanel.addEventListener('scroll', syncLurnActiveTab, { passive: true });
+    window.addEventListener('resize', syncLurnActiveTab, { passive: true });
+    syncLurnActiveTab();
+
+    // Auto-ocultar da barra mobile ao rolar para baixo
+    let lastY = 0;
+    window.addEventListener('scroll', () => {
+      if (window.innerWidth >= 821) return;
+      const y = window.scrollY || 0;
+      const nav = document.getElementById('mobileSpiralNav');
+      if (y <= 30) nav.classList.remove('is-hidden');
+      else if (y - lastY > 14 && y > 60) nav.classList.add('is-hidden');
+      else if (y - lastY < -10) nav.classList.remove('is-hidden');
+      lastY = y;
+    }, { passive: true });
+
+    // Modal de ajuste de taxas
     function openFeeModal(houseName) {
       document.getElementById('feeModalTitle').textContent = 'Ajuste de Taxas — ' + houseName;
       document.getElementById('feeModal').classList.add('open');
