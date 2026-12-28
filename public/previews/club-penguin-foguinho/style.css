@@ -432,3 +432,164 @@ aside > img {
         width: calc(100vw - 32px);
     }
 }
+
+/* Versão responsiva organizada para celular e tablet */
+@media screen and (max-width: 820px) {
+    body {
+        width: 100%;
+        background-attachment: scroll;
+    }
+
+    .header {
+        width: 100%;
+        max-width: 100%;
+        padding: 12px 10px 6px;
+        justify-content: center;
+        align-items: center;
+        box-sizing: border-box;
+    }
+
+    .logo {
+        height: 78px;
+        max-width: 86vw;
+        object-fit: contain;
+    }
+
+    .box-figure {
+        display: none;
+    }
+
+    .container {
+        width: calc(100% - 16px);
+        max-width: 100%;
+        padding: 8px;
+        margin-bottom: 120px;
+    }
+
+    .menu-container {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+        width: 100%;
+    }
+
+    .box,
+    .box-2,
+    .box-3,
+    .box-4 {
+        width: 100%;
+        height: 88px;
+        background-size: cover;
+        background-position: center;
+    }
+
+    .nav-container {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+        width: 100%;
+        margin-bottom: 10px;
+    }
+
+    .help-page,
+    .button-signature,
+    .unlock-items,
+    .new-player {
+        width: 100%;
+    }
+
+    .img-box {
+        width: 38px;
+        height: 38px;
+        flex: none;
+    }
+
+    .help-page img { width: 16px; }
+    .button-signature img { width: 26px; }
+    .unlock-items img { width: 22px; }
+    .new-player img { width: 28px; }
+
+    .text-box {
+        width: auto;
+        flex: 1;
+        min-width: 0;
+        height: 38px;
+    }
+
+    .help-page p,
+    .button-signature p,
+    .unlock-items p,
+    .new-player p {
+        font-size: 13px;
+        padding: 4px 6px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .play {
+        grid-column: 1 / -1;
+        width: 100%;
+        height: 40px;
+    }
+
+    .play img {
+        width: 78px;
+    }
+
+    .dividing-areas {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    main {
+        width: 100%;
+    }
+
+    aside {
+        width: 100%;
+        padding-bottom: 12px;
+    }
+
+    aside > img {
+        width: 100%;
+        height: auto;
+    }
+
+    .aside-container {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .widget,
+    .widget-pin,
+    .content {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .widget-text {
+        flex: 1;
+        width: auto;
+    }
+
+    .widget-text p {
+        font-size: 18px;
+    }
+
+    main article {
+        padding: 12px 8px !important;
+    }
+
+    main article img {
+        max-width: 100% !important;
+        height: auto !important;
+    }
+
+    #cpfMiniPlayer {
+        width: 208px !important;
+        right: 10px !important;
+        bottom: 10px !important;
+        border-radius: 12px !important;
+    }
+}

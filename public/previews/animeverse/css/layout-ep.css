@@ -544,3 +544,168 @@ main {
         font-size: 18px;
     }
 }
+
+/* Versão responsiva organizada para celular e tablet */
+@media (max-width: 820px) {
+    .header {
+        width: 100%;
+        height: auto;
+        padding: 10px 12px 0;
+        margin-bottom: 12px;
+    }
+
+    .header-container {
+        position: relative;
+        width: 100%;
+        height: 52px;
+        padding: 6px 12px;
+        border-radius: 999px;
+    }
+
+    .logo-img {
+        width: 92px;
+    }
+
+    .nav ul li {
+        padding-right: 6px;
+        margin-right: 6px;
+    }
+
+    .nav li a {
+        font-size: 12px;
+        font-weight: 600;
+        padding: 3px 6px;
+    }
+
+    .nav-button {
+        width: 34px;
+        height: 34px;
+        font-size: 14px;
+        flex: none;
+    }
+
+    .container-ep {
+        width: 100%;
+        max-width: 100%;
+        padding: 0 12px 20px;
+    }
+
+    .row {
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .row-box-left,
+    .row-box-right {
+        width: 100%;
+    }
+
+    .title-ep {
+        height: auto;
+        padding: 10px 12px;
+    }
+
+    .title-ep h1 {
+        font-size: 15px;
+        text-align: center;
+    }
+
+    .container-iframe-video {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 16 / 9;
+    }
+
+    .page-info {
+        height: auto;
+        flex-wrap: wrap;
+        gap: 6px;
+        padding: 6px 8px;
+    }
+
+    .page-info-left-box,
+    .page-info-right-box {
+        padding: 4px;
+        flex-wrap: wrap;
+    }
+
+    .page-info a {
+        font-size: 12px;
+    }
+
+    .page-info-anime h2 {
+        font-size: 15px;
+        padding: 8px 10px;
+    }
+
+    .posting-date {
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    .posting-date p,
+    .posting-date a,
+    .info-anime a {
+        font-size: 12px;
+    }
+
+    .info-anime p {
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+    .row-box-right {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .next-ep {
+        grid-column: 1 / -1;
+        height: 38px;
+    }
+
+    .next-ep h3 {
+        font-size: 15px;
+    }
+
+    .container-next-ep {
+        margin-bottom: 0;
+    }
+
+    .box-next-ep,
+    .image-container {
+        width: 100%;
+    }
+
+    .overlay {
+        height: 40%;
+    }
+
+    .title-next-ep {
+        font-size: 11px;
+        left: 6px;
+        right: 6px;
+        bottom: 4px;
+        line-height: 1.2;
+    }
+
+    .footer-container {
+        height: auto;
+        flex-direction: column;
+        gap: 12px;
+        padding: 16px;
+    }
+
+    .f-first-box img {
+        width: 120px;
+    }
+
+    .copyright {
+        height: auto;
+        padding: 12px;
+        text-align: center;
+        font-size: 11px;
+        gap: 4px;
+    }
+}

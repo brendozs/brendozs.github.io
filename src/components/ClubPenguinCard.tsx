@@ -88,7 +88,7 @@ export function ClubPenguinCard({
             >
               Abrir arquivo ↗
             </button>
-            <span className="zl-meta-pill">Início 2012 · Desktop</span>
+            <span className="zl-meta-pill">Início 2012</span>
             <button
               type="button"
               className="zw-details-btn"
