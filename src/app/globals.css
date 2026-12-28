@@ -99,8 +99,10 @@
     url("/backgrounds/oga-pixel-4.png?v=2");
 }
 
-:root[data-t^="pixel-"] .hub-shell {
-  image-rendering: pixelated;
+/* Mantém todos os mockups, ícones e artes 100% suaves (sem serrilhado herdado) */
+.hub-shell img,
+.hub-shell canvas {
+  image-rendering: auto;
 }
 
 @layer base {
