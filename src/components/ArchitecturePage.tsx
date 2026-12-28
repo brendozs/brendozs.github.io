@@ -207,8 +207,9 @@ export function ArchitecturePage({
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/projects/delima/delima-icon-192.png"
+              src="/projects/delima/delima-icon-192.webp"
               alt="DeLima"
+              decoding="async"
               className="h-4 w-4 rounded object-cover"
             />
             <span>Abrir DeLima ↗</span>

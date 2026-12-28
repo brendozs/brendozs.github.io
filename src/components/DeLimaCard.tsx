@@ -133,15 +133,17 @@ export function DeLimaCard({
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               className="zl-phone-3d"
-              src="/projects/delima/delima-phone-3d.png"
+              src="/projects/delima/delima-phone-3d.webp"
               alt=""
+              fetchPriority="high"
+              decoding="async"
               draggable={false}
             />
 
             <div className="zl-float-chip">
               <div className="zl-float-icon">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/projects/delima/delima-icon-192.png" alt="" />
+                <img src="/projects/delima/delima-icon-192.webp" alt="" decoding="async" />
               </div>
               <div>
                 <div className="zl-float-title">DeLima</div>

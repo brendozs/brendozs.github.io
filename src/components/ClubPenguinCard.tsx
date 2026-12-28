@@ -64,8 +64,9 @@ export function ClubPenguinCard({
           <div className="zl-logo-wrap">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/projects/club-penguin-foguinho/logo-header.png"
+              src="/projects/club-penguin-foguinho/logo-header.webp"
               alt="Club Penguin Foguinho"
+              decoding="async"
               className="h-[clamp(34px,min(7cqi,6.4vh),62px)] w-auto object-contain drop-shadow-[0_6px_14px_rgba(0,0,0,0.45)]"
             />
           </div>
@@ -107,8 +108,9 @@ export function ClubPenguinCard({
         <div className="zl-art-clip" aria-hidden="true">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/projects/club-penguin-foguinho/mascot-popout.png"
+            src="/projects/club-penguin-foguinho/mascot-popout.webp"
             alt="Club Penguin Foguinho"
+            decoding="async"
             className="zw-mascot"
             style={{
               right: "2%",

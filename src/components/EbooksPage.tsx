@@ -140,8 +140,9 @@ export function EbooksPage({ ebooks }: EbooksPageProps) {
                   <div className="sn-book-aura" />
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src="/ebooks/soltar-nao-e-fraqueza/book-3d-mockup.png?v=3"
+                    src="/ebooks/soltar-nao-e-fraqueza/book-3d-mockup.webp"
                     alt={`Mockup 3D ${activeBook.title} ${activeBook.titleHighlight ?? ""}`}
+                    decoding="async"
                     className="relative z-10 -mt-9 h-[185px] w-auto object-contain drop-shadow-[0_24px_38px_rgba(4,2,10,0.82)] transition-transform duration-300 hover:-translate-y-1.5 hover:scale-[1.03] sm:-mt-12 sm:h-[clamp(215px,32vh,280px)]"
                   />
                 </div>

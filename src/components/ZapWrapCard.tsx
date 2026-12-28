@@ -136,8 +136,9 @@ export function ZapWrapCard({
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             className="zw-mascot"
-            src="/projects/zapwrap/mascote-clean.png"
+            src="/projects/zapwrap/mascote-clean.webp"
             alt=""
+            decoding="async"
           />
         </div>
       </div>

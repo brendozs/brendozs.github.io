@@ -128,15 +128,16 @@ export function ZeloCard({
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               className="zl-phone-3d"
-              src="/projects/zelo/zelo-phone-3d.png"
+              src="/projects/zelo/zelo-phone-3d.webp"
               alt=""
+              decoding="async"
               draggable={false}
             />
 
             <div className="zl-float-chip">
               <div className="zl-float-icon">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/projects/zelo/zelo-icone-app-192.png" alt="" />
+                <img src="/projects/zelo/zelo-icone-app-192.webp" alt="" decoding="async" />
               </div>
               <div>
                 <div className="zl-float-title">Zelo Studio</div>

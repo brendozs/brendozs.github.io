@@ -209,6 +209,22 @@ export function PortfolioHub() {
       .catch(() => {
         // Silencioso: o portfólio funciona 100% mesmo sem resposta do GitHub
       });
+
+    // Pré-carrega os assets leves em WebP (~240 KB ao todo) para troca instantânea entre cards
+    const preloadUrls = [
+      "/projects/delima/delima-phone-3d.webp",
+      "/projects/zapwrap/mascote-clean.webp",
+      "/projects/zelo/zelo-phone-3d.webp",
+      "/projects/club-penguin-foguinho/mascot-popout.webp",
+      "/projects/club-penguin-foguinho/logo-header.webp",
+      "/ebooks/soltar-nao-e-fraqueza/book-3d-mockup.webp",
+      "/projects/animeverse/animeverse.png",
+    ];
+    for (const url of preloadUrls) {
+      const img = new window.Image();
+      img.decoding = "async";
+      img.src = url;
+    }
   }, []);
 
   // Atualiza automaticamente o background conforme o relógio local muda de faixa
@@ -1235,8 +1251,10 @@ export function PortfolioHub() {
                   {/* Mockup 3D no ponto exato: apoiado perto da base e saindo suavemente no topo */}
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src="/ebooks/soltar-nao-e-fraqueza/book-3d-mockup.png?v=3"
+                    src="/ebooks/soltar-nao-e-fraqueza/book-3d-mockup.webp"
                     alt={`${siteConfig.ebooks[0].title} ${siteConfig.ebooks[0].titleHighlight ?? ""}`}
+                    fetchPriority="high"
+                    decoding="async"
                     className="pointer-events-none absolute right-3 bottom-1 z-20 h-[108%] w-auto object-contain drop-shadow-[0_18px_28px_rgba(0,0,0,0.78)] transition-transform duration-300 group-hover:-translate-y-1.5 group-hover:scale-[1.03]"
                   />
                 </section>
