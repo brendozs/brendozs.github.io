@@ -156,6 +156,7 @@ export function PortfolioHub() {
   const [themeMode, setThemeMode] = useState<ThemeMode>("auto");
   const [resolvedTheme, setResolvedTheme] = useState<ThemeId>("pixel-3");
   const [showThemeMenu, setShowThemeMenu] = useState(false);
+  const [mobileDockOpen, setMobileDockOpen] = useState(false);
 
   // Dados públicos do perfil GitHub (apenas avatar/perfil, com cache de 30min)
   const [githubData, setGithubData] = useState<GitHubPortfolioData | null>(
@@ -422,8 +423,8 @@ export function PortfolioHub() {
         </defs>
       </svg>
 
-      {/* 1. SIDEBAR ESQUERDA (Mobile: logo sem nome à esquerda + 3 botões SVG juntos à direita; Desktop: rail vertical) */}
-      <aside className="hub-rail flex shrink-0 flex-row items-center justify-between !rounded-[20px] px-2.5 py-1.5 lg:!rounded-[28px] lg:w-[66px] lg:flex-col lg:px-0 lg:py-4">
+      {/* 1. SIDEBAR ESQUERDA (Desktop apenas — no celular vira o Notch Lateral Preto fundido à borda direita) */}
+      <aside className="hub-rail hidden shrink-0 flex-col items-center justify-between rounded-[28px] lg:flex lg:w-[66px] lg:px-0 lg:py-4">
         <button
           type="button"
           onClick={() => {
@@ -434,12 +435,12 @@ export function PortfolioHub() {
           }}
           title="Arquivo — Início"
           aria-label="Início — Arquivo"
-          className="flex h-8 w-8 items-center justify-center rounded-xl text-[var(--fg)] transition hover:scale-105 hover:bg-white/10 cursor-pointer lg:h-10 lg:w-10 lg:rounded-2xl"
+          className="flex h-10 w-10 items-center justify-center rounded-2xl text-[var(--fg)] transition hover:scale-105 hover:bg-white/10 cursor-pointer"
         >
-          <BrandLogo className="h-6 w-6 lg:h-7 lg:w-7" />
+          <BrandLogo className="h-7 w-7" />
         </button>
 
-        <nav className="flex flex-row items-center gap-1.5 lg:flex-col lg:gap-3">
+        <nav className="flex flex-col items-center gap-3">
           {/* Botão 1: Início / Apps */}
           <button
             type="button"
@@ -449,7 +450,7 @@ export function PortfolioHub() {
               setActivePage("home");
               setTilePage(0);
             }}
-            className={`flex h-8 w-8 items-center justify-center rounded-xl transition cursor-pointer lg:h-10 lg:w-10 lg:rounded-2xl ${
+            className={`flex h-10 w-10 items-center justify-center rounded-2xl transition cursor-pointer ${
               activePage === "home" || activePage === "architecture"
                 ? "hub-accent-btn shadow-[0_6px_18px_rgba(0,0,0,0.28)]"
                 : "text-[var(--muted)] hover:bg-white/10 hover:text-[var(--fg)]"
@@ -457,7 +458,7 @@ export function PortfolioHub() {
           >
             <svg
               viewBox="0 0 24 24"
-              className="h-[17px] w-[17px] lg:h-[19px] lg:w-[19px]"
+              className="h-[19px] w-[19px]"
               fill="none"
               stroke="currentColor"
               strokeWidth="1.9"
@@ -479,7 +480,7 @@ export function PortfolioHub() {
               setActivePage("ebooks");
               setTilePage(0);
             }}
-            className={`flex h-8 w-8 items-center justify-center rounded-xl transition cursor-pointer lg:h-10 lg:w-10 lg:rounded-2xl ${
+            className={`flex h-10 w-10 items-center justify-center rounded-2xl transition cursor-pointer ${
               activePage === "ebooks"
                 ? "hub-accent-btn shadow-[0_6px_18px_rgba(0,0,0,0.28)]"
                 : "text-[var(--muted)] hover:bg-white/10 hover:text-[var(--fg)]"
@@ -487,7 +488,7 @@ export function PortfolioHub() {
           >
             <svg
               viewBox="0 0 24 24"
-              className="h-[17px] w-[17px] lg:h-[19px] lg:w-[19px]"
+              className="h-[19px] w-[19px]"
               fill="none"
               stroke="currentColor"
               strokeWidth="1.9"
@@ -508,7 +509,7 @@ export function PortfolioHub() {
             aria-label="Escolher background e tema"
             aria-expanded={showThemeMenu}
             onClick={() => setShowThemeMenu((v) => !v)}
-            className="flex h-8 w-8 items-center justify-center rounded-xl transition hover:bg-white/10 cursor-pointer lg:h-10 lg:w-10 lg:rounded-2xl"
+            className="flex h-10 w-10 items-center justify-center rounded-2xl transition hover:bg-white/10 cursor-pointer"
           >
             {activeThemeMeta.thumb ? (
               // eslint-disable-next-line @next/next/no-img-element
@@ -526,35 +527,193 @@ export function PortfolioHub() {
           </button>
         </nav>
 
-        <div className="hidden h-10 w-10 lg:block" aria-hidden="true" />
+        <div className="h-10 w-10" aria-hidden="true" />
       </aside>
 
-      {/* Menu lateral preto puro no celular (combina com a borda do aparelho) / popover no desktop */}
+      {/* MENU LATERAL NOTCH PRETO FUNDIDO À BORDA DIREITA DO CELULAR */}
+      <div className="lg:hidden">
+        {(mobileDockOpen || showThemeMenu) && (
+          <div
+            className="fixed inset-0 z-[90] bg-black/35 backdrop-blur-[1.5px]"
+            onClick={() => {
+              setShowThemeMenu(false);
+              setMobileDockOpen(false);
+            }}
+          />
+        )}
+
+        <nav
+          aria-label="Menu lateral rápido"
+          className={`mobile-edge-notch flex flex-col items-center ${
+            mobileDockOpen ? "w-[60px] gap-3.5 py-4 pl-2 pr-1.5" : "w-[22px] py-5 pl-1 pr-0.5"
+          }`}
+        >
+          {!mobileDockOpen ? (
+            <button
+              type="button"
+              onClick={() => setMobileDockOpen(true)}
+              aria-label="Abrir menu lateral"
+              className="flex h-14 w-full items-center justify-center cursor-pointer"
+            >
+              <span className="h-9 w-[3.5px] rounded-full bg-white/75" />
+            </button>
+          ) : (
+            <>
+              {/* 1. Logo símbolo (Início / reset) */}
+              <button
+                type="button"
+                onClick={() => {
+                  setActivePage("home");
+                  setCategory("all");
+                  setSearch("");
+                  setTilePage(0);
+                  setShowThemeMenu(false);
+                  setMobileDockOpen(false);
+                }}
+                aria-label="Início — Arquivo"
+                className="flex h-10 w-10 items-center justify-center rounded-full bg-white/[0.08] text-white transition active:scale-90 cursor-pointer"
+              >
+                <BrandLogo className="h-5 w-5" />
+              </button>
+
+              {/* 2. Apps / Início */}
+              <button
+                type="button"
+                onClick={() => {
+                  setActivePage("home");
+                  setTilePage(0);
+                  setShowThemeMenu(false);
+                  setMobileDockOpen(false);
+                }}
+                aria-label="Apps & Projetos"
+                className="flex flex-col items-center gap-1 cursor-pointer"
+              >
+                <span
+                  className={`flex h-10 w-10 items-center justify-center rounded-full transition active:scale-90 ${
+                    activePage === "home" || activePage === "architecture"
+                      ? "bg-white text-black ring-2 ring-emerald-400/80"
+                      : "bg-white/[0.09] text-zinc-300"
+                  }`}
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    className="h-[18px] w-[18px]"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="M3 10.5 12 3l9 7.5" />
+                    <path d="M5.5 9.5V20a1 1 0 0 0 1 1h4v-5.5a1.5 1.5 0 0 1 3 0V21h4a1 1 0 0 0 1-1V9.5" />
+                  </svg>
+                </span>
+                <span className="font-tech text-[9px] text-zinc-400">Apps</span>
+              </button>
+
+              {/* 3. E-books */}
+              <button
+                type="button"
+                onClick={() => {
+                  setActivePage("ebooks");
+                  setTilePage(0);
+                  setShowThemeMenu(false);
+                  setMobileDockOpen(false);
+                }}
+                aria-label="E-books"
+                className="flex flex-col items-center gap-1 cursor-pointer"
+              >
+                <span
+                  className={`flex h-10 w-10 items-center justify-center rounded-full transition active:scale-90 ${
+                    activePage === "ebooks"
+                      ? "bg-white text-black ring-2 ring-[#c4a8e8]"
+                      : "bg-white/[0.09] text-zinc-300"
+                  }`}
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    className="h-[18px] w-[18px]"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="M12 6.5C10.2 5.2 7.5 4.8 4 5.2a1 1 0 0 0-.9 1v12.2a1 1 0 0 0 1.1 1c3.2-.3 5.8.2 7.8 1.6" />
+                    <path d="M12 6.5c1.8-1.3 4.5-1.7 8-1.3a1 1 0 0 1 .9 1v12.2a1 1 0 0 1-1.1 1c-3.2-.3-5.8.2-7.8 1.6" />
+                    <path d="M12 6.5V21" />
+                  </svg>
+                </span>
+                <span className="font-tech text-[9px] text-zinc-400">Livros</span>
+              </button>
+
+              {/* 4. Temas & Backgrounds */}
+              <button
+                type="button"
+                onClick={() => setShowThemeMenu((v) => !v)}
+                aria-label="Temas & Backgrounds"
+                className="flex flex-col items-center gap-1 cursor-pointer"
+              >
+                <span
+                  className={`flex h-10 w-10 items-center justify-center rounded-full transition active:scale-90 ${
+                    showThemeMenu
+                      ? "ring-2 ring-amber-400 bg-white/15"
+                      : "bg-white/[0.09] ring-1 ring-white/20"
+                  }`}
+                >
+                  {activeThemeMeta.thumb ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={activeThemeMeta.thumb}
+                      alt={activeThemeMeta.label}
+                      className="h-6 w-6 rounded-full object-cover"
+                    />
+                  ) : (
+                    <span
+                      className="h-6 w-6 rounded-full"
+                      style={{ background: activeThemeMeta.swatch }}
+                    />
+                  )}
+                </span>
+                <span className="font-tech text-[9px] text-zinc-400">Tema</span>
+              </button>
+
+              {/* Fechar dock */}
+              <button
+                type="button"
+                onClick={() => {
+                  setShowThemeMenu(false);
+                  setMobileDockOpen(false);
+                }}
+                aria-label="Recolher menu lateral"
+                className="mt-0.5 flex h-7 w-7 items-center justify-center rounded-full bg-white/[0.08] text-xs text-zinc-400 transition active:scale-90 cursor-pointer"
+              >
+                ›
+              </button>
+            </>
+          )}
+        </nav>
+      </div>
+
+      {/* Seletor de Temas & Backgrounds (flutua ao lado do notch preto no celular / ao lado da rail no desktop) */}
       {showThemeMenu && (
         <>
           <div
-            className="fixed inset-0 z-[90] bg-black/60 backdrop-blur-[2px] lg:bg-transparent lg:backdrop-blur-none"
+            className="fixed inset-0 z-[90] hidden lg:block"
             onClick={() => setShowThemeMenu(false)}
           />
           <div
-            className="fixed inset-y-0 right-0 z-[100] flex w-[276px] max-w-[82vw] flex-col gap-3 overflow-y-auto bg-[#050507] px-4 pb-6 pt-5 text-white shadow-[-18px_0_48px_rgba(0,0,0,0.85)] lg:hub-card lg:inset-y-auto lg:right-auto lg:left-[88px] lg:top-1/2 lg:w-64 lg:-translate-y-1/2 lg:gap-1.5 lg:overflow-visible lg:rounded-[26px] lg:bg-[var(--panel-solid)] lg:p-2.5 lg:text-[var(--fg)]"
+            className="fixed right-[68px] top-1/2 z-[100] flex w-[236px] max-w-[calc(100vw-80px)] -translate-y-1/2 flex-col gap-2 rounded-[24px] bg-[#000000] p-3 text-white shadow-[0_20px_56px_rgba(0,0,0,0.85)] ring-1 ring-white/15 lg:hub-card lg:right-auto lg:left-[88px] lg:w-64 lg:gap-1.5 lg:rounded-[26px] lg:bg-[var(--panel-solid)] lg:p-2.5 lg:text-[var(--fg)] lg:ring-0"
           >
-            <div className="flex items-center justify-between border-b border-white/10 pb-3 lg:border-0 lg:px-1 lg:pb-1.5 lg:pt-0.5">
-              <div>
-                <p className="font-tech m-0 text-[10px] uppercase tracking-widest text-zinc-400 lg:text-[var(--muted)]">
-                  Temas &amp; Backgrounds
-                </p>
-                <p className="mt-0.5 m-0 text-xs font-semibold text-white lg:hidden">
-                  {themeMode === "auto"
-                    ? `Automático · ${activeThemeMeta.label}`
-                    : activeThemeMeta.label}
-                </p>
-              </div>
+            <div className="flex items-center justify-between px-1 pb-1 pt-0.5">
+              <p className="font-tech m-0 text-[10px] uppercase tracking-wider text-zinc-400 lg:text-[var(--muted)]">
+                Temas &amp; Backgrounds
+              </p>
               <button
                 type="button"
                 onClick={() => setShowThemeMenu(false)}
-                aria-label="Fechar menu lateral"
-                className="flex h-8 w-8 items-center justify-center rounded-full bg-white/10 text-sm text-white transition hover:bg-white/20 lg:hidden cursor-pointer"
+                aria-label="Fechar temas"
+                className="flex h-6 w-6 items-center justify-center rounded-full bg-white/10 text-xs text-white lg:hidden cursor-pointer"
               >
                 ×
               </button>
@@ -563,35 +722,41 @@ export function PortfolioHub() {
             {/* Modo automático conforme o horário local do visitante */}
             <button
               type="button"
-              onClick={() => selectTheme("auto")}
-              className={`flex w-full items-center justify-between rounded-2xl px-3 py-2.5 text-left transition cursor-pointer lg:px-2.5 lg:py-2 ${
+              onClick={() => {
+                selectTheme("auto");
+                setMobileDockOpen(false);
+              }}
+              className={`flex w-full items-center justify-between rounded-2xl px-2.5 py-2 text-left transition cursor-pointer ${
                 themeMode === "auto"
                   ? "bg-white/15 ring-1 ring-white/20 lg:bg-[var(--surface-hover)] lg:ring-0 lg:shadow-[var(--inset-shine)]"
                   : "bg-white/[0.06] opacity-85 hover:opacity-100 lg:bg-[var(--pill-bg)]"
               }`}
             >
               <div className="min-w-0">
-                <span className="block truncate text-xs font-bold text-white lg:text-[11px] lg:text-[var(--fg)]">
+                <span className="block truncate text-[11px] font-bold text-white lg:text-[var(--fg)]">
                   Automático (Horário)
                 </span>
-                <span className="font-tech block truncate text-[10px] text-zinc-400 lg:text-[9.5px] lg:text-[var(--muted)]">
+                <span className="font-tech block truncate text-[9.5px] text-zinc-400 lg:text-[var(--muted)]">
                   Agora: {activeThemeMeta.label}
                 </span>
               </div>
               {themeMode === "auto" && (
-                <span className="h-2 w-2 shrink-0 rounded-full bg-emerald-400 lg:h-1.5 lg:w-1.5" />
+                <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400" />
               )}
             </button>
 
-            <div className="grid grid-cols-2 gap-2 lg:gap-1.5">
+            <div className="grid grid-cols-2 gap-1.5">
               {THEME_OPTIONS.map((opt) => {
                 const isCur = themeMode === opt.id;
                 return (
                   <button
                     key={opt.id}
                     type="button"
-                    onClick={() => selectTheme(opt.id)}
-                    className={`flex flex-col items-start gap-1.5 rounded-2xl p-1.5 text-left transition cursor-pointer lg:gap-1 ${
+                    onClick={() => {
+                      selectTheme(opt.id);
+                      setMobileDockOpen(false);
+                    }}
+                    className={`flex flex-col items-start gap-1 rounded-2xl p-1.5 text-left transition cursor-pointer ${
                       isCur
                         ? "bg-white/15 ring-1 ring-white/25 lg:bg-[var(--surface-hover)] lg:ring-0 lg:shadow-[var(--inset-shine)]"
                         : "bg-white/[0.06] opacity-85 hover:opacity-100 lg:bg-[var(--pill-bg)]"
@@ -602,16 +767,16 @@ export function PortfolioHub() {
                       <img
                         src={opt.thumb}
                         alt={opt.label}
-                        className="h-11 w-full rounded-xl object-cover lg:h-9"
+                        className="h-9 w-full rounded-xl object-cover"
                       />
                     ) : (
                       <div
-                        className="h-11 w-full rounded-xl ring-1 ring-white/10 lg:h-9 lg:ring-0"
+                        className="h-9 w-full rounded-xl ring-1 ring-white/10 lg:ring-0"
                         style={{ background: opt.swatch }}
                       />
                     )}
                     <div className="flex w-full items-center justify-between px-1">
-                      <span className="truncate text-[11px] font-bold text-white lg:text-[10.5px] lg:text-[var(--fg)]">
+                      <span className="truncate text-[10.5px] font-bold text-white lg:text-[var(--fg)]">
                         {opt.label}
                       </span>
                       {isCur && (
