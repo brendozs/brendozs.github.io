@@ -588,7 +588,7 @@ export function PortfolioHub() {
             </button>
           ) : (
             <>
-              {/* 1. Logo símbolo (Início / reset) */}
+              {/* 1. Logo símbolo solto (sem background/container) */}
               <button
                 type="button"
                 onClick={() => {
@@ -600,12 +600,12 @@ export function PortfolioHub() {
                   setMobileDockOpen(false);
                 }}
                 aria-label="Início — Arquivo"
-                className="flex h-10 w-10 items-center justify-center rounded-full bg-white/[0.08] text-white transition active:scale-90 cursor-pointer"
+                className="flex h-9 w-9 items-center justify-center text-white transition active:scale-90 cursor-pointer"
               >
-                <BrandLogo className="h-5 w-5" />
+                <BrandLogo className="h-6 w-6" />
               </button>
 
-              {/* 2. Apps / Início */}
+              {/* 2. Apps / Início (ícone solto sem container) */}
               <button
                 type="button"
                 onClick={() => {
@@ -615,32 +615,28 @@ export function PortfolioHub() {
                   setMobileDockOpen(false);
                 }}
                 aria-label="Apps & Projetos"
-                className="flex flex-col items-center gap-1 cursor-pointer"
+                className={`flex flex-col items-center gap-1 transition active:scale-90 cursor-pointer ${
+                  activePage === "home" || activePage === "architecture"
+                    ? "text-white"
+                    : "text-zinc-500"
+                }`}
               >
-                <span
-                  className={`flex h-10 w-10 items-center justify-center rounded-full transition active:scale-90 ${
-                    activePage === "home" || activePage === "architecture"
-                      ? "bg-white text-black ring-2 ring-emerald-400/80"
-                      : "bg-white/[0.09] text-zinc-300"
-                  }`}
+                <svg
+                  viewBox="0 0 24 24"
+                  className="h-5 w-5"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
                 >
-                  <svg
-                    viewBox="0 0 24 24"
-                    className="h-[18px] w-[18px]"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <path d="M3 10.5 12 3l9 7.5" />
-                    <path d="M5.5 9.5V20a1 1 0 0 0 1 1h4v-5.5a1.5 1.5 0 0 1 3 0V21h4a1 1 0 0 0 1-1V9.5" />
-                  </svg>
-                </span>
-                <span className="font-tech text-[9px] text-zinc-400">Apps</span>
+                  <path d="M3 10.5 12 3l9 7.5" />
+                  <path d="M5.5 9.5V20a1 1 0 0 0 1 1h4v-5.5a1.5 1.5 0 0 1 3 0V21h4a1 1 0 0 0 1-1V9.5" />
+                </svg>
+                <span className="font-tech text-[9px]">Apps</span>
               </button>
 
-              {/* 3. E-books */}
+              {/* 3. E-books (ícone solto sem container) */}
               <button
                 type="button"
                 onClick={() => {
@@ -650,64 +646,52 @@ export function PortfolioHub() {
                   setMobileDockOpen(false);
                 }}
                 aria-label="E-books"
-                className="flex flex-col items-center gap-1 cursor-pointer"
+                className={`flex flex-col items-center gap-1 transition active:scale-90 cursor-pointer ${
+                  activePage === "ebooks" ? "text-[#c4a8e8]" : "text-zinc-500"
+                }`}
               >
-                <span
-                  className={`flex h-10 w-10 items-center justify-center rounded-full transition active:scale-90 ${
-                    activePage === "ebooks"
-                      ? "bg-white text-black ring-2 ring-[#c4a8e8]"
-                      : "bg-white/[0.09] text-zinc-300"
-                  }`}
+                <svg
+                  viewBox="0 0 24 24"
+                  className="h-5 w-5"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
                 >
-                  <svg
-                    viewBox="0 0 24 24"
-                    className="h-[18px] w-[18px]"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <path d="M12 6.5C10.2 5.2 7.5 4.8 4 5.2a1 1 0 0 0-.9 1v12.2a1 1 0 0 0 1.1 1c3.2-.3 5.8.2 7.8 1.6" />
-                    <path d="M12 6.5c1.8-1.3 4.5-1.7 8-1.3a1 1 0 0 1 .9 1v12.2a1 1 0 0 1-1.1 1c-3.2-.3-5.8.2-7.8 1.6" />
-                    <path d="M12 6.5V21" />
-                  </svg>
-                </span>
-                <span className="font-tech text-[9px] text-zinc-400">Livros</span>
+                  <path d="M12 6.5C10.2 5.2 7.5 4.8 4 5.2a1 1 0 0 0-.9 1v12.2a1 1 0 0 0 1.1 1c3.2-.3 5.8.2 7.8 1.6" />
+                  <path d="M12 6.5c1.8-1.3 4.5-1.7 8-1.3a1 1 0 0 1 .9 1v12.2a1 1 0 0 1-1.1 1c-3.2-.3-5.8.2-7.8 1.6" />
+                  <path d="M12 6.5V21" />
+                </svg>
+                <span className="font-tech text-[9px]">Livros</span>
               </button>
 
-              {/* 4. Temas & Backgrounds */}
+              {/* 4. Temas & Backgrounds (ícone solto sem container) */}
               <button
                 type="button"
                 onClick={() => setShowThemeMenu((v) => !v)}
                 aria-label="Temas & Backgrounds"
-                className="flex flex-col items-center gap-1 cursor-pointer"
+                className={`flex flex-col items-center gap-1 transition active:scale-90 cursor-pointer ${
+                  showThemeMenu ? "text-white" : "text-zinc-500"
+                }`}
               >
-                <span
-                  className={`flex h-10 w-10 items-center justify-center rounded-full transition active:scale-90 ${
-                    showThemeMenu
-                      ? "ring-2 ring-amber-400 bg-white/15"
-                      : "bg-white/[0.09] ring-1 ring-white/20"
-                  }`}
-                >
-                  {activeThemeMeta.thumb ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      src={activeThemeMeta.thumb}
-                      alt={activeThemeMeta.label}
-                      className="h-6 w-6 rounded-full object-cover"
-                    />
-                  ) : (
-                    <span
-                      className="h-6 w-6 rounded-full"
-                      style={{ background: activeThemeMeta.swatch }}
-                    />
-                  )}
-                </span>
-                <span className="font-tech text-[9px] text-zinc-400">Tema</span>
+                {activeThemeMeta.thumb ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={activeThemeMeta.thumb}
+                    alt={activeThemeMeta.label}
+                    className="h-5 w-5 rounded-full object-cover"
+                  />
+                ) : (
+                  <span
+                    className="h-5 w-5 rounded-full"
+                    style={{ background: activeThemeMeta.swatch }}
+                  />
+                )}
+                <span className="font-tech text-[9px]">Tema</span>
               </button>
 
-              {/* Fechar dock */}
+              {/* Recolher dock (chevron solto sem container) */}
               <button
                 type="button"
                 onClick={() => {
@@ -715,7 +699,7 @@ export function PortfolioHub() {
                   setMobileDockOpen(false);
                 }}
                 aria-label="Recolher menu lateral"
-                className="mt-0.5 flex h-7 w-7 items-center justify-center rounded-full bg-white/[0.08] text-xs text-zinc-400 transition active:scale-90 cursor-pointer"
+                className="mt-0.5 flex h-6 w-6 items-center justify-center text-sm text-zinc-500 transition active:scale-90 cursor-pointer"
               >
                 ›
               </button>
