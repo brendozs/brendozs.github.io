@@ -474,114 +474,123 @@ export function PortfolioHub() {
             );
           })}
 
-          <div className="relative">
-            <button
-              type="button"
-              title={`Tema: ${activeThemeMeta.label} (clique para trocar)`}
-              aria-label="Escolher background e tema"
-              aria-expanded={showThemeMenu}
-              onClick={() => setShowThemeMenu((v) => !v)}
-              className="flex h-8 w-8 items-center justify-center rounded-xl transition hover:bg-white/10 cursor-pointer lg:h-10 lg:w-10 lg:rounded-2xl"
-            >
-              {activeThemeMeta.thumb ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
-                  src={activeThemeMeta.thumb}
-                  alt={activeThemeMeta.label}
-                  className="h-5 w-5 rounded-full object-cover shadow"
-                />
-              ) : (
-                <span
-                  className="h-5 w-5 rounded-full shadow"
-                  style={{ background: activeThemeMeta.swatch }}
-                />
-              )}
-            </button>
-
-            {showThemeMenu && (
-              <>
-                <div
-                  className="fixed inset-0 z-40"
-                  onClick={() => setShowThemeMenu(false)}
-                />
-                <div
-                  className="hub-card fixed right-3 top-16 z-50 w-64 p-2.5 lg:absolute lg:right-auto lg:top-1/2 lg:left-[calc(100%+14px)] lg:-translate-y-1/2"
-                  style={{ background: "var(--panel-solid)" }}
-                >
-                  <p className="font-tech m-0 px-2 pb-1.5 pt-0.5 text-[10px] uppercase tracking-wider text-[var(--muted)]">
-                    Temas &amp; Backgrounds
-                  </p>
-
-                  {/* Modo automático conforme o horário local do visitante */}
-                  <button
-                    type="button"
-                    onClick={() => selectTheme("auto")}
-                    className={`mb-1.5 flex w-full items-center justify-between rounded-2xl px-2.5 py-2 text-left transition cursor-pointer ${
-                      themeMode === "auto"
-                        ? "bg-[var(--surface-hover)] shadow-[var(--inset-shine)]"
-                        : "bg-[var(--pill-bg)] opacity-80 hover:opacity-100"
-                    }`}
-                  >
-                    <div className="min-w-0">
-                      <span className="block truncate text-[11px] font-bold text-[var(--fg)]">
-                        Automático (Horário)
-                      </span>
-                      <span className="font-tech block truncate text-[9.5px] text-[var(--muted)]">
-                        Agora: {activeThemeMeta.label}
-                      </span>
-                    </div>
-                    {themeMode === "auto" && (
-                      <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400" />
-                    )}
-                  </button>
-
-                  <div className="grid grid-cols-2 gap-1.5">
-                    {THEME_OPTIONS.map((opt) => {
-                      const isCur = themeMode === opt.id;
-                      return (
-                        <button
-                          key={opt.id}
-                          type="button"
-                          onClick={() => selectTheme(opt.id)}
-                          className={`flex flex-col items-start gap-1 rounded-2xl p-1.5 text-left transition cursor-pointer ${
-                            isCur
-                              ? "bg-[var(--surface-hover)] shadow-[var(--inset-shine)]"
-                              : "bg-[var(--pill-bg)] opacity-80 hover:opacity-100"
-                          }`}
-                        >
-                          {opt.thumb ? (
-                            // eslint-disable-next-line @next/next/no-img-element
-                            <img
-                              src={opt.thumb}
-                              alt={opt.label}
-                              className="h-9 w-full rounded-xl object-cover"
-                            />
-                          ) : (
-                            <div
-                              className="h-9 w-full rounded-xl"
-                              style={{ background: opt.swatch }}
-                            />
-                          )}
-                          <div className="flex w-full items-center justify-between px-1">
-                            <span className="truncate text-[10.5px] font-bold text-[var(--fg)]">
-                              {opt.label}
-                            </span>
-                            {isCur && (
-                              <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400" />
-                            )}
-                          </div>
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-              </>
+          <button
+            type="button"
+            title={`Tema: ${activeThemeMeta.label} (clique para trocar)`}
+            aria-label="Escolher background e tema"
+            aria-expanded={showThemeMenu}
+            onClick={() => setShowThemeMenu((v) => !v)}
+            className="flex h-8 w-8 items-center justify-center rounded-xl transition hover:bg-white/10 cursor-pointer lg:h-10 lg:w-10 lg:rounded-2xl"
+          >
+            {activeThemeMeta.thumb ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={activeThemeMeta.thumb}
+                alt={activeThemeMeta.label}
+                className="h-5 w-5 rounded-full object-cover shadow"
+              />
+            ) : (
+              <span
+                className="h-5 w-5 rounded-full shadow"
+                style={{ background: activeThemeMeta.swatch }}
+              />
             )}
-          </div>
+          </button>
         </nav>
 
         <div className="hidden h-10 w-10 lg:block" aria-hidden="true" />
       </aside>
+
+      {/* Menu de Temas & Backgrounds fora da .hub-rail (evita containment de backdrop-filter no mobile) */}
+      {showThemeMenu && (
+        <>
+          <div
+            className="fixed inset-0 z-[90] bg-black/45 backdrop-blur-[2px] lg:bg-transparent lg:backdrop-blur-none"
+            onClick={() => setShowThemeMenu(false)}
+          />
+          <div
+            className="hub-card fixed inset-x-3 top-16 z-[100] mx-auto w-auto max-w-[320px] p-3 lg:inset-x-auto lg:left-[88px] lg:top-1/2 lg:mx-0 lg:w-64 lg:-translate-y-1/2 lg:p-2.5"
+            style={{ background: "var(--panel-solid)" }}
+          >
+            <div className="flex items-center justify-between px-1 pb-2 pt-0.5">
+              <p className="font-tech m-0 text-[10px] uppercase tracking-wider text-[var(--muted)]">
+                Temas &amp; Backgrounds
+              </p>
+              <button
+                type="button"
+                onClick={() => setShowThemeMenu(false)}
+                aria-label="Fechar menu de temas"
+                className="flex h-6 w-6 items-center justify-center rounded-full bg-white/10 text-xs text-[var(--fg)] lg:hidden"
+              >
+                ×
+              </button>
+            </div>
+
+            {/* Modo automático conforme o horário local do visitante */}
+            <button
+              type="button"
+              onClick={() => selectTheme("auto")}
+              className={`mb-2 flex w-full items-center justify-between rounded-2xl px-2.5 py-2 text-left transition cursor-pointer ${
+                themeMode === "auto"
+                  ? "bg-[var(--surface-hover)] shadow-[var(--inset-shine)]"
+                  : "bg-[var(--pill-bg)] opacity-80 hover:opacity-100"
+              }`}
+            >
+              <div className="min-w-0">
+                <span className="block truncate text-[11px] font-bold text-[var(--fg)]">
+                  Automático (Horário)
+                </span>
+                <span className="font-tech block truncate text-[9.5px] text-[var(--muted)]">
+                  Agora: {activeThemeMeta.label}
+                </span>
+              </div>
+              {themeMode === "auto" && (
+                <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400" />
+              )}
+            </button>
+
+            <div className="grid grid-cols-2 gap-1.5">
+              {THEME_OPTIONS.map((opt) => {
+                const isCur = themeMode === opt.id;
+                return (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    onClick={() => selectTheme(opt.id)}
+                    className={`flex flex-col items-start gap-1 rounded-2xl p-1.5 text-left transition cursor-pointer ${
+                      isCur
+                        ? "bg-[var(--surface-hover)] shadow-[var(--inset-shine)]"
+                        : "bg-[var(--pill-bg)] opacity-80 hover:opacity-100"
+                    }`}
+                  >
+                    {opt.thumb ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={opt.thumb}
+                        alt={opt.label}
+                        className="h-9 w-full rounded-xl object-cover"
+                      />
+                    ) : (
+                      <div
+                        className="h-9 w-full rounded-xl"
+                        style={{ background: opt.swatch }}
+                      />
+                    )}
+                    <div className="flex w-full items-center justify-between px-1">
+                      <span className="truncate text-[10.5px] font-bold text-[var(--fg)]">
+                        {opt.label}
+                      </span>
+                      {isCur && (
+                        <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400" />
+                      )}
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </>
+      )}
 
       {/* 2. ÁREA PRINCIPAL */}
       <div className="flex min-h-0 min-w-0 flex-1 flex-col gap-2.5 lg:gap-[clamp(10px,1vw,16px)]">
