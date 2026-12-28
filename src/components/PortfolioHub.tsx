@@ -545,9 +545,38 @@ export function PortfolioHub() {
         <nav
           aria-label="Menu lateral rápido"
           className={`mobile-edge-notch flex flex-col items-center ${
-            mobileDockOpen ? "w-[60px] gap-3.5 py-4 pl-2 pr-1.5" : "w-[22px] py-5 pl-1 pr-0.5"
+            mobileDockOpen
+              ? "w-[60px] gap-3.5 rounded-l-[28px] py-4 pl-2 pr-1.5"
+              : "w-[20px] rounded-l-[12px] py-4 pl-1 pr-0.5"
           }`}
         >
+          {/* Curva côncava superior em SVG vetorial (tangente exata ao segmento reto) */}
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            preserveAspectRatio="none"
+            className={`pointer-events-none absolute right-0 transition-all duration-300 ${
+              mobileDockOpen
+                ? "bottom-[calc(100%-0.5px)] h-6 w-6"
+                : "bottom-[calc(100%-0.5px)] h-3.5 w-2"
+            }`}
+          >
+            <path d="M24 0V24H0C13.255 24 24 13.255 24 0Z" fill="#000000" />
+          </svg>
+
+          {/* Curva côncava inferior em SVG vetorial (tangente exata ao segmento reto) */}
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            preserveAspectRatio="none"
+            className={`pointer-events-none absolute right-0 transition-all duration-300 ${
+              mobileDockOpen
+                ? "top-[calc(100%-0.5px)] h-6 w-6"
+                : "top-[calc(100%-0.5px)] h-3.5 w-2"
+            }`}
+          >
+            <path d="M24 24V0H0C13.255 0 24 10.745 24 24Z" fill="#000000" />
+          </svg>
           {!mobileDockOpen ? (
             <button
               type="button"

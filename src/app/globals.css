@@ -105,7 +105,7 @@
   image-rendering: auto;
 }
 
-/* === MENU LATERAL NOTCH PRETO FUNDIDO À BORDA DO CELULAR (estilo Dynamic Edge Dock) === */
+/* === MENU LATERAL NOTCH PRETO FUNDIDO À BORDA DO CELULAR (curvas vetoriais perfeitas) === */
 .mobile-edge-notch {
   position: fixed;
   right: 0;
@@ -114,29 +114,10 @@
   z-index: 95;
   background: #000000;
   color: #ffffff;
-  border-radius: 26px 0 0 26px;
-  transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1), padding 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-  box-shadow: -8px 0 28px rgba(0, 0, 0, 0.45);
-}
-
-.mobile-edge-notch::before,
-.mobile-edge-notch::after {
-  content: "";
-  position: absolute;
-  right: 0;
-  width: 22px;
-  height: 22px;
-  pointer-events: none;
-}
-
-.mobile-edge-notch::before {
-  bottom: 100%;
-  background: radial-gradient(circle at 0 0, transparent 22px, #000000 22.6px);
-}
-
-.mobile-edge-notch::after {
-  top: 100%;
-  background: radial-gradient(circle at 0 100%, transparent 22px, #000000 22.6px);
+  transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    padding 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    border-radius 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow: -8px 0 28px rgba(0, 0, 0, 0.42);
 }
 
 @layer base {
