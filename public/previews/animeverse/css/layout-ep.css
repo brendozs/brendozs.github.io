@@ -1,0 +1,546 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+:root {
+    /*-----------// Variaveis de cores //-----------*/
+    --text-color: #ffffff;
+    --text-main: #00ca8e;
+    --text-orange: #ffee00;
+
+    --bg-color: #252a3d;
+    --bg-select-anime: #0e0e25;
+    --bg-section-popular-anime: #10102b;
+    --bg-section-classic-anime: #0a0a1b;
+    --bg-list-anime: #1d0831;
+    --bg-download-button: #3349c5;
+}
+
+/*---------------------------------------------------*/
+
+/*----------Estilizando a barra de rolagem :-----------*/
+::-webkit-scrollbar {
+    width: 10px;
+    /* Largura da barra de rolagem */
+}
+
+/* Estilizando o track (trilha) da barra de rolagem */
+::-webkit-scrollbar-track {
+    border-radius: 5px;
+    background: transparent
+        /* Cor de fundo */
+}
+
+/* Estilizando o thumb (alça) da barra de rolagem */
+::-webkit-scrollbar-thumb {
+    background: var(--text-color);
+    /* Cor da alça */
+    border-radius: 5px;
+    /* Arredondamento da alça */
+}
+
+/* Mudança de cor quando passar o mouse sobre a alça */
+::-webkit-scrollbar-thumb:hover {
+    background: var(--text-main);
+}
+
+/*-- //////////////////////////////////////////////// --*/
+
+
+/*-- //////////////////////////////////////////////// --*/
+/*-------// Barra de navegação todos elementos//-------*/
+
+body {
+    background-image: url(../image/background/background.webp);
+    background-color: #000000;
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+main {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.header {
+    width: 100vw;
+    padding: 20px 10%;
+    height: 100px;
+    margin-bottom: 20px;
+}
+
+.header-container {
+    position: absolute;
+    z-index: 1000;
+    border-radius: 50px;
+    background-color: #ffffff;
+    width: 80vw;
+    height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px;
+}
+
+.box-center {
+    gap: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.logo-img {
+    width: 125px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.header a {
+    text-align: center;
+    text-decoration: none;
+    color: var(--text-orange);
+    font-size: 22px;
+    font-weight: 600;
+}
+
+.header span {
+    font-size: 22px;
+    color: var(--text-main);
+    text-shadow: 0 0 10px var(--text-main);
+    font-weight: 600;
+}
+
+.nav {
+    display: flex;
+    list-style-type: none;
+    gap: 5px;
+}
+
+.nav ul {
+    display: flex;
+    outline: none;
+    list-style: none;
+}
+
+.nav ul li {
+    border-right: 1px solid #d3d3d3;
+    /* Adiciona uma borda direita em cada item do menu */
+    padding-right: 10px;
+    /* Ajusta o espaçamento entre os itens e a borda */
+    margin-right: 10px;
+    /* Ajusta o espaçamento entre os itens */
+}
+
+/* Remove a borda da última item do menu */
+.nav ul li:last-child {
+    border-right: none;
+}
+
+.nav li a {
+    display: flex;
+    padding: 2px 5px 2px 5px;
+    font-size: 22px;
+    font-weight: 200;
+    text-decoration: none;
+    text-align: center;
+    color: #000000;
+}
+
+.nav li a:focus,
+.nav li a:active {
+    outline: none;
+}
+
+.nav li a:hover,
+.nav .ativo {
+    color: var(--text-main);
+    background-color: var(--bg-color);
+    border-radius: 5px;
+    transition: .3s;
+    text-shadow: 0 0 10px var(--bg-download-button);
+}
+
+.nav-button {
+    background-color: #fdfdfd;
+    color: var(--text-main);
+    border-radius: 50px;
+    width: 45px;
+    height: 45px;
+    font-size: 20px;
+    font-weight: 500;
+    text-align: center;
+    text-decoration: none;
+    text-decoration-line: none;
+    border: 1px solid #d3d3d3;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.nav-button:hover {
+    box-shadow: 0 0 7px var(--text-main);
+    background-color: var(--bg-color);
+    text-shadow: 0 0 10px var(--bg-download-button);
+}
+
+/*-- //////////////////////////////////////////////// --*/
+
+.container-ep {
+    display: flex;
+    max-width: 95%;
+    height: auto;
+    align-items: center;
+    justify-content: center;
+}
+
+.row {
+    gap: 10px;
+    width: 100%;
+    height: 100%;
+    justify-content: space-between;
+    display: flex;
+}
+
+.row-box-left {
+    width: 75%;
+    display: flex;
+    flex-direction: column;
+}
+
+.title-ep {
+    padding: 5px;
+    width: 100%;
+    height: 40px;
+    background-color: var(--bg-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-bottom: 4px solid var(--text-main);
+    border-radius: 5px 5px 0 0;
+}
+
+.title-ep h1 {
+    font-size: 20px;
+    color: var(--text-color);
+    font-weight: 400;
+}
+
+.container-iframe-video {
+    position: relative;
+    height: 524px;
+}
+
+.thumbnail-holder {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+}
+
+.thumbnail-holder.hidden {
+    display: none;
+}
+
+.play-button {
+    width: 50px;
+    height: 50px;
+    background: url('https://www.gstatic.com/images/icons/material/system/1x/play_arrow_white_48dp.png') no-repeat center;
+    background-size: contain;
+    z-index: 2;
+}
+
+.container-iframe-video iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+}
+
+.page-info {
+    justify-content: space-between;
+    background-color: var(--bg-section-classic-anime);
+    display: flex;
+    width: 100%;
+    height: 40px;
+}
+
+.page-info-left-box {
+    display: flex;
+    color: var(--text-color);
+    padding: 10px;
+}
+
+.page-info-left-box a {
+    margin-right: 10px;
+    /* Adiciona margem à direita de cada item */
+    border-right: 1px solid #9e9e9e;
+    padding-right: 10px;
+    /* Adiciona espaço entre o texto do link e a borda */
+}
+
+.page-info-left-box a:last-child {
+    border: none;
+    /* Remove a borda do último item */
+    margin: 0;
+    /* Remove a margem do último item para evitar espaço extra */
+}
+
+.page-info-left-box a:hover {
+    cursor: pointer;
+    color: var(--text-main);
+    transition: .3s;
+}
+
+.page-info-right-box {
+    align-items: center;
+    justify-content: center;
+    color: var(--text-color);
+    padding: 10px;
+    display: flex;
+}
+
+.page-info-right-box a {
+    color: var(--text-color);
+    padding-left: 10px;
+    margin-left: 10px;
+    border-left: 1px solid #9e9e9e;
+    text-decoration: none;
+    outline: none;
+}
+
+.page-info-right-box i {
+    font-size: 18px;
+}
+
+.page-info-right-box a:hover {
+    cursor: pointer;
+    color: var(--text-main);
+    transition: .3s;
+}
+
+.page-info-anime {
+    background-color: var(--text-main);
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: auto;
+}
+
+.page-info-anime h2 {
+    color: var(--text-color);
+    font-weight: 400;
+    font-size: 20px;
+    padding: 10px;
+}
+
+.info-anime {
+    color: var(--text-color);
+    padding: 10px;
+    background-color: var(--bg-section-classic-anime);
+}
+
+.info-anime p {
+    font-size: 16px;
+}
+
+.posting-date {
+    display: flex;
+    padding: 0px 0px 10px 0px;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.posting-date p {
+    font-size: 16px;
+}
+
+.posting-date a {
+    font-size: 16px;
+}
+
+.posting-date a span:hover {
+    cursor: pointer;
+}
+
+.row-box-right {
+    width: 25%;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+}
+
+.next-ep {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--bg-section-popular-anime);
+    border-bottom: 4px solid var(--text-main);
+    border-radius: 5px 5px 0 0;
+    height: 40px;
+    width: 100%;
+    text-align: center;
+}
+
+.next-ep h3 {
+    color: var(--text-color);
+    font-size: 20px;
+    font-weight: 400;
+}
+
+.container-next-ep {
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.box-next-ep img {
+    width: 100%;
+    height: auto;
+}
+
+.image-container {
+    position: relative;
+}
+
+.image-container img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+#first-image-card {
+    border-radius: 0 0 5px 5px;
+}
+
+#others-image-card {
+    border-radius: 5px;
+}
+
+.overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 20%;
+    border-radius: 0 0 5px 5px;
+    background-color: rgba(0, 0, 0, 0.9);
+    /* cor preta com 50% de opacidade */
+}
+
+.title-next-ep {
+    display: flex;
+    align-items: center;
+    position: absolute;
+    bottom: 5px;
+    left: 10px;
+    color: white;
+    font-size: 18px;
+
+}
+
+.footer-container {
+    border-top: 5px solid var(--text-main);
+    padding-left: 20px;
+    padding-right: 20px;
+    gap: 50px;
+    width: 100%;
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--bg-section-classic-anime);
+}
+
+.f-first-box img {
+    width: 150px;
+}
+
+.f-three-box {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+}
+
+.f-three-box-elements {
+    align-items: center;
+    gap: 10px;
+    display: flex;
+    font-size: 24px;
+    color: var(--text-main);
+    font-weight: 300;
+    cursor: pointer;
+}
+
+.f-three-box a:hover {
+    text-shadow: 0px 0px 3px var(--text-main);
+    transform: scale(1.1);
+    animation: .3s;
+}
+
+.copyright {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    width: 100%;
+    height: 50px;
+    background-color: var(--bg-select-anime);
+    color: var(--text-color);
+    border-top: 1px solid var(--bg-color);
+}
+
+
+@media (max-width: 2500px) {
+    .row-box-left {
+        width: 80%;
+    }
+
+    .row-box-right {
+        width: 20%;
+    }
+
+    .container-iframe-video {
+        height: 830px;
+    }
+
+    .title-ep {
+        height: 50px;
+    }
+
+    .title-next-ep {
+        bottom: 10px;
+        font-size: 20px;
+    }
+
+    .page-info a {
+        font-size: 18px;
+    }
+
+    .info-anime a {
+        font-size: 18px;
+    }
+
+    .posting-date p {
+        font-size: 18px;
+    }
+
+    .posting-date a {
+        font-size: 18px;
+    }
+}

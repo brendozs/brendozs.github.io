@@ -1,0 +1,751 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+:root {
+    /*-----------// Variaveis de cores //-----------*/
+    --text-color: #ffffff;
+    --text-main: #00ca8e;
+    --text-orange: #ffee00;
+
+    --bg-color: #252a3d;
+    --bg-select-anime: #0e0e25;
+    --bg-section-popular-anime: #10102b;
+    --bg-section-classic-anime: #0a0a1b;
+    --bg-list-anime: #1d0831;
+    --bg-download-button: #3349c5;
+}
+
+body {
+    background: var(--bg-color);
+}
+
+/* Estilizando a barra de rolagem */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+/* Estilizando o track (trilha) da barra de rolagem */
+::-webkit-scrollbar-track {
+    border-radius: 5px;
+    background: var(--bg-main);
+}
+
+/* Estilizando o thumb (alça) da barra de rolagem */
+::-webkit-scrollbar-thumb {
+    background: var(--text-color);
+    border-radius: 5px;
+}
+
+/* Mudança de cor quando passar o mouse sobre a alça */
+::-webkit-scrollbar-thumb:hover {
+    background: var(--text-main);
+}
+
+/* Barra de navegação */
+.header {
+    width: 90vw;
+    padding: 20px 10%;
+    height: 100px;
+    margin-bottom: 20px;
+}
+
+.header-container {
+    position: absolute;
+    z-index: 1000;
+    border-radius: 50px;
+    background-color: #ffffff;
+    width: 80vw;
+    height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px;
+}
+
+.box-center {
+    gap: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.logo-img {
+    width: 150px;
+    display: block;
+    margin: auto;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.header a {
+    text-align: center;
+    text-decoration: none;
+    color: var(--text-orange);
+    font-size: 22px;
+    font-weight: 600;
+}
+
+.header span {
+    font-size: 22px;
+    color: var(--text-main);
+    text-shadow: 0 0 10px var(--text-main);
+    font-weight: 600;
+}
+
+.nav {
+    display: flex;
+    list-style-type: none;
+    gap: 10px;
+}
+
+.nav ul {
+    display: flex;
+    outline: none;
+    list-style: none;
+}
+
+.nav ul li {
+    border-right: 1px solid #d3d3d3;
+    /* Adiciona uma borda direita em cada item do menu */
+    padding-right: 10px;
+    /* Ajusta o espaçamento entre os itens e a borda */
+    margin-right: 10px;
+    /* Ajusta o espaçamento entre os itens */
+}
+
+/* Remove a borda da última item do menu */
+.nav ul li:last-child {
+    border-right: none;
+}
+
+.nav li {
+    padding: 0;
+    /* Remover o preenchimento padrão dos itens da lista */
+}
+
+.nav li a {
+    padding: 10px;
+    /* Adicionar preenchimento aos links para espaçamento */
+    text-decoration: none;
+    color: #000000;
+    font-size: 22px;
+    font-weight: 200;
+}
+
+.nav li a:focus,
+.nav li a:active {
+    outline: none;
+}
+
+.nav li a:hover,
+.nav .ativo {
+    color: var(--text-main);
+    text-shadow: 0 0 10px var(--bg-download-button);
+}
+
+.nav-button {
+    background-color: #fdfdfd;
+    color: var(--text-main);
+    border-radius: 50px;
+    width: 45px;
+    height: 45px;
+    font-size: 20px;
+    font-weight: 500;
+    text-align: center;
+    text-decoration: none;
+    text-decoration-line: none;
+    border: 1px solid #d3d3d3;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.nav-button:hover {
+    box-shadow: 0 0 7px var(--text-main);
+    background-color: var(--bg-color);
+    text-shadow: 0 0 10px var(--bg-download-button);
+}
+
+/* ----------------------------------------*/
+
+/* ----------------------------------------*/
+/* -------Main Informações do Anime------- */
+.main-anime-info {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    width: 100%;
+    /* Define a largura como 100% */
+    max-width: 100vw;
+    /* Define a largura máxima como 100vw */
+    height: auto;
+    margin-bottom: 10px;
+    overflow-x: hidden;
+    /* Esconde qualquer conteúdo que exceda a largura */
+}
+
+.container-anime {
+    height: auto;
+    width: 100vw;
+    border-radius: 5px;
+    background-color: #0f0f2b;
+    display: flex;
+    justify-content: center;
+}
+
+.left-box {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 300px;
+    padding: 10px;
+    height: 480px;
+}
+
+.left-box a {
+    text-align: center;
+    border-radius: 5px;
+    padding: 10px 80px 10px 80px;
+    background-color: #000000;
+    font-size: 24px;
+    color: var(--text-color);
+}
+
+.left-box img {
+    border-radius: 10px;
+    height: 400px;
+}
+
+.right-box-info {
+    border-radius: 5px;
+    padding: 10px;
+    background-color: var(--bg-section-classic-anime);
+}
+
+.right-box {
+    padding: 10px 10px 30px 10px;
+    width: 800px;
+}
+
+.right-box-info h1 {
+    font-size: 30px;
+    color: var(--text-color);
+}
+
+.right-box-info p {
+    padding-top: 10px;
+    font-size: 18px;
+    color: var(--text-color);
+}
+
+.box-info-left,
+.box-info-right {
+    width: 50%;
+}
+
+.box-info-left a,
+.box-info-right a {
+    display: block;
+    margin-bottom: 5px;
+}
+
+.info-anime {
+    background-color: var(--bg-section-classic-anime);
+    border-radius: 5px;
+    padding: 10px;
+    justify-content: space-between;
+    display: flex;
+    margin-top: 10px;
+    color: var(--text-color);
+    font-size: 18px;
+}
+
+.info-title {
+    font-weight: 700;
+}
+
+.anime-gender {
+    padding: 10px 10px 10px 10px;
+    background-color: var(--bg-section-classic-anime);
+    border-radius: 5px;
+    margin-top: 10px;
+    gap: 10px;
+    display: flex;
+}
+
+.anime-gender a {
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--bg-main);
+    background-color: var(--text-main);
+    border: 1px solid transparent;
+    padding: 5px;
+    border-radius: 5px;
+    transition: .5s;
+}
+
+.anime-gender a:hover {
+    background-color: var(--box-anime-info);
+    color: var(--text-color);
+    border: 1px solid var(--text-color)
+}
+
+/* ----------------------------------------*/
+
+
+/* ----------------------------------------*/
+/* -------------Lista de Eps------------- */
+.section-ep {
+    width: 100%;
+    max-width: 100vw;
+    /* Evita que a largura ultrapasse a largura da janela */
+    height: auto;
+    align-items: center;
+    justify-content: center;
+    display: flex;
+}
+
+.container-ep {
+    height: auto;
+    width: 60%;
+    background-color: var(--bg-section-classic-anime);
+    border-radius: 5px;
+}
+
+.center-text {
+    text-align: center;
+    width: 100%;
+    max-width: 100vw;
+    /* Evita que o texto ultrapasse a largura da janela */
+    height: 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+}
+
+.center-text h1 {
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--text-color);
+    margin: 0 auto;
+}
+
+.center-text i {
+    font-size: 30px;
+    color: var(--text-color);
+    cursor: pointer;
+}
+
+.center-text i:hover {
+    font-size: 30px;
+    color: var(--text-main);
+    transition: .5s;
+    text-shadow: 0 0 10px var(--text-main);
+}
+
+.episodios {
+    padding: 0px 10px 10px 10px;
+    gap: 5px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.esconder {
+    display: none;
+}
+
+.up-arrow {
+    display: block;
+}
+
+.down-arrow {
+    display: none;
+}
+
+.episodio {
+    border-radius: 5px;
+    padding: 5px 10px;
+    background-color: var(--bg-section-popular-anime);
+    width: 99%;
+    font-size: 16px;
+    color: var(--text-color);
+    text-decoration: none;
+}
+
+.episodio:hover {
+    background-color: #202052;
+    transition: .5s;
+    color: var(--text-main);
+}
+
+/* ----------------------------------------*/
+.footer-container {
+    border-top: 5px solid var(--text-main);
+    padding-left: 20px;
+    padding-right: 20px;
+    gap: 50px;
+    width: 100%;
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--bg-section-classic-anime);
+}
+
+.f-first-box img {
+width: 150px;
+}
+
+.f-three-box {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+}
+
+.f-three-box-elements {
+    align-items: center;
+    gap: 10px;
+    display: flex;
+    font-size: 24px;
+    color: var(--text-main);
+    font-weight: 300;
+    cursor: pointer;
+}
+
+.f-three-box a:hover {
+    text-shadow: 0px 0px 3px var(--text-main);
+    transform: scale(1.1);
+    animation: .3s;
+}
+
+.copyright {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    width: 100%;
+    height: 50px;
+    background-color: var(--bg-select-anime);
+    color: var(--text-color);
+    border-top: 1px solid var(--bg-color);
+}
+
+/* ----------------------------------------*/
+/* --------------Media-Query-------------- */
+@media (max-width: 1650px) {
+    .container-ep {
+        width: 100vw;
+    }
+}
+
+@media (max-width: 920px) {
+    .container-anime {
+        height: auto;
+        border-radius: 5px;
+        background-color: #0f0f2b;
+        display: flex;
+        justify-content: center;
+    }
+
+    .left-box {
+        padding: 10px 0px 10px 10px;
+        width: 300px;
+    }
+
+    .right-box {
+        width: 500px;
+    }
+
+    .right-box h1 {
+        font-size: 22px;
+    }
+
+    .right-box p {
+        font-size: 16px;
+    }
+
+    .box-info-left {
+        font-size: 16px;
+    }
+
+    .box-info-right {
+        font-size: 16px;
+    }
+
+    .anime-gender a {
+        font-size: 16px;
+    }
+
+    .container-ep {
+        width: 100vw;
+    }
+}
+
+@media (max-width: 895px) {
+    .container-anime {
+        height: auto;
+        border-radius: 5px;
+        background-color: #0f0f2b;
+        display: flex;
+        justify-content: center;
+    }
+
+    .box-episodios {
+        width: 180px;
+    }
+
+    .box-episodios img {
+        width: 170px;
+    }
+
+    .left-box {
+        padding: 10px 0px 10px 10px;
+        width: 300px;
+    }
+
+    .right-box {
+        width: 500px;
+    }
+
+    .right-box h1 {
+        font-size: 22px;
+    }
+
+    .right-box p {
+        font-size: 16px;
+    }
+
+    .box-info-left {
+        font-size: 16px;
+    }
+
+    .box-info-right {
+        font-size: 16px;
+    }
+
+    .anime-gender a {
+        font-size: 14px;
+    }
+
+}
+
+@media (max-width: 800px) {
+    .container-anime {
+        height: auto;
+        border-radius: 5px;
+        background-color: #0f0f2b;
+        display: flex;
+        justify-content: center;
+    }
+
+    .box-episodios {
+        width: 180px;
+    }
+
+    .box-episodios img {
+        width: 170px;
+    }
+
+    .left-box {
+        padding: 10px 0px 10px 10px;
+        width: 300px;
+    }
+
+    .right-box {
+        width: 450px;
+    }
+
+    .right-box h1 {
+        font-size: 22px;
+    }
+
+    .right-box p {
+        font-size: 16px;
+    }
+
+    .box-info-left {
+        font-size: 16px;
+    }
+
+    .box-info-right {
+        font-size: 16px;
+    }
+
+    .anime-gender a {
+        font-size: 12px;
+    }
+
+}
+
+@media (max-width: 750px) {
+    .container-anime {
+        height: auto;
+        width: 100vw;
+        border-radius: 5px;
+        background-color: #0f0f2b;
+        display: flex;
+        justify-content: center;
+    }
+
+    .left-box {
+        padding: 10px 0px 10px 10px;
+        width: 250px;
+    }
+
+    .right-box {
+        width: 400px;
+    }
+
+    .right-box h1 {
+        font-size: 22px;
+    }
+
+    .right-box p {
+        font-size: 14px;
+    }
+
+    .box-info-left {
+        font-size: 14px;
+    }
+
+    .box-info-right {
+        font-size: 14px;
+    }
+
+    .anime-gender {
+        padding: 10px;
+        gap: 10px;
+    }
+
+    .anime-gender a {
+        font-size: 12px;
+    }
+
+    .box-episodios {
+        width: 180px;
+    }
+
+    .box-episodios img {
+        width: 170px;
+    }
+}
+
+@media (max-width: 700px) {
+    .container-anime {
+        height: auto;
+        width: 100vw;
+        border-radius: 5px;
+        background-color: #0f0f2b;
+        display: flex;
+        justify-content: center;
+    }
+
+    .left-box {
+        padding: 10px 0px 10px 10px;
+        width: 250px;
+    }
+
+    .right-box {
+        width: 410px;
+    }
+
+    .right-box h1 {
+        font-size: 20px;
+    }
+
+    .right-box p {
+        font-size: 16px;
+    }
+
+    .box-info-left {
+        font-size: 16px;
+    }
+
+    .box-info-right {
+        font-size: 16px;
+    }
+
+    .anime-gender a {
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 650px) {
+    .container-episodios {
+        height: auto;
+        width: 100vw;
+        margin: 0;
+        display: block;
+        text-align: center;
+    }
+
+    .box-episodios {
+        width: calc(50% - 10px);
+        /* Ajusta a largura para ocupar metade da largura da coluna com mais espaço para a margem */
+    }
+
+    .left-box {
+        padding: 10px 0px 10px 10px;
+        width: 200px;
+        height: 400px;
+    }
+
+    .right-box {
+        width: 420px;
+    }
+
+    .right-box h1 {
+        font-size: 16px;
+    }
+
+    .right-box p {
+        font-size: 14px;
+    }
+
+    .box-info-left {
+        font-size: 14px;
+    }
+
+    .box-info-right {
+        font-size: 14px;
+    }
+
+    .anime-gender {
+        padding: 10px;
+        gap: 10px;
+    }
+
+    .anime-gender a {
+        font-size: 12px;
+    }
+
+    .box-episodios {
+        width: 180px;
+    }
+
+    .box-episodios img {
+        width: 170px;
+    }
+}
+
+@media (max-width: 600px) {
+    .container-episodios {
+        padding: 0 10px;
+        /* Reduzir o preenchimento horizontal para telas menores */
+    }
+
+    .box-episodios {
+        width: calc(100% - 20px);
+        /* Ajustar a largura para ocupar toda a largura do contêiner em telas pequenas */
+    }
+}

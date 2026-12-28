@@ -1,0 +1,1076 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+:root {
+    /*-----------// Variaveis de cores //-----------*/
+    --text-color: #ffffff;
+    --text-main: #00ca8e;
+    --text-orange: #ffee00;
+
+    --bg-color: #252a3d;
+    --bg-select-anime: #0e0e25;
+    --bg-section-popular-anime: #10102b;
+    --bg-section-classic-anime: #0a0a1b;
+    --bg-list-anime: #1d0831;
+    --bg-download-button: #3349c5;
+}
+
+/*---------------------------------------------------*/
+
+body {
+    background: var(--bg-color);
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+main {
+    max-width: 100vw;
+    overflow-x: hidden;
+}
+
+/*----------Estilizando a barra de rolagem :-----------*/
+::-webkit-scrollbar {
+    width: 10px;
+    /* Largura da barra de rolagem */
+}
+
+/* Estilizando o track (trilha) da barra de rolagem */
+::-webkit-scrollbar-track {
+    border-radius: 5px;
+    background: var(--text-main);
+    /* Cor de fundo */
+}
+
+/* Estilizando o thumb (alça) da barra de rolagem */
+::-webkit-scrollbar-thumb {
+    background: var(--text-color);
+    /* Cor da alça */
+    border-radius: 5px;
+    /* Arredondamento da alça */
+}
+
+/* Mudança de cor quando passar o mouse sobre a alça */
+::-webkit-scrollbar-thumb:hover {
+    background: var(--text-color);
+}
+
+/*-- //////////////////////////////////////////////// --*/
+
+
+/*-- //////////////////////////////////////////////// --*/
+/*-------// Barra de navegação todos elementos//-------*/
+.header {
+    width: 100vw;
+    padding: 20px 10%;
+    height: 100px;
+    margin-bottom: 20px;
+}
+
+.header-container {
+    position: absolute;
+    z-index: 1000;
+    border-radius: 50px;
+    background-color: #ffffff;
+    width: 80vw;
+    height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px;
+}
+
+.box-center {
+    gap: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.logo-img {
+    width: 150px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.header a {
+    text-align: center;
+    text-decoration: none;
+    color: var(--text-orange);
+    font-size: 22px;
+    font-weight: 600;
+}
+
+.header span {
+    font-size: 22px;
+    color: var(--text-main);
+    text-shadow: 0 0 10px var(--text-main);
+    font-weight: 600;
+}
+
+.nav {
+    display: flex;
+    list-style-type: none;
+    gap: 5px;
+}
+
+.nav ul {
+    display: flex;
+    outline: none;
+    list-style: none;
+}
+
+.nav ul li {
+    border-right: 1px solid #d3d3d3;
+    /* Adiciona uma borda direita em cada item do menu */
+    padding-right: 10px;
+    /* Ajusta o espaçamento entre os itens e a borda */
+    margin-right: 10px;
+    /* Ajusta o espaçamento entre os itens */
+}
+
+/* Remove a borda da última item do menu */
+.nav ul li:last-child {
+    border-right: none;
+}
+
+.nav li a {
+    display: flex;
+    padding: 2px 5px 2px 5px;
+    font-size: 22px;
+    font-weight: 200;
+    text-decoration: none;
+    text-align: center;
+    color: #000000;
+}
+
+.nav li a:focus,
+.nav li a:active {
+    outline: none;
+}
+
+.nav li a:hover,
+.nav .ativo {
+    color: var(--text-main);
+    background-color: var(--bg-color);
+    border-radius: 5px;
+    transition: .3s;
+    text-shadow: 0 0 10px var(--bg-download-button);
+}
+
+.nav-button {
+    background-color: #fdfdfd;
+    color: var(--text-main);
+    border-radius: 50px;
+    width: 45px;
+    height: 45px;
+    font-size: 20px;
+    font-weight: 500;
+    text-align: center;
+    text-decoration: none;
+    text-decoration-line: none;
+    border: 1px solid #d3d3d3;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.nav-button:hover {
+    box-shadow: 0 0 7px var(--text-main);
+    background-color: var(--bg-color);
+    text-shadow: 0 0 10px var(--bg-download-button);
+}
+
+/*-- //////////////////////////////////////////////// --*/
+
+.container {
+    width: 1500px;
+    height: 700px;
+    margin-left: auto;
+    margin-right: auto;
+    background: #f5f5f5;
+    position: relative;
+}
+
+.container .slide .item {
+    width: 200px;
+    height: 300px;
+    position: absolute;
+    border-radius: 10px;
+    top: 50%;
+    box-shadow: 0 0 10px var(--bg-color);
+    transform: translate(0, -50%);
+    background-position: 50% 50%;
+    background-size: cover;
+    display: inline-block;
+    transition: 0.5s;
+}
+
+.slide .item:nth-child(1),
+.slide .item:nth-child(2) {
+    top: 0;
+    left: 0;
+    transform: translate(0, 0);
+    border-radius: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.slide .item:nth-child(3) {
+    left: 50%;
+}
+
+.slide .item:nth-child(4) {
+    left: calc(50% + 220px);
+}
+
+.slide .item:nth-child(5) {
+    left: calc(50% + 440px);
+}
+
+/* here n = 0, 1, 2, 3,... */
+.slide .item:nth-child(n + 6) {
+    left: calc(50% + 660px);
+    opacity: 0;
+}
+
+.item .content {
+    position: absolute;
+    top: 50%;
+    left: 100px;
+    width: 300px;
+    text-align: left;
+    color: #ffffff;
+    text-shadow: 0 0 5px #000;
+    transform: translate(0, -50%);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    display: none;
+}
+
+.slide .item:nth-child(2) .content {
+    display: block;
+}
+
+.content .name {
+    font-size: 40px;
+    text-transform: uppercase;
+    font-weight: bold;
+    opacity: 0;
+    animation: animate 1s ease-in-out 1 forwards;
+}
+
+.content .des {
+    margin-top: 10px;
+    margin-bottom: 20px;
+    opacity: 0;
+    animation: animate 1s ease-in-out 0.3s 1 forwards;
+}
+
+.content button {
+    font-size: 18px;
+    background-color: var(--text-color);
+    border-radius: 3px;
+    border: 1px solid #000000;
+    padding: 10px 20px;
+    border: none;
+    cursor: pointer;
+    opacity: 0;
+    animation: animate 1s ease-in-out 0.6s 1 forwards;
+    transition: 0.5s;
+}
+
+.content button:hover {
+    background-color: var(--text-main);
+}
+
+@keyframes animate {
+    from {
+        opacity: 0;
+        transform: translate(0, 100px);
+        filter: blur(33px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate(0);
+        filter: blur(0);
+    }
+}
+
+.button {
+    width: 100%;
+    text-align: center;
+    position: absolute;
+    bottom: 20px;
+}
+
+.button button {
+    width: 35px;
+    height: 35px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin: 0 5px;
+    border: 1px solid #000;
+    transition: 0.3s;
+}
+
+.button button:hover {
+    background: var(--text-main);
+    color: #fff;
+}
+
+/* --------------------------- */
+
+/* --------------------------- */
+.popular-anime {
+    background-color: var(--bg-section-popular-anime);
+    margin-top: 10px;
+    padding: 20px 130px 20px 130px;
+}
+
+.container-box-title {
+    align-items: center;
+    justify-content: space-between;
+    display: flex;
+    height: 35px;
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+.first-box-title {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-left: 4px solid var(--text-main);
+    padding-left: 20px;
+    /* Ajusta o espaçamento entre os itens e a borda */
+}
+
+.first-box-title h1 {
+    font-size: 26px;
+    color: var(--text-color);
+    font-weight: 500;
+}
+
+.second-box-title {
+    height: 100%;
+    color: var(--text-color);
+    font-weight: 400;
+    display: flex;
+    align-items: end;
+    justify-content: center;
+    border-right: 4px solid var(--text-main);
+    padding-right: 20px;
+    /* Ajusta o espaçamento entre os itens e a borda */
+}
+
+.second-box-title h2 {
+    cursor: pointer;
+    font-size: 12px;
+    color: var(--text-color);
+    font-weight: 400;
+}
+
+.second-box-title:hover h2 {
+    transform: scale(1.1);
+    transition: .2s;
+}
+
+.second-box-title i {
+    cursor: pointer;
+    color: var(--text-color);
+    margin-left: 10px;
+}
+
+.second-box-title:hover i {
+    transform: scale(1.1);
+    transition: .2s;
+}
+
+.swiper-slide {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    display: flex;
+}
+
+.box-swiper-img {
+    align-items: center;
+    justify-content: center;
+    display: flex;
+}
+
+.box-swiper-img img {
+    border-radius: 5px;
+    width: 300px;
+}
+
+.popular-anime .contentt h3 {
+    text-align: center;
+    margin-top: 10px;
+    font-size: 22px;
+    color: #ffffff;
+    text-transform: uppercase;
+    text-align: center;
+}
+
+.contentt {
+    width: 300px;
+}
+
+.popular-anime .contentt P {
+    text-align: center;
+    font-size: 16px;
+    color: #fff;
+    text-decoration: none;
+}
+
+.download-button {
+    display: flex;
+    text-align: center;
+    text-decoration: none;
+    margin-top: 1rem;
+    display: inline-block;
+    font-size: 18px;
+    color: #fff;
+    background: var(--bg-download-button);
+    border-radius: .3rem;
+    cursor: pointer;
+    padding: 5px 20px 5px 20px;
+}
+
+.download-button:hover {
+    transition: .3s;
+    background-color: #223396;
+    color: var(--text-color);
+    text-shadow: 0 0 10px var(--text-color);
+}
+
+/* --------------------------- */
+
+/* --------------------------- */
+.classic-anime {
+    background-color: var(--bg-section-classic-anime);
+    padding: 20px 130px 20px 130px;
+}
+
+.classic-anime .contentt h3 {
+    text-align: center;
+    margin-top: 10px;
+    font-size: 22px;
+    color: #ffffff;
+    text-transform: uppercase;
+    text-align: center;
+}
+
+.classic-anime .contentt P {
+    text-align: center;
+    font-size: 16px;
+    color: #fff;
+    text-decoration: none;
+}
+
+/* --------------------------- */
+
+/* --------------------------- */
+.section-anime-list-first p {
+    padding: 15px;
+    color: var(--text-color);
+    margin-left: 10%;
+}
+
+.section-anime-list-first {
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    background-color: var(--bg-list-anime);
+    height: auto;
+    margin-top: 10px;
+    padding: 20px 130px 20px 130px;
+    position: relative;
+}
+
+
+.container-card-anime {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    justify-content: center;
+    align-items: center; /* Adicionamos alinhamento vertical */
+}
+
+.box-card-anime {
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+    background-color: #fff;
+    margin: 10px; /* Adicionamos uma margem para controlar o espaçamento entre os elementos */
+}
+
+.box-card-anime img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+}
+
+.intro {
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    height: 70px;
+    width: 270px;
+    bottom: 75px;
+    box-sizing: border-box;
+    position: relative;
+    transition: .4s;
+    visibility: hidden;
+    opacity: 0;
+}
+
+.intro h1 {
+    margin: 10px;
+    font-size: 30px;
+    color: var(--text-color);
+    visibility: hidden;
+    opacity: 0;
+}
+
+.intro p {
+    font-size: 16px;
+    margin: 20px;
+    color: var(--text-color);
+    visibility: hidden;
+    opacity: 0;
+}
+
+.button-link {
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    padding: 8px 16px;
+    background-color: var(--text-main);
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: .5s;
+}
+
+.button-link:hover {
+    text-shadow: 0 0 10px var(--text-color);
+    background-color: #00976a;
+}
+
+.box-card-anime:hover .intro {
+    height: 350px;
+    bottom: 334px;
+    background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 15));
+}
+
+.box-card-anime:hover h1 {
+    opacity: 1;
+    visibility: visible;
+}
+
+.box-card-anime:hover p {
+    opacity: 1;
+    visibility: visible;
+}
+
+.box-card-anime:hover .intro {
+    opacity: 1;
+    visibility: visible;
+}
+
+@media (max-width: 1750px) {
+    .container {
+        width: 95%;
+        height: 700px;
+    }
+
+    .box-swiper-img img {
+        width: 280px;
+    }
+
+    .contentt {
+        max-width: 280px;
+    }
+}
+
+@media (max-width: 1700px) {
+    .container {
+        width: 95%;
+        height: 700px;
+    }
+
+    .box-swiper-img img {
+        width: 280px;
+    }
+
+    .contentt {
+        max-width: 280px;
+    }
+}
+
+@media (max-width: 1650px) {
+    .container {
+        width: 95%;
+        height: 700px;
+    }
+
+    .box-swiper-img img {
+        width: 250px;
+    }
+
+    .contentt {
+        max-width: 250px;
+    }
+}
+
+/* =========================== */
+@media (max-width: 1500px) {
+    .box-swiper-img img {
+        width: 230px;
+    }
+
+    .contentt {
+        max-width: 230px;
+    }
+
+    .popular-anime .contentt h3 {
+        font-size: 18px;
+    }
+
+    .popular-anime .contentt p {
+        font-size: 16px;
+    }
+
+    .classic-anime .contentt h3 {
+        font-size: 18px;
+    }
+
+    .classic-anime .contentt p {
+        font-size: 16px;
+    }
+
+    .download-button {
+        font-size: 14px;
+        padding: 5px 10px 5px 10px;
+    }
+
+    /* --------------------------- */
+
+    .box-card-anime {
+        border-radius: 5px;
+        height: 300px;
+        width: 200px;
+    }
+
+    .box-card-anime img {
+        border-radius: 5px;
+        height: 300px;
+        width: 200px;
+    }
+
+    .intro {
+        width: 200px;
+    }
+
+    .intro h1 {
+        margin: 10px;
+        font-size: 22px;
+        font-weight: 400;
+        color: var(--text-color);
+        visibility: hidden;
+        opacity: 0;
+    }
+
+    .intro p {
+        font-size: 14px;
+        margin: 10px;
+        color: var(--text-color);
+        visibility: hidden;
+        opacity: 0;
+    }
+
+    .box-card-anime:hover .intro {
+        height: 300px;
+        bottom: 314px;
+        border-radius: 4px;
+        background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 15));
+    }
+
+    .button-link {
+        font-size: 16px;
+        padding: 8px 16px;
+        background-color: var(--text-main);
+        color: #fff;
+        border-radius: 4px;
+    }
+
+    .footer-container {
+        border-top: 5px solid var(--text-main);
+        padding-left: 20px;
+        padding-right: 20px;
+        gap: 50px;
+        width: 100%;
+        height: 100px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: var(--bg-section-classic-anime);
+    }
+    
+    .f-first-box img {
+        width: 150px;
+    }
+    
+    .f-three-box {
+        display: flex;
+        align-items: center;
+        flex-direction: column;
+    }
+    
+    .f-three-box-elements {
+        align-items: center;
+        gap: 10px;
+        display: flex;
+        font-size: 24px;
+        color: var(--text-main);
+        font-weight: 300;
+        cursor: pointer;
+    }
+    
+    .f-three-box a:hover {
+        text-shadow: 0px 0px 3px var(--text-main);
+        transform: scale(1.1);
+        animation: .3s;
+    }
+    
+    .copyright {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        width: 100%;
+        height: 50px;
+        background-color: var(--bg-select-anime);
+        color: var(--text-color);
+        border-top: 1px solid var(--bg-color);
+    }
+
+}
+
+@media (max-width: 1400px) {
+    .container {
+        width: 95%;
+        height: 700px;
+    }
+
+    .box-swiper-img img {
+        width: 200px;
+    }
+
+    .contentt {
+        max-width: 200px;
+    }
+
+    .download-button {
+        font-size: 14px;
+        padding: 5px 20px 5px 20px;
+    }
+}
+
+@media (max-width: 1399px) {
+    .container {
+        width: 95%;
+        height: 650px;
+    }
+
+    .box-swiper-img img {
+        width: 360px;
+    }
+
+    .contentt {
+        max-width: 360px;
+    }
+
+    .popular-anime {
+        padding: 20px 50px 20px 50px;
+    }
+
+    .classic-anime {
+        padding: 20px 50px 20px 50px;
+    }
+
+    .download-button {
+        font-size: 18px;
+        padding: 5px 20px 5px 20px;
+    }
+
+    .section-anime-list-first {}
+
+    .section-anime-list-second {}
+}
+
+@media (max-width: 1300px) {
+    .container {
+        width: 95%;
+        height: 700px;
+    }
+
+    .box-swiper-img img {
+        width: 330px;
+    }
+
+    .contentt {
+        max-width: 330px;
+    }
+}
+
+@media (max-width: 1250px) {
+    .container {
+        width: 95%;
+        height: 700px;
+    }
+
+    .box-swiper-img img {
+        width: 300px;
+    }
+
+    .contentt {
+        max-width: 300px;
+    }
+}
+
+@media (max-width: 1150px) {
+    .container {
+        width: 95%;
+        height: 700px;
+    }
+
+    .box-swiper-img img {
+        width: 280px;
+    }
+
+    .contentt {
+        max-width: 280px;
+    }
+}
+
+@media (max-width: 1100px) {
+    .container {
+        width: 95%;
+        height: 700px;
+    }
+
+    .box-swiper-img img {
+        width: 280px;
+    }
+
+    .contentt {
+        max-width: 280px;
+    }
+}
+
+@media (max-width: 995px) {
+    .container {
+        width: 95%;
+        height: 700px;
+    }
+
+    .box-swiper-img img {
+        width: 270px;
+    }
+
+    .contentt {
+        max-width: 270Px;
+    }
+}
+
+@media (max-width: 900px) {
+
+    .section-anime-list-first {
+        width: 100vw;
+        padding: 20px 30px 20px 30px;
+    }
+    .container {
+        width: 95%;
+        height: 700px;
+    }
+
+    .box-swiper-img img {
+        width: 230px;
+    }
+
+    .contentt {
+        max-width: 230Px;
+    }
+    .box-card-anime img {
+        width: 100%;
+        height: auto;
+        border-radius: 10px;
+    }
+    
+    .intro {
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        height: 70px;
+        width: 270px;
+        bottom: 75px;
+        box-sizing: border-box;
+        position: relative;
+        transition: .4s;
+        visibility: hidden;
+        opacity: 0;
+    }
+    
+    .intro h1 {
+        margin: 10px;
+        font-size: 30px;
+        color: var(--text-color);
+        visibility: hidden;
+        opacity: 0;
+    }
+    
+    .intro p {
+        font-size: 16px;
+        margin: 20px;
+        color: var(--text-color);
+        visibility: hidden;
+        opacity: 0;
+    }
+    
+    .button-link {
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-block;
+        padding: 8px 16px;
+        background-color: var(--text-main);
+        color: #fff;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        transition: .4s;
+        visibility: hidden;
+        opacity: 0;
+    }
+}
+
+@media screen and (min-width:550px) and (max-width:600px) {
+
+    .header {
+        width: 100%;
+        padding: 20px 5%;
+        height: 100px;
+        margin-bottom: 20px;
+    }
+
+    .header-container {
+        width: 95vw;
+        padding: 5px;
+    }
+
+    .box-center {
+        gap: 5px;
+    }
+
+    .logo-img {
+        width: 100px;
+    }
+
+    .header a {
+        font-size: 12px;
+    }
+
+    .header span {
+        font-size: 18px;
+    }
+
+    .nav {
+        gap: 5px;
+    }
+
+    .nav ul li {
+        border-right: 1px solid #d3d3d3;
+        /* Adiciona uma borda direita em cada item do menu */
+        padding-right: 5px;
+        /* Ajusta o espaçamento entre os itens e a borda */
+        margin-right: 5px;
+        /* Ajusta o espaçamento entre os itens */
+    }
+
+    .nav li a {
+        padding: 1px 3px 1px 3px;
+        font-size: 18px;
+    }
+
+    .nav-button {
+        width: 45px;
+        height: 45px;
+        font-size: 20px;
+    }
+
+    .container {
+        display: none;
+    }
+
+    .box-swiper-img img {
+        width: 370px;
+    }
+
+    .contentt {
+        max-width: 350px;
+    }
+
+    .footer-container {
+        padding-top: 10px;
+        padding-bottom: 10px;
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .copyright {
+        flex-direction: column;
+        font-size: 14px;
+        width: 100%;
+        height: 60px;
+        padding: 5px 10px 5px 10px;
+    }
+}
+
+@media screen and (min-width: 500px) and (max-width:550px) {
+    .container {
+        width: 95%;
+        height: 700px;
+    }
+
+    .box-swiper-img img {
+        width: 450px;
+    }
+
+    .contentt {
+        max-width: 400px;
+    }
+
+    .footer-container {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .copyright {
+        padding: 1px 5px 1px 5px;
+        flex-direction: column;
+        font-size: 14px;
+        width: 100%;
+        height: 80px;
+        font-size: 14px;
+    }
+}

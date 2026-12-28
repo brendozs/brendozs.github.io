@@ -186,14 +186,17 @@ export function ProjectPreviewModal({
   project,
   onClose,
 }: ProjectPreviewModalProps) {
-  // Padrão: "combined" = Desktop em tela cheia + mockup realista de iPhone no canto em uma única preview
+  const isDesktopOnly = Boolean(project.showcase.desktopOnly);
+  // Padrão: "combined" = Desktop em tela cheia + mockup realista de iPhone no canto;
+  // para projetos desktopOnly (ex: AnimeVerse, Club Penguin Foguinho), abre apenas Desktop.
   const [viewport, setViewport] = useState<"combined" | "desktop" | "mobile">(
-    "combined"
+    isDesktopOnly ? "desktop" : "combined"
   );
   const [showStory, setShowStory] = useState(false);
 
   // 1. MODO TELA CHEIA COM CABEÇALHO FINO PRETO
   if (project.showcase.previewHtmlSrc) {
+    const effectiveViewport = isDesktopOnly ? "desktop" : viewport;
     const baseSrc = project.showcase.previewHtmlSrc;
     const mutedCornerSrc = baseSrc.includes("?")
       ? `${baseSrc}&muted=1`
@@ -235,42 +238,48 @@ export function ProjectPreviewModal({
             </div>
           </div>
 
-          {/* Toggle Unificada (Desktop + iPhone) / Desktop / Celular */}
-          <div className="flex items-center rounded-full border border-white/12 bg-zinc-950 p-0.5">
-            <button
-              type="button"
-              onClick={() => setViewport("combined")}
-              className={`hidden rounded-full px-3 py-1 text-[11px] font-semibold transition cursor-pointer lg:inline-flex ${
-                viewport === "combined"
-                  ? "bg-white text-black"
-                  : "text-zinc-400 hover:text-white"
-              }`}
-            >
-              Desktop + iPhone
-            </button>
-            <button
-              type="button"
-              onClick={() => setViewport("desktop")}
-              className={`rounded-full px-3 py-1 text-[11px] font-semibold transition cursor-pointer ${
-                viewport === "desktop"
-                  ? "bg-white text-black"
-                  : "text-zinc-400 hover:text-white"
-              }`}
-            >
-              Desktop
-            </button>
-            <button
-              type="button"
-              onClick={() => setViewport("mobile")}
-              className={`rounded-full px-3 py-1 text-[11px] font-semibold transition cursor-pointer ${
-                viewport === "mobile"
-                  ? "bg-white text-black"
-                  : "text-zinc-400 hover:text-white"
-              }`}
-            >
-              Celular
-            </button>
-          </div>
+          {/* Toggle Unificada (Desktop + iPhone) / Desktop / Celular — oculto quando desktopOnly */}
+          {isDesktopOnly ? (
+            <span className="font-tech rounded-full border border-white/12 bg-zinc-950 px-3 py-1 text-[10.5px] font-semibold text-zinc-300">
+              Somente Desktop
+            </span>
+          ) : (
+            <div className="flex items-center rounded-full border border-white/12 bg-zinc-950 p-0.5">
+              <button
+                type="button"
+                onClick={() => setViewport("combined")}
+                className={`hidden rounded-full px-3 py-1 text-[11px] font-semibold transition cursor-pointer lg:inline-flex ${
+                  viewport === "combined"
+                    ? "bg-white text-black"
+                    : "text-zinc-400 hover:text-white"
+                }`}
+              >
+                Desktop + iPhone
+              </button>
+              <button
+                type="button"
+                onClick={() => setViewport("desktop")}
+                className={`rounded-full px-3 py-1 text-[11px] font-semibold transition cursor-pointer ${
+                  viewport === "desktop"
+                    ? "bg-white text-black"
+                    : "text-zinc-400 hover:text-white"
+                }`}
+              >
+                Desktop
+              </button>
+              <button
+                type="button"
+                onClick={() => setViewport("mobile")}
+                className={`rounded-full px-3 py-1 text-[11px] font-semibold transition cursor-pointer ${
+                  viewport === "mobile"
+                    ? "bg-white text-black"
+                    : "text-zinc-400 hover:text-white"
+                }`}
+              >
+                Celular
+              </button>
+            </div>
+          )}
 
           <div className="flex shrink-0 items-center gap-2">
             <button
@@ -390,7 +399,7 @@ export function ProjectPreviewModal({
               </div>
             </aside>
           )}
-          {viewport === "mobile" ? (
+          {effectiveViewport === "mobile" ? (
             <div
               className="flex h-full w-full items-center justify-center p-4 sm:p-6"
               style={{
@@ -411,12 +420,12 @@ export function ProjectPreviewModal({
                 key={`${project.id}-desktop`}
                 src={baseSrc}
                 title={`Tela inicial Desktop — ${project.name}`}
-                allow="autoplay"
+                allow="autoplay; fullscreen"
                 className="h-full w-full border-0 bg-black"
               />
 
               {/* Mockup realista de iPhone no canto (uma única preview Desktop + Mobile) */}
-              {viewport === "combined" && (
+              {effectiveViewport === "combined" && (
                 <div className="pointer-events-auto absolute right-6 bottom-5 z-30 hidden flex-col items-end gap-2 lg:flex">
                   <RealisticPhoneMockup
                     src={mutedCornerSrc}

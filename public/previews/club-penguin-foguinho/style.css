@@ -1,0 +1,434 @@
+* {
+    padding: 0;
+    margin: 0;
+    text-decoration: none;
+}
+
+:root {
+    --text-color-white: #fff;
+    --border: rgb(9, 56, 0);
+
+    --bg-button: rgb(22, 133, 0);
+}
+
+body {
+    width: 100vw;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow-x: hidden;
+    background: #1a6fb3 url(imagens/Novo_Forte_Nevado.PNG.png) fixed no-repeat center top;
+    background-size: cover;
+    color: #000000;
+    font: x-small "Trebuchet MS", Trebuchet, Verdana, Sans-serif;
+    text-align: left;
+    margin: 0px;
+    padding: 0px;
+}
+
+/* ---------------------- */
+.header {
+    width: 1120px;
+    max-width: calc(100vw - 32px);
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+}
+
+.box-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.logo {
+    width: auto;
+    height: 200px;
+}
+
+.box-figure {
+    display: flex;
+    width: auto;
+}
+
+.figure {
+    width: 330px;
+}
+
+/* ---------------------- */
+
+.container {
+    display: flex;
+    width: 1120px;
+    max-width: calc(100vw - 32px);
+    height: auto;
+    padding: 8px;
+    margin-bottom: 40px;
+    flex-direction: column;
+    box-sizing: border-box;
+
+    background-color: rgb(255, 255, 255);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.menu-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.box {
+    width: 270px;
+    height: 160px;
+    border-radius: 5px;
+    background-image: url(imagens/Guias.png);
+    border: 1px solid var(--border);
+    cursor: pointer;
+}
+
+.box-2 {
+    width: 270px;
+    height: 160px;
+    border-radius: 5px;
+    background-image: url(imagens/Senhas.png);
+    border: 1px solid var(--border);
+    cursor: pointer;
+}
+
+.box-3 {
+    width: 270px;
+    height: 160px;
+    border-radius: 5px;
+    background-image: url(imagens/Jogos.png);
+    border: 1px solid var(--border);
+    cursor: pointer;
+}
+
+.box-4 {
+    width: 270px;
+    height: 160px;
+    border-radius: 5px;
+    background-image: url(imagens/Spoiler.png);
+    border: 1px solid var(--border);
+    cursor: pointer;
+}
+
+/* ---------------------- */
+.nav-container {
+    width: auto;
+    height: auto;
+    display: flex;
+    margin-bottom: 12px;
+    gap: 8px;
+}
+
+/* ---------------------- */
+.help-page {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    cursor: pointer;
+}
+
+.button-signature {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    cursor: pointer;
+}
+
+.unlock-items {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    cursor: pointer;
+}
+
+.new-player {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    cursor: pointer;
+}
+
+/* ---------------------- */
+.img-box {
+    background: linear-gradient(to top, rgb(13, 80, 0), rgb(35, 207, 0));
+    box-shadow: 0px 3px 0px 0px rgba(17, 77, 27, 0.486);
+    height: 50px;
+    width: 50px;
+    border: 1px solid var(--border);
+    border-radius: 10px 0 0 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+    position: relative;
+}
+
+.img-box::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: rgb(72, 255, 0);
+    border-radius: 10px 0 0 0;
+}
+
+/* ---------------------- */
+.help-page img {
+    width: 20px;
+    padding: 5px;
+}
+
+.button-signature img {
+    width: 37px;
+    padding: 5px;
+}
+
+.unlock-items img {
+    width: 30px;
+    padding: 5px;
+}
+
+.new-player img {
+    width: 40px;
+    padding: 5px;
+}
+
+/* ---------------------- */
+
+.text-box {
+    background: linear-gradient(to top, rgb(13, 80, 0), rgb(35, 207, 0));
+    box-shadow: 0px 3px 0px 0px rgba(17, 77, 27, 0.486);
+    width: 180px;
+    height: 50px;
+    border-top: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    border-radius: 0px 10px 10px 0px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+}
+
+.text-box::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: rgb(72, 255, 0);
+    border-radius: 10px 0 0 0;
+}
+
+/* ---------------------- */
+.help-page p {
+    padding: 5px 5px 5px 10px;
+    color: var(--text-color-white);
+    text-shadow: 0 0 5px var(--border);
+    font-size: 20px;
+}
+
+.button-signature p {
+    padding: 5px 5px 5px 10px;
+    color: var(--text-color-white);
+    text-shadow: 0 0 5px var(--border);
+    font-size: 20px;
+}
+
+.unlock-items p {
+    padding: 5px 5px 5px 10px;
+    color: var(--text-color-white);
+    text-shadow: 0 0 5px var(--border);
+    font-size: 20px;
+}
+
+.new-player p {
+    padding: 5px 5px 5px 10px;
+    color: var(--text-color-white);
+    text-shadow: 0 0 5px var(--border);
+    font-size: 20px;
+}
+
+.play {
+    border: 1px solid rgb(199, 129, 0);
+    border-radius: 10px;
+    width: 145px;
+    background: linear-gradient(to top, rgb(212, 181, 0), rgb(255, 217, 0));
+    box-shadow: 0px 3px 0px 0px rgba(145, 123, 0, 0.486);
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.play::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: rgb(217, 255, 0);
+    border-radius: 10px 0 0 0;
+}
+
+.play img {
+    width: 95px;
+}
+
+/* ---------------------- */
+
+
+/* ---------------------- */
+.dividing-areas {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    width: 100%;
+}
+
+main {
+    flex: 1;
+    min-width: 0;
+}
+
+aside {
+    width: 270px;
+    flex-shrink: 0;
+    background-color: rgb(0, 161, 35);
+    border-radius: 10px;
+    height: auto;
+    padding-bottom: 10px;
+    overflow: hidden;
+}
+
+aside > img {
+    width: 270px;
+    display: block;
+}
+
+.aside-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding-top: 10px;
+    padding-right: 10px;
+    padding-left: 10px;
+}
+
+.widget {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 250px;
+    height: 50px;
+    border-radius: 10px 10px 0 0;
+    border: 2px solid var(--border);
+    background: linear-gradient(to top, rgb(13, 80, 0), rgb(35, 207, 0));
+    position: relative;
+    overflow: hidden;
+}
+
+.widget::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: rgb(72, 255, 0);
+    border-radius: 10px 0 0 0;
+}
+
+.widget-pin {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 250px;
+    height: 50px;
+    border-radius: 10px 10px 0 0;
+    border: 2px solid var(--border);
+    background: linear-gradient(to top, rgb(13, 80, 0), rgb(35, 207, 0));
+    position: relative;
+    overflow: hidden;  
+}
+
+.widget-pin::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: rgb(72, 255, 0);
+    border-radius: 10px 0 0 0;
+}
+
+.widget-img {
+    padding-left: 10px;
+    display: flex;
+    align-items: end;
+    width: 65px;
+    height: 50px;
+}
+
+.widget-img img {
+    width: 100%;
+}
+
+.widget-text {
+    display: flex;
+    width: 175px;
+    align-items: center;
+    justify-content: center;
+}
+.widget-text p {
+    font-size: 23px;
+    color: var(--text-color-white);
+    text-shadow: 0 0 5px var(--border);
+}
+
+.content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 250px;
+    height: auto;
+    margin-bottom: 10px;
+    border-left: 2px solid var(--border);
+    border-right: 2px solid var(--border);
+    border-bottom: 2px solid var(--border);
+    border-radius: 0px 0px 10px 10px;
+    background-color: rgb(0, 161, 35);
+}
+
+.content img {
+    width: 150px;
+    padding: 10px;
+}
+
+@media screen and (max-width: 1160px) {
+    .header {
+        width: calc(100vw - 32px);
+    }
+}

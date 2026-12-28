@@ -2,41 +2,105 @@
 
 :root,
 :root[data-t="dark"] {
-  --shell-bg: linear-gradient(145deg, #09090b 0%, #151519 48%, #0a0a0d 100%);
-  --shell-solid: #0c0c0f;
-  --panel-bg: linear-gradient(160deg, rgba(38, 38, 44, 0.78) 0%, rgba(18, 18, 22, 0.94) 100%);
-  --panel-solid: #16161a;
-  --surface-hover: linear-gradient(160deg, rgba(56, 56, 64, 0.85) 0%, rgba(28, 28, 34, 0.95) 100%);
+  --shell-bg:
+    radial-gradient(52% 44% at 15% 10%, rgba(255, 255, 255, 0.045) 0%, transparent 62%),
+    radial-gradient(45% 38% at 86% 88%, rgba(255, 255, 255, 0.03) 0%, transparent 60%),
+    #050507;
+  --shell-solid: #050507;
+  --panel-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.055) 0%, rgba(255, 255, 255, 0.018) 52%, rgba(255, 255, 255, 0.04) 100%);
+  --panel-solid: rgba(12, 12, 16, 0.86);
+  --surface-hover: linear-gradient(145deg, rgba(255, 255, 255, 0.095) 0%, rgba(255, 255, 255, 0.035) 52%, rgba(255, 255, 255, 0.07) 100%);
   --fg: #fafafa;
   --fg-soft: #d4d4dc;
-  --muted: #8e8e9a;
+  --muted: #8a8a96;
   --accent-bg: linear-gradient(135deg, #ffffff 0%, #d4d4dc 100%);
-  --accent-fg: #09090b;
-  --border-subtle: rgba(228, 228, 236, 0.11);
-  --border-strong: rgba(255, 255, 255, 0.24);
-  --pill-bg: rgba(14, 14, 18, 0.88);
-  --inset-shine: inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  --tile-bg: linear-gradient(150deg, #27272e 0%, #17171c 58%, #0f0f13 100%);
-  --bar-bg: linear-gradient(90deg, rgba(228, 228, 236, 0.15) 0%, rgba(24, 24, 29, 0.92) 48%);
+  --accent-fg: #050507;
+  --border-subtle: transparent;
+  --border-strong: transparent;
+  --pill-bg: rgba(255, 255, 255, 0.055);
+  --clear-rim: linear-gradient(135deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.04) 32%, rgba(255, 255, 255, 0.02) 68%, rgba(255, 255, 255, 0.24) 100%);
+  --inset-shine: inset 0 1px 1px rgba(255, 255, 255, 0.14), inset 0 -1px 1px rgba(0, 0, 0, 0.35);
+  --glass-shadow: 0 22px 48px -16px rgba(0, 0, 0, 0.72);
+  --glass-shadow-active: 0 22px 48px -10px rgba(0, 0, 0, 0.85);
+  --tile-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.02) 55%, rgba(255, 255, 255, 0.045) 100%);
+  --bar-bg: linear-gradient(120deg, rgba(255, 255, 255, 0.075) 0%, rgba(255, 255, 255, 0.024) 55%, rgba(255, 255, 255, 0.05) 100%);
 }
 
 :root[data-t="light"] {
-  --shell-bg: linear-gradient(145deg, #e4e4e9 0%, #f4f4f7 52%, #dcdce2 100%);
-  --shell-solid: #ececf0;
-  --panel-bg: linear-gradient(160deg, rgba(255, 255, 255, 0.92) 0%, rgba(232, 232, 238, 0.92) 100%);
-  --panel-solid: #f2f2f6;
-  --surface-hover: linear-gradient(160deg, #ffffff 0%, #e4e4ea 100%);
+  --shell-bg:
+    radial-gradient(55% 45% at 14% 8%, rgba(255, 255, 255, 1) 0%, transparent 65%),
+    radial-gradient(48% 42% at 88% 88%, rgba(212, 212, 224, 0.45) 0%, transparent 62%),
+    #f3f3f6;
+  --shell-solid: #f3f3f6;
+  --panel-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.82) 0%, rgba(255, 255, 255, 0.48) 54%, rgba(255, 255, 255, 0.72) 100%);
+  --panel-solid: rgba(252, 252, 255, 0.9);
+  --surface-hover: linear-gradient(145deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.68) 54%, rgba(255, 255, 255, 0.86) 100%);
   --fg: #09090b;
   --fg-soft: #27272a;
-  --muted: #63636e;
-  --accent-bg: linear-gradient(135deg, #18181b 0%, #3f3f46 100%);
+  --muted: #646470;
+  --accent-bg: linear-gradient(135deg, #111114 0%, #34343c 100%);
   --accent-fg: #ffffff;
-  --border-subtle: rgba(9, 9, 11, 0.1);
-  --border-strong: rgba(9, 9, 11, 0.28);
-  --pill-bg: rgba(255, 255, 255, 0.86);
-  --inset-shine: inset 0 1px 0 rgba(255, 255, 255, 0.9);
-  --tile-bg: linear-gradient(150deg, #ffffff 0%, #e7e7ed 60%, #d8d8e0 100%);
-  --bar-bg: linear-gradient(90deg, rgba(24, 24, 27, 0.12) 0%, rgba(255, 255, 255, 0.92) 48%);
+  --border-subtle: transparent;
+  --border-strong: transparent;
+  --pill-bg: rgba(255, 255, 255, 0.72);
+  --clear-rim: linear-gradient(135deg, rgba(255, 255, 255, 1) 0%, rgba(15, 23, 42, 0.07) 35%, rgba(15, 23, 42, 0.05) 65%, rgba(255, 255, 255, 0.95) 100%);
+  --inset-shine: inset 0 1.5px 1.5px rgba(255, 255, 255, 0.95), inset 0 -1px 1px rgba(15, 23, 42, 0.05);
+  --glass-shadow: 0 18px 42px -14px rgba(15, 23, 42, 0.1);
+  --glass-shadow-active: 0 20px 44px -10px rgba(15, 23, 42, 0.16);
+  --tile-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.5) 58%, rgba(255, 255, 255, 0.74) 100%);
+  --bar-bg: linear-gradient(120deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.52) 60%, rgba(255, 255, 255, 0.76) 100%);
+}
+
+:root[data-t="pixel-1"],
+:root[data-t="pixel-2"],
+:root[data-t="pixel-3"],
+:root[data-t="pixel-4"] {
+  --shell-solid: #0a1018;
+  --panel-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.16) 0%, rgba(16, 20, 30, 0.16) 45%, rgba(255, 255, 255, 0.08) 100%);
+  --panel-solid: rgba(12, 16, 24, 0.72);
+  --surface-hover: linear-gradient(145deg, rgba(255, 255, 255, 0.24) 0%, rgba(18, 24, 36, 0.24) 48%, rgba(255, 255, 255, 0.14) 100%);
+  --fg: #ffffff;
+  --fg-soft: #f1f5f9;
+  --muted: #d4dce8;
+  --accent-bg: linear-gradient(135deg, #ffffff 0%, #e2e8f0 100%);
+  --accent-fg: #090d14;
+  --border-subtle: transparent;
+  --border-strong: transparent;
+  --pill-bg: rgba(14, 18, 28, 0.28);
+  --clear-rim: linear-gradient(135deg, rgba(255, 255, 255, 0.78) 0%, rgba(180, 220, 255, 0.18) 28%, rgba(255, 255, 255, 0.04) 55%, rgba(232, 200, 255, 0.22) 82%, rgba(255, 255, 255, 0.65) 100%);
+  --inset-shine: inset 0 1.5px 1px rgba(255, 255, 255, 0.44), inset 1px 0 1px rgba(255, 255, 255, 0.18), inset 0 -1.5px 2px rgba(0, 0, 0, 0.28);
+  --glass-shadow: 0 22px 50px -14px rgba(0, 0, 0, 0.52);
+  --glass-shadow-active: 0 24px 52px -8px rgba(0, 0, 0, 0.68);
+  --tile-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.18) 0%, rgba(14, 18, 28, 0.18) 52%, rgba(255, 255, 255, 0.1) 100%);
+  --bar-bg: linear-gradient(120deg, rgba(255, 255, 255, 0.2) 0%, rgba(14, 18, 28, 0.18) 56%, rgba(255, 255, 255, 0.1) 100%);
+}
+
+:root[data-t="pixel-1"] {
+  --shell-bg:
+    linear-gradient(180deg, rgba(6, 10, 18, 0.22) 0%, rgba(6, 10, 18, 0.38) 100%),
+    url("/backgrounds/oga-pixel-1.png?v=2");
+}
+
+:root[data-t="pixel-2"] {
+  --shell-bg:
+    linear-gradient(180deg, rgba(6, 10, 18, 0.22) 0%, rgba(6, 10, 18, 0.38) 100%),
+    url("/backgrounds/oga-pixel-2.png?v=2");
+}
+
+:root[data-t="pixel-3"] {
+  --shell-bg:
+    linear-gradient(180deg, rgba(6, 10, 18, 0.22) 0%, rgba(6, 10, 18, 0.38) 100%),
+    url("/backgrounds/oga-pixel-3.png?v=2");
+}
+
+:root[data-t="pixel-4"] {
+  --shell-bg:
+    linear-gradient(180deg, rgba(6, 10, 18, 0.22) 0%, rgba(6, 10, 18, 0.38) 100%),
+    url("/backgrounds/oga-pixel-4.png?v=2");
+}
+
+:root[data-t^="pixel-"] .hub-shell {
+  image-rendering: pixelated;
 }
 
 @layer base {
@@ -65,11 +129,17 @@
 .hub-shell {
   width: 100%;
   min-height: 100dvh;
-  background: var(--shell-bg);
+  background-color: var(--shell-solid);
+  background-image: var(--shell-bg);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
   padding: 12px;
   display: flex;
   flex-direction: column;
   gap: 12px;
+  transition: background-color 0.35s ease;
 }
 
 /* Desktop travado em exatamente 100vw x 100dvh sem scroll */
@@ -91,43 +161,94 @@
   }
 }
 
+/* Reflexo especular + refração óptica Liquid Glass (estilo iOS 26) */
+.hub-rail,
+.hub-card,
+.game-tile {
+  position: relative;
+}
+
+.hub-rail::before,
+.hub-card::before,
+.game-tile::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.4px;
+  background: var(--clear-rim);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 2;
+}
+
 .hub-rail {
   background: var(--panel-bg);
-  border-radius: 24px;
-  border: 1px solid var(--border-subtle);
-  box-shadow: var(--inset-shine);
+  backdrop-filter: blur(12px) saturate(200%) brightness(1.05);
+  -webkit-backdrop-filter: blur(12px) saturate(200%) brightness(1.05);
+  border-radius: 28px;
+  border: 0;
+  box-shadow: var(--inset-shine), var(--glass-shadow);
 }
 
 .hub-card {
   background: var(--panel-bg);
-  border-radius: 22px;
-  border: 1px solid var(--border-subtle);
-  box-shadow: var(--inset-shine);
+  backdrop-filter: blur(12px) saturate(200%) brightness(1.05);
+  -webkit-backdrop-filter: blur(12px) saturate(200%) brightness(1.05);
+  border-radius: 26px;
+  border: 0;
+  box-shadow: var(--inset-shine), var(--glass-shadow);
   min-width: 0;
   min-height: 0;
 }
 
+/* Refração líquida real (SVG displacement map) nos cenários ilustrados */
+:root[data-t^="pixel-"] {
+  --liquid-backdrop: url("#liquid-glass-refraction") blur(7px) saturate(215%) brightness(1.06) contrast(1.04);
+}
+
+:root[data-t^="pixel-"] .hub-rail,
+:root[data-t^="pixel-"] .hub-card,
+:root[data-t^="pixel-"] .game-tile,
+:root[data-t^="pixel-"] .hub-pill {
+  -webkit-backdrop-filter: blur(10px) saturate(210%) brightness(1.06);
+  backdrop-filter: var(--liquid-backdrop);
+}
+
+:root[data-t^="pixel-"] .hub-card,
+:root[data-t^="pixel-"] .hub-rail {
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.35);
+}
+
 .hub-list-item {
   background: var(--panel-bg);
-  border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(22px) saturate(175%);
+  -webkit-backdrop-filter: blur(22px) saturate(175%);
+  border: 0;
   box-shadow: var(--inset-shine);
-  transition: border-color 0.18s ease, background 0.18s ease, transform 0.15s ease;
+  transition: background 0.18s ease, transform 0.15s ease, box-shadow 0.18s ease;
 }
 
 .hub-list-item:hover {
   background: var(--surface-hover);
-  border-color: var(--border-strong);
 }
 
 .hub-list-item[data-active="true"] {
   background: var(--surface-hover);
-  border-color: var(--border-strong);
+  box-shadow: var(--inset-shine), var(--glass-shadow-active);
 }
 
 .hub-pill {
   background: var(--pill-bg);
-  border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  border: 0;
   border-radius: 9999px;
+  box-shadow: var(--inset-shine);
 }
 
 .hub-accent-btn {
@@ -221,27 +342,30 @@
 /* Cards da faixa Projetos & Sistemas */
 .game-tile {
   background: var(--tile-bg);
-  border: 1px solid var(--border-subtle);
-  box-shadow: var(--inset-shine);
-  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+  backdrop-filter: blur(26px) saturate(190%) brightness(1.05);
+  -webkit-backdrop-filter: blur(26px) saturate(190%) brightness(1.05);
+  border: 0;
+  box-shadow: var(--inset-shine), var(--glass-shadow);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
 }
 
 .game-tile:hover {
   transform: translateY(-2px);
-  border-color: var(--border-strong);
+  background: var(--surface-hover);
 }
 
 .game-tile[data-active="true"] {
-  transform: rotate(-1.6deg) scale(1.01);
-  border-color: var(--border-strong);
-  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.32);
+  background: var(--surface-hover);
+  transform: translateY(-2px) scale(1.015);
+  box-shadow: var(--inset-shine), var(--glass-shadow-active);
 }
 
 .hub-modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.7);
-  backdrop-filter: blur(8px);
+  background: rgba(0, 0, 0, 0.58);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   display: grid;
   place-items: center;
   padding: 16px;
@@ -252,12 +376,14 @@
   width: min(92vw, 500px);
   max-height: 88dvh;
   overflow-y: auto;
-  border-radius: 24px;
-  border: 1px solid var(--border-strong);
+  border-radius: 28px;
+  border: 0;
   background: var(--panel-solid);
+  backdrop-filter: blur(28px) saturate(160%);
+  -webkit-backdrop-filter: blur(28px) saturate(160%);
   color: var(--fg);
   padding: 22px;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  box-shadow: var(--inset-shine), 0 28px 70px rgba(0, 0, 0, 0.55);
 }
 
 /* === CARD ZAPWRAP NATIVO (100% largura, boné para fora no topo, base cortada rente) === */
@@ -450,8 +576,9 @@
   width: clamp(28px, min(4.4cqi, 3.8vh), 38px);
   height: clamp(28px, min(4.4cqi, 3.8vh), 38px);
   border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  background: rgba(27, 15, 11, 0.35);
+  border: 0;
+  background: rgba(27, 15, 11, 0.32);
+  backdrop-filter: blur(10px);
   color: #ffffff;
   font-size: 13px;
   font-weight: 700;
@@ -459,11 +586,12 @@
   place-items: center;
   flex: none;
   cursor: pointer;
-  transition: background 0.2s ease;
+  transition: background 0.2s ease, transform 0.2s ease;
 }
 
 .zw-details-btn:hover {
-  background: rgba(27, 15, 11, 0.65);
+  background: rgba(27, 15, 11, 0.58);
+  transform: scale(1.05);
 }
 
 /* Recorte cirúrgico: livre acima (-180px) para o boné sair, rente na base/direita acompanhando o border-radius */
@@ -631,22 +759,24 @@
     radial-gradient(circle at 82% 18%, rgba(198, 244, 85, 0.14) 0%, transparent 46%),
     radial-gradient(circle at 18% 92%, rgba(242, 220, 122, 0.08) 0%, transparent 42%),
     linear-gradient(124deg, #121417 0%, #0b0d0f 55%, #08090b 100%);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 0;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.08),
-    0 20px 48px rgba(0, 0, 0, 0.42);
+    0 22px 52px rgba(0, 0, 0, 0.45);
   padding: clamp(14px, 2.5cqi, 28px) clamp(18px, 3cqi, 34px);
   display: flex;
   align-items: stretch;
   justify-content: flex-start;
   overflow: visible;
   color: #f6f6f4;
-  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
 }
 
 .zl-card:hover {
   transform: translateY(-2px);
-  border-color: rgba(198, 244, 85, 0.32);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 26px 58px rgba(0, 0, 0, 0.52);
 }
 
 .zl-content {
@@ -694,8 +824,9 @@
   width: clamp(26px, min(4.4cqi, 3.8vh), 38px);
   height: clamp(26px, min(4.4cqi, 3.8vh), 38px);
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(10px);
+  border: 0;
   color: #f2dc7a;
   display: grid;
   place-items: center;
@@ -765,9 +896,10 @@
   height: clamp(26px, min(4.2cqi, 3.6vh), 38px);
   padding: 0 clamp(10px, 1.4cqi, 14px);
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  color: rgba(246, 246, 244, 0.84);
+  background: rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(10px);
+  border: 0;
+  color: rgba(246, 246, 244, 0.86);
   font-size: clamp(9.5px, min(1.4cqi, 1.25vh), 12px);
   font-weight: 600;
   white-space: nowrap;
@@ -814,12 +946,13 @@
   left: -30%;
   bottom: 22%;
   z-index: 6;
-  background: rgba(18, 20, 23, 0.94);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(18, 20, 23, 0.78);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 0;
   border-radius: 14px;
   padding: 6px 10px;
-  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.55);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 14px 28px rgba(0, 0, 0, 0.55);
   display: flex;
   align-items: center;
   gap: 7px;
@@ -831,7 +964,7 @@
   height: 24px;
   border-radius: 7px;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 0;
   flex: none;
 }
 
@@ -863,7 +996,9 @@
 }
 
 .dl-card:hover {
-  border-color: rgba(230, 232, 165, 0.36);
+  box-shadow:
+    inset 0 1px 0 rgba(230, 232, 165, 0.18),
+    0 26px 58px rgba(0, 0, 0, 0.55);
 }
 
 .dl-pill-featured {
@@ -913,11 +1048,13 @@
     radial-gradient(circle at 78% 22%, rgba(245, 188, 196, 0.14) 0%, transparent 45%),
     radial-gradient(circle at 18% 88%, rgba(242, 97, 29, 0.12) 0%, transparent 42%),
     linear-gradient(124deg, #21493a 0%, #173429 55%, #10251d 100%);
-  border-color: rgba(246, 239, 228, 0.14);
+  border: 0;
 }
 
 .cs-card:hover {
-  border-color: rgba(242, 97, 29, 0.5);
+  box-shadow:
+    inset 0 1px 0 rgba(246, 239, 228, 0.16),
+    0 26px 58px rgba(0, 0, 0, 0.52);
 }
 
 .cs-pill-orange {
@@ -955,7 +1092,7 @@
   height: clamp(26px, min(4.2cqi, 3.6vh), 38px);
   border-radius: 10px;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  border: 0;
   flex: none;
   background: #f6efe4;
 }
@@ -1061,4 +1198,99 @@
   .zl-float-chip {
     display: none;
   }
+}
+
+/* === LIVRO 3D REALISTA (Soltar Não É Fraqueza — fiel ao card-ebook.css) === */
+.sn-book-aura {
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(196, 168, 232, 0.3) 0%, rgba(201, 148, 58, 0.16) 46%, transparent 72%);
+  filter: blur(22px);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.sn-book-scene {
+  position: relative;
+  z-index: 2;
+  perspective: 1100px;
+}
+
+.sn-book {
+  position: relative;
+  width: clamp(142px, 13.5vw, 196px);
+  height: clamp(208px, 27vh, 286px);
+  transform: rotateY(-14deg) rotateZ(2.2deg);
+  transform-style: preserve-3d;
+  transform-origin: center bottom;
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+  filter: drop-shadow(0 28px 42px rgba(4, 2, 10, 0.78));
+}
+
+.sn-hero-card:hover .sn-book {
+  transform: rotateY(-7deg) rotateZ(0.6deg) translateY(-8px) scale(1.025);
+}
+
+.sn-book-pages {
+  position: absolute;
+  top: 6px;
+  right: -12px;
+  bottom: 6px;
+  width: 14px;
+  border-radius: 0 5px 5px 0;
+  background: repeating-linear-gradient(
+    90deg,
+    #f2ece3 0px,
+    #f2ece3 1.5px,
+    #d6cdc0 1.5px,
+    #d6cdc0 3px
+  );
+  box-shadow:
+    inset 3px 0 6px rgba(15, 13, 20, 0.38),
+    2px 0 5px rgba(0, 0, 0, 0.38);
+  transform: skewY(-2deg);
+  z-index: 1;
+}
+
+.sn-book-cover {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  border-radius: 5px 12px 12px 5px;
+  overflow: hidden;
+  background: #0f0d14;
+  box-shadow:
+    -6px 0 14px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.sn-book-spine-shadow {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 20px;
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.5) 0%,
+    rgba(255, 255, 255, 0.16) 24%,
+    rgba(0, 0, 0, 0.24) 44%,
+    rgba(255, 255, 255, 0.08) 58%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+.sn-book-sheen {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    125deg,
+    rgba(255, 255, 255, 0.15) 0%,
+    rgba(255, 255, 255, 0.02) 36%,
+    transparent 55%,
+    rgba(196, 168, 232, 0.09) 100%
+  );
+  pointer-events: none;
 }

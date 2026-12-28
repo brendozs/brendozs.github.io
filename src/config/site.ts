@@ -20,15 +20,33 @@ export interface PipelineStep {
   tone?: "cyan" | "emerald" | "amber" | "zinc";
 }
 
+export interface EbookComponentItem {
+  tag: string;
+  title: string;
+  detail: string;
+}
+
+export interface EbookPreviewSlide {
+  label: string;
+  heading: string;
+  body: string;
+  quote?: string;
+}
+
 export interface EbookItem {
   id: string;
   title: string;
+  titleHighlight?: string;
+  kicker: string;
+  subtitle: string;
   description: string;
   year: string;
-  pages?: string;
+  format: string;
+  coverSrc: string;
+  portraitSrc?: string;
   tags: string[];
-  coverSrc?: string;
-  previewUrl?: string;
+  components: EbookComponentItem[];
+  previewSlides: EbookPreviewSlide[];
 }
 
 export interface ShowcaseProject {
@@ -48,6 +66,8 @@ export interface ShowcaseProject {
   iconSrc?: string;
   /** Cópia HTML estática da tela inicial real do app (abre em tela cheia com toggle Desktop/Celular) */
   previewHtmlSrc?: string;
+  /** Quando true, abre sempre em tela cheia Desktop (sem opção de celular / iPhone no canto) */
+  desktopOnly?: boolean;
   /** Imagem de preview exibida dentro do modal visual interno */
   previewImageSrc?: string;
   mascoteSrc?: string;
@@ -100,6 +120,9 @@ export const siteConfig = {
     email: "",
     linkedin: "",
     github: "https://github.com/brendozs",
+    steam: "https://steamcommunity.com/id/brendozs",
+    discord: "https://discord.com/users/brendozs",
+    spotify: "https://open.spotify.com",
   },
 
   /**
@@ -129,7 +152,7 @@ export const siteConfig = {
       gradient:
         "linear-gradient(135deg, #0b141a 0%, #090d11 55%, #040507 100%)",
       accentGlow: "rgba(34, 211, 238, 0.16)",
-      iconSrc: "/projects/delima/delima-icon-192.png",
+      iconSrc: "/projects/delima/delima-icon-192.png?v=2",
       previewHtmlSrc: "/previews/delima.html",
       terminalCommand: "$ delima-analytics --pipeline spc -> supabase -> pwa",
       pipelineSteps: [
@@ -356,12 +379,150 @@ export const siteConfig = {
         "Integrar múltiplos módulos (ponto, tarefas, treinos, notas e IA) mantendo o PWA ultra-rápido no iPhone e desktop com Neon PostgreSQL.",
       nextStep: "Evoluir planos semanais adaptativos de rotina com IA.",
     },
+    {
+      id: "animeverse",
+      name: "AnimeVerse",
+      kind: "app",
+      isPrivate: true,
+      badge: "Arquivo · 2024",
+      platforms: ["Web", "HTML/CSS"],
+      stackTags: ["HTML5", "CSS3", "JavaScript", "Swiper.js"],
+      description:
+        "Um dos meus primeiros projetos web: catálogo e vitrine interativa de animes com carrossel hero animado, sliders de populares/clássicos e páginas de episódios.",
+      pillText: "Ver preview",
+      chips: ["🎬", "⚡", "2024"],
+      gradient: "linear-gradient(124deg, #1b1138 0%, #0e0e25 55%, #080918 100%)",
+      accentGlow: "rgba(0, 202, 142, 0.2)",
+      iconSrc: "/projects/animeverse/icon-192.png?v=3",
+      previewHtmlSrc: "/previews/animeverse/animes/deadman-wonderland/1.html",
+      desktopOnly: true,
+      status: "aposentado",
+      statusLabel: "Arquivo · 2024",
+      startedAt: "24/04/2024",
+      language: "JavaScript",
+      why: "Um dos primeiros projetos que construí para praticar front-end puro (HTML, CSS, JavaScript e Swiper.js), montando um catálogo visual de animes com sliders e páginas de episódios.",
+      whyCreated:
+        "O AnimeVerse nasceu em abril de 2024 quando eu estava explorando front-end na prática: criar uma interface completa de catálogo de animes do zero com HTML, CSS e JavaScript puro, carrossel hero interativo e listas de episódios.",
+      builtHighlights: [
+        "Barra de navegação flutuante com identidade visual própria (logo AnimeVerse).",
+        "Carrossel hero interativo com sinopses e troca dinâmica de slides em JavaScript puro.",
+        "Sliders responsivos de animes populares e clássicos com Swiper.js + layout de página de episódios.",
+      ],
+      stoppedTitle: "Arquivo histórico · Evolução (2024 → 2026)",
+      whyStopped:
+        "Guardo o AnimeVerse no portfólio como marco de evolução técnica — foi a base de front-end puro antes de evoluir para React 19, TypeScript, PWAs completos, Docker e arquiteturas full-stack como o DeLima Analytics.",
+      challenge:
+        "Estruturar responsividade, sliders com Swiper.js e múltiplas páginas de episódios usando apenas HTML, CSS e JavaScript vanilla.",
+      nextStep: "Mantido como arquivo histórico de 2024 no portfólio.",
+    },
+    {
+      id: "club-penguin-foguinho",
+      name: "Club Penguin Foguinho",
+      kind: "app",
+      isPrivate: true,
+      badge: "Origem · 2012",
+      platforms: ["Desktop", "HTML/CSS"],
+      stackTags: ["HTML5", "CSS3", "Blogger", "Arquivo 2012"],
+      description:
+        "Inspirado no clássico Portal Club Penguin em 2012 — comecei na infância com um amigo que manjava muito e, mais de 10 anos depois, já adulto, matei a vontade de refazer o layout do zero.",
+      pillText: "Abrir arquivo",
+      chips: ["🐧", "🔥", "2012"],
+      gradient: "linear-gradient(124deg, #0b3a17 0%, #072310 55%, #05130a 100%)",
+      accentGlow: "rgba(251, 146, 60, 0.24)",
+      iconSrc: "/projects/club-penguin-foguinho/icon-192.png?v=3",
+      previewHtmlSrc: "/previews/club-penguin-foguinho/index.html",
+      liveUrl: "https://foguinho-do-cp.blogspot.com/",
+      desktopOnly: true,
+      status: "aposentado",
+      statusLabel: "Arquivo · 2012",
+      startedAt: "2012",
+      language: "HTML/CSS",
+      why: "Inspirado no Portal Club Penguin em 2012 — a primeira versão saiu com ajuda de um amigo, e mais de 10 anos depois voltei já adulto só para matar a vontade de infância e montar o layout do jeito que eu sempre quis.",
+      whyCreated:
+        "Eu jogava muito Club Penguin na infância, e naquela época existiam vários blogs da comunidade com aqueles clássicos chats da UOL onde a galera se reunia. Bateu a vontade de ter o meu próprio blog também — e a minha grande inspiração lá em 2012 era o Portal Club Penguin (portalclubp.blogspot.com).\n\nComo eu ainda não tinha capacidade de montar um layout daqueles sozinho, tirei a primeira versão do papel (a do vídeo!) junto com um amigo que manjava muito. Depois de uns bons anos — mais de uma década na real — já maior de idade, bateu a nostalgia e resolvi matar a vontade de infância: sentei para recriar aquele layout inspirado no Portal do zero em HTML e CSS.",
+      builtHighlights: [
+        "Identidade visual autoral (Logo Club Penguin Foguinho + banners de Guias, Senhas, Jogos e Spoiler).",
+        "Layout clássico desktop inspirado na era de ouro dos blogs de Club Penguin (2012), com barra de navegação e widget de Pin da Semana.",
+        "Recriação nostálgica em HTML5 e CSS3 puro (maio de 2024) + player reservado para o vídeo da primeira versão.",
+      ],
+      stoppedTitle: "Arquivo Histórico · Vontade de Infância Realizada",
+      whyStopped:
+        "Não era para virar produto nem nada sério — foi pura nostalgia e diversão para fechar um ciclo de infância. Guardo aqui no arquivo pessoal porque foi literalmente onde a faísca de criar coisas na web começou.",
+      challenge:
+        "Resgatar a estética clássica de 2012 dos blogs de Club Penguin e finalmente construir o layout que eu não conseguia fazer na infância.",
+      nextStep: "Preservado como relíquia histórica (somente Desktop) no arquivo pessoal.",
+    },
   ] as ShowcaseProject[],
 
   /**
-   * E-books autorais exibidos na página dedicada de E-books.
+   * E-books autorais exibidos na estante editorial dedicada de E-books.
    */
-  ebooks: [] as EbookItem[],
+  ebooks: [
+    {
+      id: "soltar-nao-e-fraqueza",
+      title: "Soltar Não",
+      titleHighlight: "É Fraqueza",
+      kicker: "ABSTINÊNCIA EMOCIONAL · MÉTODO 3 FASES",
+      subtitle:
+        "Como parar de pensar em quem viciou seu cérebro — e retomar o controle de verdade",
+      description:
+        "Guia editorial em 3 fases de neurociência e psicologia para superar a abstinência emocional — com página de vendas, checklist diário e guia SOS em PDF.",
+      year: "2026",
+      format: "HTML → PDF · 3 Fases · +2 Bônus",
+      coverSrc: "/ebooks/soltar-nao-e-fraqueza/capa-abstinencia-emocional.jpg",
+      portraitSrc: "/ebooks/soltar-nao-e-fraqueza/capa-retrato-limpo.jpg",
+      tags: ["Psicologia", "Neurociência", "HTML → PDF", "Editorial"],
+      components: [
+        {
+          tag: "E-BOOK PRINCIPAL",
+          title: "Método 3 Fases (PDF)",
+          detail:
+            "Explicação neurobiológica do apego, protocolo de desmame dopaminérgico e reconstrução emocional passo a passo.",
+        },
+        {
+          tag: "BÔNUS 01 · PDF",
+          title: "Checklist Diário",
+          detail:
+            "Folha de acompanhamento diário para mapear gatilhos, registrar vitórias silenciosas e quebrar o ciclo de checagem.",
+        },
+        {
+          tag: "BÔNUS 02 · PDF",
+          title: "Guia SOS de Crise",
+          detail:
+            "Protocolo rápido de bolso para os momentos de recaída aguda e impulso de mandar mensagem de madrugada.",
+        },
+        {
+          tag: "EXPERIÊNCIA WEB",
+          title: "Página de Vendas Editorial",
+          detail:
+            "Landing page autoral desenhada na mesma paleta ameixa, dourado e lilás com tipografia editorial.",
+        },
+      ],
+      previewSlides: [
+        {
+          label: "PÁGINA 01 · ABERTURA",
+          heading: "Você não está fraca. Você está em abstinência.",
+          body: "Quando um vínculo intenso se rompe, o cérebro não reage apenas com tristeza — ele dispara os mesmos circuitos de recompensa e urgência associados à abstinência química. Entender isso tira o peso da culpa e devolve clareza para agir.",
+          quote:
+            "“Parar de olhar para trás não apaga o que você sentiu — apenas devolve o volante da sua mente para você.”",
+        },
+        {
+          label: "PÁGINA 02 · FASE 01",
+          heading: "Descompressão & Corte de Gatilhos",
+          body: "Antes de tentar esquecer, é preciso interromper as micro-doses diárias que reativam o circuito: checar redes, reler conversas antigas e alimentar cenários hipotéticos. A Fase 1 organiza um protocolo limpo para baixar o ruído mental.",
+          quote:
+            "Checklist prático + mapa de gatilhos incluídos no material completo.",
+        },
+        {
+          label: "PÁGINA 03 · FASES 02 & 03",
+          heading: "Reprogramação & Retomada de Controle",
+          body: "Com a urgência sob controle, a Fase 2 substitui o vazio por novas âncoras de dopamina saudável e a Fase 3 consolida limites claros para não repetir o mesmo padrão afetivo no futuro.",
+          quote:
+            "Amostra de preview editorial — o conteúdo completo e os 2 bônus em PDF acompanham a edição integral.",
+        },
+      ],
+    },
+  ] as EbookItem[],
 
   /**
    * Notas personalizadas por nome exato de repositório público do GitHub (opcional).

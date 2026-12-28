@@ -46,7 +46,7 @@ export function ProjectStoryModal({
         onClick={(e) => e.stopPropagation()}
       >
         {/* Cabeçalho fixo */}
-        <div className="flex shrink-0 items-start justify-between gap-3 pb-3 border-b border-[var(--border-subtle)]">
+        <div className="flex shrink-0 items-start justify-between gap-3 pb-2">
           <div className="flex items-center gap-3">
             {project.showcase.iconSrc ? (
               // eslint-disable-next-line @next/next/no-img-element
@@ -56,7 +56,7 @@ export function ProjectStoryModal({
                 className="h-11 w-11 shrink-0 rounded-xl object-cover shadow"
               />
             ) : (
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-gradient-to-br from-zinc-700 to-zinc-950 text-xs font-bold text-white">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-zinc-700 to-zinc-950 text-xs font-bold text-white shadow">
                 {project.kind === "technical"
                   ? "⌘"
                   : project.name.slice(0, 2).toUpperCase()}
@@ -65,7 +65,7 @@ export function ProjectStoryModal({
 
             <div>
               <div className="flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--pill-bg)] px-2.5 py-0.5 text-[10.5px] font-semibold text-[var(--fg-soft)]">
+                <span className="hub-pill inline-flex items-center gap-1.5 px-2.5 py-0.5 text-[10.5px] font-semibold text-[var(--fg-soft)]">
                   <span
                     className="h-1.5 w-1.5 rounded-full"
                     style={{ backgroundColor: meta.color }}
@@ -86,16 +86,16 @@ export function ProjectStoryModal({
             type="button"
             onClick={onClose}
             aria-label="Fechar história"
-            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[var(--border-subtle)] text-sm text-[var(--fg)] hover:border-[var(--border-strong)] cursor-pointer"
+            className="hub-pill flex h-8 w-8 shrink-0 items-center justify-center text-sm text-[var(--fg)] transition hover:bg-[var(--surface-hover)] cursor-pointer"
           >
             ×
           </button>
         </div>
 
         {/* Corpo com rolagem suave */}
-        <div className="mt-3.5 min-h-0 flex-1 space-y-3 overflow-y-auto pr-1">
+        <div className="mt-3 min-h-0 flex-1 space-y-3 overflow-y-auto pr-1">
           {/* 01 · Por que criei */}
-          <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--pill-bg)] p-4">
+          <div className="rounded-2xl bg-[var(--pill-bg)] p-4 shadow-[var(--inset-shine)]">
             <p className="font-tech m-0 text-[10px] font-semibold uppercase tracking-wider text-[var(--muted)]">
               01 · Por que eu criei
             </p>
@@ -106,7 +106,7 @@ export function ProjectStoryModal({
 
           {/* 02 · O que foi construído (quando preenchido) */}
           {builtHighlights && builtHighlights.length > 0 && (
-            <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--pill-bg)] p-4">
+            <div className="rounded-2xl bg-[var(--pill-bg)] p-4 shadow-[var(--inset-shine)]">
               <p className="font-tech m-0 text-[10px] font-semibold uppercase tracking-wider text-[var(--muted)]">
                 02 · O que foi construído
               </p>
@@ -123,7 +123,7 @@ export function ProjectStoryModal({
 
           {/* 03 · Por que parei / Limitações reais (ou Momento atual) */}
           {whyStopped || (stoppedPoints && stoppedPoints.length > 0) ? (
-            <div className="rounded-2xl border border-amber-400/25 bg-amber-400/[0.06] p-4">
+            <div className="rounded-2xl bg-amber-400/[0.08] p-4 shadow-[var(--inset-shine)]">
               <p className="font-tech m-0 text-[10px] font-semibold uppercase tracking-wider text-amber-300/95">
                 {builtHighlights ? "03" : "02"} · {stoppedTitle}
               </p>
@@ -137,7 +137,7 @@ export function ProjectStoryModal({
                   {stoppedPoints.map((pt, idx) => (
                     <li
                       key={idx}
-                      className="rounded-xl border border-amber-300/15 bg-black/25 px-3 py-2"
+                      className="rounded-xl bg-black/25 px-3 py-2"
                     >
                       <strong className="font-semibold text-[var(--fg)]">
                         {pt.title}:
@@ -149,7 +149,7 @@ export function ProjectStoryModal({
               )}
             </div>
           ) : (
-            <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--pill-bg)] p-4">
+            <div className="rounded-2xl bg-[var(--pill-bg)] p-4 shadow-[var(--inset-shine)]">
               <p className="font-tech m-0 text-[10px] font-semibold uppercase tracking-wider text-[var(--muted)]">
                 {builtHighlights ? "03" : "02"} · Momento atual
               </p>
@@ -164,7 +164,7 @@ export function ProjectStoryModal({
             {project.stackTags.map((tag) => (
               <span
                 key={tag}
-                className="font-tech rounded-full border border-[var(--border-subtle)] bg-[var(--pill-bg)] px-2.5 py-0.5 text-[10.5px] text-[var(--fg-soft)]"
+                className="hub-pill font-tech px-2.5 py-0.5 text-[10.5px] text-[var(--fg-soft)]"
               >
                 {tag}
               </span>
@@ -173,11 +173,21 @@ export function ProjectStoryModal({
         </div>
 
         {/* Rodapé fixo */}
-        <div className="mt-4 flex shrink-0 items-center justify-between gap-2 border-t border-[var(--border-subtle)] pt-3">
+        <div className="mt-4 flex shrink-0 items-center justify-between gap-2 pt-2">
           <span className="font-tech text-[11px] text-[var(--muted)]">
             Diário do projeto · {project.language}
           </span>
           <div className="flex items-center gap-2">
+            {project.showcase.liveUrl && (
+              <a
+                href={project.showcase.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hub-pill px-3.5 py-1.5 text-xs font-semibold text-[var(--fg)] no-underline transition hover:bg-[var(--surface-hover)]"
+              >
+                Abrir site original ↗
+              </a>
+            )}
             {onOpenPreview && project.showcase.previewHtmlSrc && (
               <button
                 type="button"
@@ -193,7 +203,7 @@ export function ProjectStoryModal({
             <button
               type="button"
               onClick={onClose}
-              className="rounded-full border border-[var(--border-subtle)] px-4 py-1.5 text-xs font-semibold text-[var(--fg)] hover:border-[var(--border-strong)] cursor-pointer"
+              className="hub-pill px-4 py-1.5 text-xs font-semibold text-[var(--fg)] transition hover:bg-[var(--surface-hover)] cursor-pointer"
             >
               Fechar
             </button>
