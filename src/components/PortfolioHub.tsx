@@ -422,58 +422,86 @@ export function PortfolioHub() {
         </defs>
       </svg>
 
-      {/* 1. SIDEBAR ESQUERDA (Compacta no topo em mobile, rail vertical no desktop) */}
+      {/* 1. SIDEBAR ESQUERDA (Mobile: logo sem nome à esquerda + 3 botões SVG juntos à direita; Desktop: rail vertical) */}
       <aside className="hub-rail flex shrink-0 flex-row items-center justify-between !rounded-[20px] px-2.5 py-1.5 lg:!rounded-[28px] lg:w-[66px] lg:flex-col lg:px-0 lg:py-4">
-        <div className="flex items-center gap-2 lg:flex-col">
+        <button
+          type="button"
+          onClick={() => {
+            setActivePage("home");
+            setCategory("all");
+            setSearch("");
+            setTilePage(0);
+          }}
+          title="Arquivo — Início"
+          aria-label="Início — Arquivo"
+          className="flex h-8 w-8 items-center justify-center rounded-xl text-[var(--fg)] transition hover:scale-105 hover:bg-white/10 cursor-pointer lg:h-10 lg:w-10 lg:rounded-2xl"
+        >
+          <BrandLogo className="h-6 w-6 lg:h-7 lg:w-7" />
+        </button>
+
+        <nav className="flex flex-row items-center gap-1.5 lg:flex-col lg:gap-3">
+          {/* Botão 1: Início / Apps */}
           <button
             type="button"
+            title="Início · Apps & Projetos"
+            aria-label="Início · Apps & Projetos"
             onClick={() => {
               setActivePage("home");
-              setCategory("all");
-              setSearch("");
               setTilePage(0);
             }}
-            title="Arquivo — Brendo"
-            aria-label="Início — Arquivo Brendo"
-            className="flex h-8 w-8 items-center justify-center rounded-xl text-[var(--fg)] transition hover:scale-105 hover:bg-white/10 cursor-pointer lg:h-10 lg:w-10 lg:rounded-2xl"
+            className={`flex h-8 w-8 items-center justify-center rounded-xl transition cursor-pointer lg:h-10 lg:w-10 lg:rounded-2xl ${
+              activePage === "home" || activePage === "architecture"
+                ? "hub-accent-btn shadow-[0_6px_18px_rgba(0,0,0,0.28)]"
+                : "text-[var(--muted)] hover:bg-white/10 hover:text-[var(--fg)]"
+            }`}
           >
-            <BrandLogo className="h-6 w-6 lg:h-7 lg:w-7" />
+            <svg
+              viewBox="0 0 24 24"
+              className="h-[17px] w-[17px] lg:h-[19px] lg:w-[19px]"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.9"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M3 10.5 12 3l9 7.5" />
+              <path d="M5.5 9.5V20a1 1 0 0 0 1 1h4v-5.5a1.5 1.5 0 0 1 3 0V21h4a1 1 0 0 0 1-1V9.5" />
+            </svg>
           </button>
-          <span className="text-xs font-extrabold uppercase tracking-wide text-[var(--fg)] lg:hidden">
-            {siteConfig.ownerName}
-          </span>
-        </div>
 
-        <nav className="flex flex-row items-center gap-1 lg:flex-col lg:gap-3">
-          {(
-            [
-              { id: "home", icon: "⌂", label: "Apps & Projetos" },
-              { id: "ebooks", icon: "▤", label: "E-books & Publicações" },
-            ] as const
-          ).map((item) => {
-            const active =
-              activePage === item.id ||
-              (item.id === "home" && activePage === "architecture");
-            return (
-              <button
-                key={item.id}
-                type="button"
-                title={item.label}
-                onClick={() => {
-                  setActivePage(item.id);
-                  setTilePage(0);
-                }}
-                className={`flex h-8 w-8 items-center justify-center rounded-xl text-sm transition cursor-pointer lg:h-10 lg:w-10 lg:rounded-2xl lg:text-base ${
-                  active
-                    ? "hub-accent-btn shadow-[0_6px_18px_rgba(0,0,0,0.28)]"
-                    : "text-[var(--muted)] hover:bg-white/10 hover:text-[var(--fg)]"
-                }`}
-              >
-                {item.icon}
-              </button>
-            );
-          })}
+          {/* Botão 2: E-books */}
+          <button
+            type="button"
+            title="E-books & Publicações"
+            aria-label="E-books & Publicações"
+            onClick={() => {
+              setActivePage("ebooks");
+              setTilePage(0);
+            }}
+            className={`flex h-8 w-8 items-center justify-center rounded-xl transition cursor-pointer lg:h-10 lg:w-10 lg:rounded-2xl ${
+              activePage === "ebooks"
+                ? "hub-accent-btn shadow-[0_6px_18px_rgba(0,0,0,0.28)]"
+                : "text-[var(--muted)] hover:bg-white/10 hover:text-[var(--fg)]"
+            }`}
+          >
+            <svg
+              viewBox="0 0 24 24"
+              className="h-[17px] w-[17px] lg:h-[19px] lg:w-[19px]"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.9"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M12 6.5C10.2 5.2 7.5 4.8 4 5.2a1 1 0 0 0-.9 1v12.2a1 1 0 0 0 1.1 1c3.2-.3 5.8.2 7.8 1.6" />
+              <path d="M12 6.5c1.8-1.3 4.5-1.7 8-1.3a1 1 0 0 1 .9 1v12.2a1 1 0 0 1-1.1 1c-3.2-.3-5.8.2-7.8 1.6" />
+              <path d="M12 6.5V21" />
+            </svg>
+          </button>
 
+          {/* Botão 3: Temas & Backgrounds */}
           <button
             type="button"
             title={`Tema: ${activeThemeMeta.label} (clique para trocar)`}
@@ -487,11 +515,11 @@ export function PortfolioHub() {
               <img
                 src={activeThemeMeta.thumb}
                 alt={activeThemeMeta.label}
-                className="h-5 w-5 rounded-full object-cover shadow"
+                className="h-5 w-5 rounded-full object-cover shadow ring-1 ring-white/25"
               />
             ) : (
               <span
-                className="h-5 w-5 rounded-full shadow"
+                className="h-5 w-5 rounded-full shadow ring-1 ring-white/25"
                 style={{ background: activeThemeMeta.swatch }}
               />
             )}
@@ -501,26 +529,32 @@ export function PortfolioHub() {
         <div className="hidden h-10 w-10 lg:block" aria-hidden="true" />
       </aside>
 
-      {/* Menu de Temas & Backgrounds fora da .hub-rail (evita containment de backdrop-filter no mobile) */}
+      {/* Menu lateral preto puro no celular (combina com a borda do aparelho) / popover no desktop */}
       {showThemeMenu && (
         <>
           <div
-            className="fixed inset-0 z-[90] bg-black/45 backdrop-blur-[2px] lg:bg-transparent lg:backdrop-blur-none"
+            className="fixed inset-0 z-[90] bg-black/60 backdrop-blur-[2px] lg:bg-transparent lg:backdrop-blur-none"
             onClick={() => setShowThemeMenu(false)}
           />
           <div
-            className="hub-card fixed inset-x-3 top-16 z-[100] mx-auto w-auto max-w-[320px] p-3 lg:inset-x-auto lg:left-[88px] lg:top-1/2 lg:mx-0 lg:w-64 lg:-translate-y-1/2 lg:p-2.5"
-            style={{ background: "var(--panel-solid)" }}
+            className="fixed inset-y-0 right-0 z-[100] flex w-[276px] max-w-[82vw] flex-col gap-3 overflow-y-auto bg-[#050507] px-4 pb-6 pt-5 text-white shadow-[-18px_0_48px_rgba(0,0,0,0.85)] lg:hub-card lg:inset-y-auto lg:right-auto lg:left-[88px] lg:top-1/2 lg:w-64 lg:-translate-y-1/2 lg:gap-1.5 lg:overflow-visible lg:rounded-[26px] lg:bg-[var(--panel-solid)] lg:p-2.5 lg:text-[var(--fg)]"
           >
-            <div className="flex items-center justify-between px-1 pb-2 pt-0.5">
-              <p className="font-tech m-0 text-[10px] uppercase tracking-wider text-[var(--muted)]">
-                Temas &amp; Backgrounds
-              </p>
+            <div className="flex items-center justify-between border-b border-white/10 pb-3 lg:border-0 lg:px-1 lg:pb-1.5 lg:pt-0.5">
+              <div>
+                <p className="font-tech m-0 text-[10px] uppercase tracking-widest text-zinc-400 lg:text-[var(--muted)]">
+                  Temas &amp; Backgrounds
+                </p>
+                <p className="mt-0.5 m-0 text-xs font-semibold text-white lg:hidden">
+                  {themeMode === "auto"
+                    ? `Automático · ${activeThemeMeta.label}`
+                    : activeThemeMeta.label}
+                </p>
+              </div>
               <button
                 type="button"
                 onClick={() => setShowThemeMenu(false)}
-                aria-label="Fechar menu de temas"
-                className="flex h-6 w-6 items-center justify-center rounded-full bg-white/10 text-xs text-[var(--fg)] lg:hidden"
+                aria-label="Fechar menu lateral"
+                className="flex h-8 w-8 items-center justify-center rounded-full bg-white/10 text-sm text-white transition hover:bg-white/20 lg:hidden cursor-pointer"
               >
                 ×
               </button>
@@ -530,26 +564,26 @@ export function PortfolioHub() {
             <button
               type="button"
               onClick={() => selectTheme("auto")}
-              className={`mb-2 flex w-full items-center justify-between rounded-2xl px-2.5 py-2 text-left transition cursor-pointer ${
+              className={`flex w-full items-center justify-between rounded-2xl px-3 py-2.5 text-left transition cursor-pointer lg:px-2.5 lg:py-2 ${
                 themeMode === "auto"
-                  ? "bg-[var(--surface-hover)] shadow-[var(--inset-shine)]"
-                  : "bg-[var(--pill-bg)] opacity-80 hover:opacity-100"
+                  ? "bg-white/15 ring-1 ring-white/20 lg:bg-[var(--surface-hover)] lg:ring-0 lg:shadow-[var(--inset-shine)]"
+                  : "bg-white/[0.06] opacity-85 hover:opacity-100 lg:bg-[var(--pill-bg)]"
               }`}
             >
               <div className="min-w-0">
-                <span className="block truncate text-[11px] font-bold text-[var(--fg)]">
+                <span className="block truncate text-xs font-bold text-white lg:text-[11px] lg:text-[var(--fg)]">
                   Automático (Horário)
                 </span>
-                <span className="font-tech block truncate text-[9.5px] text-[var(--muted)]">
+                <span className="font-tech block truncate text-[10px] text-zinc-400 lg:text-[9.5px] lg:text-[var(--muted)]">
                   Agora: {activeThemeMeta.label}
                 </span>
               </div>
               {themeMode === "auto" && (
-                <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400" />
+                <span className="h-2 w-2 shrink-0 rounded-full bg-emerald-400 lg:h-1.5 lg:w-1.5" />
               )}
             </button>
 
-            <div className="grid grid-cols-2 gap-1.5">
+            <div className="grid grid-cols-2 gap-2 lg:gap-1.5">
               {THEME_OPTIONS.map((opt) => {
                 const isCur = themeMode === opt.id;
                 return (
@@ -557,10 +591,10 @@ export function PortfolioHub() {
                     key={opt.id}
                     type="button"
                     onClick={() => selectTheme(opt.id)}
-                    className={`flex flex-col items-start gap-1 rounded-2xl p-1.5 text-left transition cursor-pointer ${
+                    className={`flex flex-col items-start gap-1.5 rounded-2xl p-1.5 text-left transition cursor-pointer lg:gap-1 ${
                       isCur
-                        ? "bg-[var(--surface-hover)] shadow-[var(--inset-shine)]"
-                        : "bg-[var(--pill-bg)] opacity-80 hover:opacity-100"
+                        ? "bg-white/15 ring-1 ring-white/25 lg:bg-[var(--surface-hover)] lg:ring-0 lg:shadow-[var(--inset-shine)]"
+                        : "bg-white/[0.06] opacity-85 hover:opacity-100 lg:bg-[var(--pill-bg)]"
                     }`}
                   >
                     {opt.thumb ? (
@@ -568,16 +602,16 @@ export function PortfolioHub() {
                       <img
                         src={opt.thumb}
                         alt={opt.label}
-                        className="h-9 w-full rounded-xl object-cover"
+                        className="h-11 w-full rounded-xl object-cover lg:h-9"
                       />
                     ) : (
                       <div
-                        className="h-9 w-full rounded-xl"
+                        className="h-11 w-full rounded-xl ring-1 ring-white/10 lg:h-9 lg:ring-0"
                         style={{ background: opt.swatch }}
                       />
                     )}
                     <div className="flex w-full items-center justify-between px-1">
-                      <span className="truncate text-[10.5px] font-bold text-[var(--fg)]">
+                      <span className="truncate text-[11px] font-bold text-white lg:text-[10.5px] lg:text-[var(--fg)]">
                         {opt.label}
                       </span>
                       {isCur && (
