@@ -82,6 +82,8 @@ export interface ShowcaseProject {
   language: string;
   /** Deixe vazio para não expor nenhum link externo */
   liveUrl?: string;
+  /** Arquivo local pronto para download direto (ex: /downloads/watermark-gerador-v2.zip) */
+  downloadUrl?: string;
   /** Preencha apenas para repositórios públicos que você queira expor */
   publicRepoUrl?: string;
   why: string;
@@ -378,6 +380,40 @@ export const siteConfig = {
       challenge:
         "Integrar múltiplos módulos (ponto, tarefas, treinos, notas e IA) mantendo o PWA ultra-rápido no iPhone e desktop com Neon PostgreSQL.",
       nextStep: "Evoluir planos semanais adaptativos de rotina com IA.",
+    },
+    {
+      id: "watermark",
+      name: "Watermark",
+      kind: "app",
+      isPrivate: true,
+      badge: "Desktop · v2",
+      platforms: ["Windows", "Python"],
+      stackTags: ["Python", "Tkinter", "Pillow", "Desktop"],
+      description:
+        "Utilitário desktop em Python (Tkinter + Pillow) para aplicar marca d'água em lote (até 5 fotos) com prévia ao vivo de opacidade, ângulo, espaçamento e tamanho do logo.",
+      pillText: "Testar preview",
+      chips: ["💧", "🐍", "↓ ZIP"],
+      gradient: "linear-gradient(128deg, #0c1626 0%, #09101c 56%, #060911 100%)",
+      accentGlow: "rgba(0, 132, 255, 0.24)",
+      iconSrc: "/projects/watermark/icon-192.webp",
+      previewHtmlSrc: "/previews/watermark.html",
+      downloadUrl: "/downloads/watermark-gerador-v2.zip",
+      status: "finalizado",
+      statusLabel: "Finalizado · Download",
+      startedAt: "10/01/2025",
+      language: "Python",
+      why: "Aplicar marca d'água diagonal em lote com controle preciso de opacidade, rotação, espaçamento e prévia instantânea antes de salvar as fotos.",
+      whyCreated:
+        "Criei primeiro uma versão simples em 07/01/2025 (apply watermark) que processava apenas 1 foto por vez sem prévia. Três dias depois (10/01/2025), evoluí para esta versão v2 completa (app.py) com processamento em lote de até 5 imagens, prévia ao vivo no canvas, escolha da pasta de destino e ícone próprio (BS).",
+      builtHighlights: [
+        "Processamento em lote de até 5 fotos simultâneas (PNG, JPG e JPEG) com sufixo automático -w.",
+        "Prévia em tempo real no Tkinter Canvas atualizando instantaneamente ao mexer em opacidade, ângulo, espaçamento e largura do logo.",
+        "Seletor de pasta de saída e conversão automática RGBA → RGB ao salvar JPEG.",
+        "Disponível para download direto (.zip) com app.py, ico.ico, requirements.txt e guia de execução.",
+      ],
+      challenge:
+        "Manter a transparência alfa do logo preservada durante o redimensionamento, ajuste de opacidade e rotação diagonal repetida sobre imagens de diferentes proporções.",
+      nextStep: "Versão v2 finalizada e disponibilizada para download direto no arquivo.",
     },
     {
       id: "animeverse",

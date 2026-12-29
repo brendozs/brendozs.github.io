@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gerador de Marca D'água — Preview Interativa</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      background: radial-gradient(circle at 20% 10%, #102542 0%, #090d16 55%, #05070c 100%);
+      color: #f1f5f9;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .win {
+      width: 100%;
+      max-width: 820px;
+      background: #141923;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65);
+      overflow: hidden;
+    }
+    .titlebar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      background: #0d111a;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .titlebar-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .titlebar-left img {
+      width: 18px;
+      height: 18px;
+      border-radius: 4px;
+    }
+    .dl-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #0084ff;
+      color: #fff;
+      text-decoration: none;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      transition: filter 0.15s ease;
+    }
+    .dl-btn:hover { filter: brightness(1.1); }
+    .body {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      padding: 18px;
+      align-items: start;
+    }
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .row-upload {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .status-pill {
+      flex: 1;
+      background: #1e293b;
+      color: #cbd5e1;
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .status-pill.ok {
+      background: rgba(16, 185, 129, 0.16);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+    .btn {
+      background: #232d3f;
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn:hover { background: #2d3950; }
+    .hint {
+      margin: -6px 0 2px;
+      font-size: 11px;
+      color: #f87171;
+    }
+    .field {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+    .field input[type="range"] {
+      width: 155px;
+      accent-color: #0084ff;
+    }
+    .field input[type="number"] {
+      width: 96px;
+      background: #0d111a;
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 8px;
+      padding: 6px 8px;
+      font-size: 12px;
+      font-family: ui-monospace, monospace;
+    }
+    .actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 4px;
+    }
+    .btn-green {
+      flex: 1;
+      background: #16a34a;
+      color: #fff;
+      border: 0;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-green:hover { background: #15803d; }
+    .preview-pane {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .canvas-box {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      max-width: 360px;
+      background: #0d111a;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    canvas {
+      max-width: 100%;
+      max-height: 100%;
+      display: block;
+    }
+    .caption {
+      font-size: 11px;
+      color: #94a3b8;
+      text-align: center;
+    }
+    @media (max-width: 700px) {
+      body { padding: 10px; align-items: flex-start; }
+      .body { grid-template-columns: 1fr; padding: 14px; }
+      .preview-pane { order: -1; }
+      .canvas-box { max-width: 100%; aspect-ratio: 4 / 3; }
+    }
+  </style>
+</head>
+<body>
+  <div class="win">
+    <div class="titlebar">
+      <div class="titlebar-left">
+        <img src="/projects/watermark/icon-192.webp" alt="BS" />
+        <span>Gerador de Marca D&apos;água · Python (Tkinter + Pillow)</span>
+      </div>
+      <a class="dl-btn" href="/downloads/watermark-gerador-v2.zip" download>
+        ↓ Baixar (.zip)
+      </a>
+    </div>
+
+    <div class="body">
+      <div class="controls">
+        <div class="row-upload">
+          <div id="photoStatus" class="status-pill ok">Foto de exemplo ativa</div>
+          <label class="btn">
+            Selecionar Foto
+            <input id="photoInput" type="file" accept="image/png,image/jpeg" hidden />
+          </label>
+        </div>
+        <p class="hint">No app desktop (app.py), você seleciona até 5 fotos por lote.</p>
+
+        <div class="row-upload">
+          <div id="logoStatus" class="status-pill ok">Logo BS ativo</div>
+          <label class="btn">
+            Selecionar Logo
+            <input id="logoInput" type="file" accept="image/png" hidden />
+          </label>
+        </div>
+
+        <label class="field">
+          <span>Opacidade (<b id="opVal">0.35</b>):</span>
+          <input id="opacity" type="range" min="0.1" max="1" step="0.05" value="0.35" />
+        </label>
+
+        <label class="field">
+          <span>Ângulo de Inclinação (°):</span>
+          <input id="angle" type="number" value="45" min="-180" max="180" />
+        </label>
+
+        <label class="field">
+          <span>Espaçamento (px):</span>
+          <input id="spacing" type="number" value="55" min="10" max="300" />
+        </label>
+
+        <label class="field">
+          <span>Largura do Logo (px):</span>
+          <input id="logoWidth" type="number" value="76" min="24" max="240" />
+        </label>
+
+        <div class="actions">
+          <button id="exportBtn" type="button" class="btn-green">Gerar PNG de Teste</button>
+        </div>
+      </div>
+
+      <div class="preview-pane">
+        <div class="canvas-box">
+          <canvas id="previewCanvas" width="480" height="360"></canvas>
+        </div>
+        <div class="caption">Prévia ao vivo — ajuste os controles acima em tempo real</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const canvas = document.getElementById('previewCanvas');
+    const ctx = canvas.getContext('2d');
+    const opEl = document.getElementById('opacity');
+    const opVal = document.getElementById('opVal');
+    const angEl = document.getElementById('angle');
+    const spEl = document.getElementById('spacing');
+    const lwEl = document.getElementById('logoWidth');
+    const photoStatus = document.getElementById('photoStatus');
+    const logoStatus = document.getElementById('logoStatus');
+
+    let userPhoto = null;
+    let userLogo = new Image();
+    userLogo.crossOrigin = 'anonymous';
+    userLogo.src = '/projects/watermark/icon-192.webp';
+    userLogo.onload = render;
+
+    function drawSamplePhoto(c, w, h) {
+      const g = c.createLinearGradient(0, 0, w, h);
+      g.addColorStop(0, '#1e3a5f');
+      g.addColorStop(0.55, '#2563eb');
+      g.addColorStop(1, '#0f172a');
+      c.fillStyle = g;
+      c.fillRect(0, 0, w, h);
+
+      c.fillStyle = 'rgba(255,255,255,0.12)';
+      c.beginPath();
+      c.arc(w * 0.78, h * 0.28, 72, 0, Math.PI * 2);
+      c.fill();
+
+      c.fillStyle = 'rgba(15,23,42,0.55)';
+      c.beginPath();
+      c.moveTo(0, h);
+      c.lineTo(w * 0.34, h * 0.56);
+      c.lineTo(w * 0.65, h * 0.76);
+      c.lineTo(w * 0.88, h * 0.48);
+      c.lineTo(w, h * 0.66);
+      c.lineTo(w, h);
+      c.closePath();
+      c.fill();
+    }
+
+    function render() {
+      const w = userPhoto ? userPhoto.width : 480;
+      const h = userPhoto ? userPhoto.height : 360;
+      const scale = Math.min(1, 640 / Math.max(w, h));
+      canvas.width = Math.round(w * scale);
+      canvas.height = Math.round(h * scale);
+
+      if (userPhoto) {
+        ctx.drawImage(userPhoto, 0, 0, canvas.width, canvas.height);
+      } else {
+        drawSamplePhoto(ctx, canvas.width, canvas.height);
+      }
+
+      const opacity = parseFloat(opEl.value) || 0.35;
+      opVal.textContent = opacity.toFixed(2);
+      const angleRad = ((parseFloat(angEl.value) || 0) * Math.PI) / 180;
+      const spacing = Math.max(10, parseInt(spEl.value, 10) || 50);
+      const lw = Math.max(20, parseInt(lwEl.value, 10) || 76);
+
+      if (userLogo && userLogo.complete && userLogo.naturalWidth > 0) {
+        const lh = Math.round(userLogo.naturalHeight * (lw / userLogo.naturalWidth));
+        ctx.save();
+        ctx.globalAlpha = opacity;
+        for (let y = -lh; y < canvas.height + lh; y += lh + spacing) {
+          for (let x = -lw; x < canvas.width + lw; x += lw + spacing) {
+            ctx.save();
+            ctx.translate(x + lw / 2, y + lh / 2);
+            ctx.rotate(-angleRad);
+            ctx.drawImage(userLogo, -lw / 2, -lh / 2, lw, lh);
+            ctx.restore();
+          }
+        }
+        ctx.restore();
+      }
+    }
+
+    document.getElementById('photoInput').addEventListener('change', (e) => {
+      const f = e.target.files[0];
+      if (!f) return;
+      const img = new Image();
+      img.onload = () => {
+        userPhoto = img;
+        photoStatus.textContent = f.name;
+        render();
+      };
+      img.src = URL.createObjectURL(f);
+    });
+
+    document.getElementById('logoInput').addEventListener('change', (e) => {
+      const f = e.target.files[0];
+      if (!f) return;
+      const img = new Image();
+      img.onload = () => {
+        userLogo = img;
+        logoStatus.textContent = f.name;
+        render();
+      };
+      img.src = URL.createObjectURL(f);
+    });
+
+    [opEl, angEl, spEl, lwEl].forEach((el) => el.addEventListener('input', render));
+
+    document.getElementById('exportBtn').addEventListener('click', () => {
+      const a = document.createElement('a');
+      a.download = 'imagem-w.png';
+      a.href = canvas.toDataURL('image/png');
+      a.click();
+    });
+
+    render();
+  </script>
+</body>
+</html>

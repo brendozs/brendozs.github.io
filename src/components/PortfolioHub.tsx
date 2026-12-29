@@ -17,6 +17,7 @@ import { DeLimaCard } from "./DeLimaCard";
 import { ClipStickCard } from "./ClipStickCard";
 import { ClubPenguinCard } from "./ClubPenguinCard";
 import { AnimeVerseCard } from "./AnimeVerseCard";
+import { WatermarkCard } from "./WatermarkCard";
 import { BrandLogo } from "./BrandLogo";
 import { ProjectPreviewModal } from "./ProjectPreviewModal";
 import { ProjectStoryModal } from "./ProjectStoryModal";
@@ -119,6 +120,12 @@ const PROJECT_FOCUS_THEME: Record<
     accentFg: "#ffffff",
     glow: "radial-gradient(60% 140% at 8% 50%, rgba(30, 136, 255, 0.28) 0%, rgba(250, 204, 21, 0.1) 50%, transparent 78%)",
     pillBg: "rgba(30, 136, 255, 0.18)",
+  },
+  watermark: {
+    accent: "linear-gradient(135deg, #0084ff 0%, #38bdf8 100%)",
+    accentFg: "#ffffff",
+    glow: "radial-gradient(60% 140% at 8% 50%, rgba(0, 132, 255, 0.28) 0%, transparent 75%)",
+    pillBg: "rgba(0, 132, 255, 0.18)",
   },
   spc: {
     accent: "linear-gradient(135deg, #ffffff 0%, #d4d4dc 100%)",
@@ -1017,6 +1024,17 @@ export function PortfolioHub() {
                 activeId={activeProject.id}
                 onSelect={(id) => setActiveId(id)}
               />
+            ) : activeProject?.id === "watermark" ? (
+              <WatermarkCard
+                onOpenPreview={() => setPreviewProject(activeProject)}
+                onOpenStory={() => setStoryProject(activeProject)}
+                navItems={allProjects.map((p) => ({
+                  id: p.id,
+                  name: p.name,
+                }))}
+                activeId={activeProject.id}
+                onSelect={(id) => setActiveId(id)}
+              />
             ) : activeProject?.kind === "technical" ? (
               /* MÓDULO TÉCNICO MONOCROMÁTICO PLATINUM (SPC SCRAPER) */
               <div className="zl-stage-wrap">
@@ -1373,6 +1391,15 @@ export function PortfolioHub() {
                     </div>
 
                     <div className="relative z-10 flex shrink-0 items-center gap-1.5">
+                      {activeProject.showcase.downloadUrl && (
+                        <a
+                          href={activeProject.showcase.downloadUrl}
+                          download
+                          className="hub-pill px-2.5 py-1.5 text-[11px] font-semibold text-[var(--fg)] no-underline transition hover:bg-[var(--surface-hover)] cursor-pointer"
+                        >
+                          Baixar ↓
+                        </a>
+                      )}
                       {(activeProject.id === "spc" ||
                         activeProject.id === "delima-analytics") && (
                         <button
