@@ -7,13 +7,21 @@ interface NightlineGamePageProps {
 export function NightlineGamePage({ onBack }: NightlineGamePageProps) {
   return (
     <>
-      {/* ═══ MOBILE (< lg): TELA CHEIA 100% IMERSIVA ═══ */}
-      <div className="fixed inset-0 z-[120] flex flex-col bg-[#07040f] lg:hidden">
+      {/* ═══ MOBILE (< lg): TELA CHEIA 100% IMERSIVA (sem menu copiar ao segurar) ═══ */}
+      <div
+        onContextMenu={(e) => e.preventDefault()}
+        className="fixed inset-0 z-[120] flex select-none touch-none flex-col bg-[#07040f] lg:hidden"
+        style={{ WebkitTouchCallout: "none", WebkitUserSelect: "none" }}
+      >
         <button
           type="button"
           onClick={onBack}
           aria-label="Voltar ao portfólio"
-          className="fixed left-2.5 top-2.5 z-[130] inline-flex items-center gap-1 rounded-full bg-black/55 px-3 py-1.5 text-[11px] font-bold text-white/90 backdrop-blur-md ring-1 ring-white/20 transition active:scale-95 cursor-pointer"
+          style={{
+            top: "calc(10px + env(safe-area-inset-top, 0px))",
+            left: "calc(10px + env(safe-area-inset-left, 0px))",
+          }}
+          className="fixed z-[130] inline-flex select-none items-center gap-1 rounded-full bg-black/55 px-3 py-1.5 text-[11px] font-bold text-white/90 backdrop-blur-md ring-1 ring-white/20 transition active:scale-95 cursor-pointer"
         >
           ← Sair
         </button>

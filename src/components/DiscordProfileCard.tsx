@@ -65,12 +65,13 @@ export function DiscordProfileCard({
         aria-label="Perfil Discord"
         className="mobile-discord-top relative -mx-3 -mt-3 flex flex-col overflow-hidden text-[var(--fg)] lg:hidden"
       >
-        {/* Banner compacto vindo direto do topo da tela (y=0, sem margens, sem bordas laterais) */}
+        {/* Banner compacto vindo direto do topo da tela (edge-to-edge atrás da status bar no PWA) */}
         <div
-          className="relative h-[126px] w-full shrink-0 overflow-hidden bg-cover bg-center"
+          className="relative min-h-[126px] w-full shrink-0 overflow-hidden bg-cover bg-center"
           style={{
             backgroundImage: "url('/discord/banner.webp')",
             backgroundColor: "rgba(15, 18, 28, 0.55)",
+            paddingTop: "env(safe-area-inset-top, 0px)",
           }}
         >
           {/* Gradiente superior sutil para destacar busca e ícones sociais sobre a capa */}

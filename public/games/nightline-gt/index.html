@@ -28,7 +28,19 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Press+Start+2P&family=Rajdhani:wght@600;700&display=swap"
     />
-    <link rel="stylesheet" href="css/style.css?v=3" />
+    <link rel="stylesheet" href="css/style.css?v=4" />
+    <script>
+      (function () {
+        var block = function (e) {
+          var tag = e.target && e.target.tagName;
+          if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+          e.preventDefault();
+        };
+        document.addEventListener("contextmenu", block, { passive: false });
+        document.addEventListener("selectstart", block, { passive: false });
+        document.addEventListener("dragstart", block, { passive: false });
+      })();
+    </script>
   </head>
 
   <body translate="no">

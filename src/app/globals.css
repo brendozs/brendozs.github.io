@@ -173,7 +173,7 @@
   }
 }
 
-/* Container principal */
+/* Container principal (tela infinita edge-to-edge no PWA) */
 .hub-shell {
   width: 100%;
   min-height: 100dvh;
@@ -183,10 +183,12 @@
   background-position: center;
   background-repeat: no-repeat;
   background-attachment: fixed;
-  padding: 12px;
+  padding: 12px 12px calc(12px + env(safe-area-inset-bottom, 0px));
   display: flex;
   flex-direction: column;
   gap: 12px;
+  overscroll-behavior-y: none;
+  -webkit-tap-highlight-color: transparent;
   transition: background-color 0.35s ease;
 }
 
