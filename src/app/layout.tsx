@@ -28,14 +28,14 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: `Portfólio — ${siteConfig.ownerName} (@${siteConfig.githubUsername})`,
+  title: "@brendo.zs",
   description:
-    "Hub de projetos, PWAs, jogos e sistemas técnicos de Brendo (@brendozs).",
+    "Hub de projetos, PWAs, jogos e sistemas técnicos de Brendo (@brendo.zs).",
   manifest: "/manifest.webmanifest",
   appleWebApp: {
     capable: true,
     statusBarStyle: "black-translucent",
-    title: siteConfig.ownerName,
+    title: "@brendo.zs",
   },
   formatDetection: {
     telephone: false,

@@ -1,6 +1,6 @@
 {
-  "name": "Brendo — Arquivo & Projetos",
-  "short_name": "Brendo",
+  "name": "@brendo.zs",
+  "short_name": "@brendo.zs",
   "description": "Portfólio, apps, jogos e publicações de Brendo (@brendozs).",
   "start_url": "/",
   "scope": "/",
@@ -11,10 +11,10 @@
   "orientation": "any",
   "icons": [
     {
-      "src": "/icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
     }
   ]
 }
