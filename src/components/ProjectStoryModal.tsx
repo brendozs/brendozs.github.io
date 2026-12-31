@@ -7,7 +7,7 @@ interface ProjectStoryModalProps {
   project: {
     id: string;
     name: string;
-    kind: "app" | "technical";
+    kind: "app" | "technical" | "script";
     status: ProjectStatus;
     statusLabel?: string;
     language: string;

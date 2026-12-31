@@ -17,7 +17,10 @@ import { DeLimaCard } from "./DeLimaCard";
 import { ClipStickCard } from "./ClipStickCard";
 import { ClubPenguinCard } from "./ClubPenguinCard";
 import { AnimeVerseCard } from "./AnimeVerseCard";
-import { WatermarkCard } from "./WatermarkCard";
+import { DiscordProfileCard } from "./DiscordProfileCard";
+import { SpotifyMiniPlayer } from "./SpotifyMiniPlayer";
+import { NightlineBanner } from "./NightlineBanner";
+import { NightlineGamePage } from "./NightlineGamePage";
 import { BrandLogo } from "./BrandLogo";
 import { ProjectPreviewModal } from "./ProjectPreviewModal";
 import { ProjectStoryModal } from "./ProjectStoryModal";
@@ -25,7 +28,7 @@ import { ArchitecturePage } from "./ArchitecturePage";
 import { EbooksPage } from "./EbooksPage";
 
 type CategoryFilter = "all" | "app" | "technical";
-type PortfolioPage = "home" | "architecture" | "ebooks";
+type PortfolioPage = "home" | "architecture" | "ebooks" | "game";
 type ThemeId = "dark" | "light" | "pixel-1" | "pixel-2" | "pixel-3" | "pixel-4";
 type ThemeMode = "auto" | ThemeId;
 
@@ -127,6 +130,12 @@ const PROJECT_FOCUS_THEME: Record<
     glow: "radial-gradient(60% 140% at 8% 50%, rgba(0, 132, 255, 0.28) 0%, transparent 75%)",
     pillBg: "rgba(0, 132, 255, 0.18)",
   },
+  "conversor-excel": {
+    accent: "linear-gradient(135deg, #21a366 0%, #34d399 100%)",
+    accentFg: "#04120a",
+    glow: "radial-gradient(60% 140% at 8% 50%, rgba(33, 163, 102, 0.28) 0%, transparent 75%)",
+    pillBg: "rgba(33, 163, 102, 0.18)",
+  },
   spc: {
     accent: "linear-gradient(135deg, #ffffff 0%, #d4d4dc 100%)",
     accentFg: "#09090b",
@@ -138,7 +147,7 @@ const PROJECT_FOCUS_THEME: Record<
 interface PortfolioItem {
   id: string;
   name: string;
-  kind: "app" | "technical";
+  kind: "app" | "technical" | "script";
   isPrivate: boolean;
   description: string;
   status: ProjectStatus;
@@ -299,7 +308,12 @@ export function PortfolioHub() {
     }));
   }, []);
 
-  // Rotação automática dos cards do hero a cada 6s (pausa no hover, busca ou modal aberto)
+  const heroProjects = useMemo(
+    () => allProjects.filter((p) => p.kind !== "script"),
+    [allProjects]
+  );
+
+  // Rotação automática dos cards do hero a cada 6s (apenas Apps & Sistemas — scripts ficam só nos ícones)
   useEffect(() => {
     if (
       isHeroPaused ||
@@ -307,16 +321,16 @@ export function PortfolioHub() {
       storyProject ||
       showContactModal ||
       search.trim().length > 0 ||
-      allProjects.length <= 1
+      heroProjects.length <= 1
     ) {
       return;
     }
 
     const id = window.setInterval(() => {
       setActiveId((current) => {
-        const idx = allProjects.findIndex((p) => p.id === current);
-        const nextIdx = idx >= 0 ? (idx + 1) % allProjects.length : 0;
-        return allProjects[nextIdx]?.id ?? current;
+        const idx = heroProjects.findIndex((p) => p.id === current);
+        const nextIdx = idx >= 0 ? (idx + 1) % heroProjects.length : 0;
+        return heroProjects[nextIdx]?.id ?? current;
       });
     }, 6000);
 
@@ -327,13 +341,18 @@ export function PortfolioHub() {
     storyProject,
     showContactModal,
     search,
-    allProjects,
+    heroProjects,
     activeId,
   ]);
 
+  const scriptProjects = useMemo(
+    () => allProjects.filter((p) => p.kind === "script"),
+    [allProjects]
+  );
+
   const filteredProjects = useMemo(() => {
     const q = search.trim().toLowerCase();
-    return allProjects.filter((p) => {
+    return heroProjects.filter((p) => {
       if (category !== "all" && p.kind !== category) return false;
       if (q) {
         return (
@@ -344,12 +363,12 @@ export function PortfolioHub() {
       }
       return true;
     });
-  }, [allProjects, category, search]);
+  }, [heroProjects, category, search]);
 
   const activeProject =
-    allProjects.find((p) => p.id === activeId) ??
+    heroProjects.find((p) => p.id === activeId) ??
     filteredProjects[0] ??
-    allProjects[0];
+    heroProjects[0];
 
   const activeShowcase = activeProject?.showcase;
 
@@ -478,7 +497,40 @@ export function PortfolioHub() {
             </svg>
           </button>
 
-          {/* Botão 2: E-books */}
+          {/* Botão 2: NIGHTLINE GT (Jogo) */}
+          <button
+            type="button"
+            title="NIGHTLINE GT · Jogar"
+            aria-label="NIGHTLINE GT · Jogar"
+            onClick={() => {
+              setActivePage("game");
+              setTilePage(0);
+            }}
+            className={`flex h-10 w-10 items-center justify-center rounded-2xl transition cursor-pointer ${
+              activePage === "game"
+                ? "bg-gradient-to-br from-fuchsia-500 to-cyan-400 text-white shadow-[0_6px_18px_rgba(217,70,239,0.45)]"
+                : "text-[var(--muted)] hover:bg-white/10 hover:text-[var(--fg)]"
+            }`}
+          >
+            <svg
+              viewBox="0 0 24 24"
+              className="h-[19px] w-[19px]"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.9"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <line x1="6" x2="10" y1="12" y2="12" />
+              <line x1="8" x2="8" y1="10" y2="14" />
+              <line x1="15" x2="15.01" y1="13" y2="13" />
+              <line x1="18" x2="18.01" y1="11" y2="11" />
+              <rect width="20" height="12" x="2" y="6" rx="6" />
+            </svg>
+          </button>
+
+          {/* Botão 3: E-books */}
           <button
             type="button"
             title="E-books & Publicações"
@@ -537,8 +589,8 @@ export function PortfolioHub() {
         <div className="h-10 w-10" aria-hidden="true" />
       </aside>
 
-      {/* MENU LATERAL NOTCH PRETO FUNDIDO À BORDA DIREITA DO CELULAR */}
-      <div className="lg:hidden">
+      {/* MENU LATERAL NOTCH PRETO FUNDIDO À BORDA DIREITA DO CELULAR (contents evita gap fantasma no topo do flex) */}
+      <div className="contents lg:hidden">
         {(mobileDockOpen || showThemeMenu) && (
           <div
             className="fixed inset-0 z-[90] bg-black/35 backdrop-blur-[1.5px]"
@@ -712,6 +764,16 @@ export function PortfolioHub() {
               </button>
             </>
           )}
+
+          {/* Disco giratório Spotify mantido montado para continuar tocando mesmo ao recolher o menu */}
+          <div
+            className={
+              mobileDockOpen ? "flex flex-col items-center gap-2 pt-0.5" : "hidden"
+            }
+          >
+            <div className="h-px w-6 bg-white/15" aria-hidden="true" />
+            <SpotifyMiniPlayer variant="mobile-disc" />
+          </div>
         </nav>
       </div>
 
@@ -813,8 +875,91 @@ export function PortfolioHub() {
 
       {/* 2. ÁREA PRINCIPAL */}
       <div className="flex min-h-0 min-w-0 flex-1 flex-col gap-2.5 lg:gap-[clamp(10px,1vw,16px)]">
-        {/* TOPBAR COMPACTA NO MOBILE E COMPLETA NO DESKTOP */}
-        <header className="flex shrink-0 items-center justify-between gap-2 lg:flex-wrap lg:gap-3">
+        {/* PERFIL DISCORD COMPACTO NO TOPO DE TUDO NO CELULAR (com busca + Steam/Discord/Spotify sobre a capa) */}
+        {activePage === "home" && (
+          <DiscordProfileCard
+            variant="mobile-top"
+            avatarUrl={githubData?.user.avatar_url}
+            steamUrl={siteConfig.contact.steam}
+            spotifyUrl={siteConfig.contact.spotify}
+            topBarOverlay={
+              <div className="flex w-full items-center justify-between gap-2">
+                <div className="relative flex min-w-0 flex-1 items-center rounded-full bg-black/45 px-3 py-1.5 backdrop-blur-md ring-1 ring-white/15">
+                  <span className="mr-1.5 text-[11px] text-white/70">⌕</span>
+                  <input
+                    type="text"
+                    value={search}
+                    onChange={(e) => {
+                      setSearch(e.target.value);
+                      setTilePage(0);
+                    }}
+                    placeholder="Buscar projeto..."
+                    aria-label="Buscar projeto ou stack"
+                    className="w-full bg-transparent text-[11px] text-white placeholder:text-white/65 focus:outline-none"
+                  />
+                  {search && (
+                    <button
+                      type="button"
+                      onClick={() => setSearch("")}
+                      className="ml-1 text-xs text-white/70 hover:text-white cursor-pointer"
+                    >
+                      ×
+                    </button>
+                  )}
+                </div>
+
+                <div className="inline-flex shrink-0 items-center gap-2.5 pl-0.5">
+                  <a
+                    href={siteConfig.contact.steam}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title="Steam"
+                    aria-label="Steam"
+                    className="text-white/85 drop-shadow transition hover:scale-110 hover:text-[#66c0f4]"
+                  >
+                    <svg viewBox="0 0 24 24" className="h-[17px] w-[17px]" fill="currentColor">
+                      <path d="M11.98 2a10 10 0 0 0-9.66 7.45l5.39 2.22a2.84 2.84 0 0 1 1.6-.49l2.4-3.47v-.05a3.79 3.79 0 1 1 3.79 3.79h-.09l-3.41 2.44a2.84 2.84 0 0 1-5.61.56l-3.92-1.62A10 10 0 1 0 11.98 2Zm-3.6 13.79-1.22-.5a2.14 2.14 0 0 0 3.92.19 2.13 2.13 0 0 0-1.15-2.79l-1.26-.52a1.6 1.6 0 0 1 2.1 2.11 1.61 1.61 0 0 1-2.39.51Zm7.12-5.65a2.53 2.53 0 1 0-2.53-2.53 2.53 2.53 0 0 0 2.53 2.53Zm0-4.42a1.89 1.89 0 1 1-1.89 1.89 1.89 1.89 0 0 1 1.89-1.89Z" />
+                    </svg>
+                  </a>
+
+                  <a
+                    href={siteConfig.contact.discord}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title="Discord"
+                    aria-label="Discord"
+                    className="text-white/85 drop-shadow transition hover:scale-110 hover:text-[#5865F2]"
+                  >
+                    <svg viewBox="0 0 24 24" className="h-[17px] w-[17px]" fill="currentColor">
+                      <path d="M19.27 5.33C17.94 4.71 16.5 4.26 15 4a.09.09 0 0 0-.07.03c-.18.33-.39.76-.53 1.09a16.09 16.09 0 0 0-4.8 0c-.14-.34-.35-.76-.54-1.09-.01-.02-.04-.03-.07-.03-1.5.26-2.93.71-4.27 1.33-.01 0-.02.01-.03.02-2.72 4.07-3.47 8.03-3.1 11.95 0 .02.01.04.03.05 1.8 1.32 3.53 2.12 5.24 2.65.03.01.06 0 .07-.02.4-.55.76-1.13 1.07-1.74.02-.04 0-.08-.04-.09-.57-.22-1.11-.48-1.64-.78-.04-.02-.04-.08-.01-.11.11-.08.22-.17.33-.25.02-.02.05-.02.07-.01 3.44 1.57 7.15 1.57 10.55 0 .02-.01.05-.01.07.01.11.09.22.17.33.26.04.03.04.09-.01.11-.52.31-1.07.56-1.64.78-.04.01-.05.06-.04.09.32.61.68 1.19 1.07 1.74.03.02.06.03.09.02 1.72-.53 3.45-1.33 5.25-2.65.02-.01.03-.03.03-.05.44-4.53-.73-8.46-3.1-11.95-.01-.01-.02-.02-.04-.02ZM8.52 14.91c-1.03 0-1.89-.95-1.89-2.12s.84-2.12 1.89-2.12c1.06 0 1.9.96 1.89 2.12 0 1.17-.84 2.12-1.89 2.12Zm6.97 0c-1.03 0-1.89-.95-1.89-2.12s.84-2.12 1.89-2.12c1.06 0 1.9.96 1.89 2.12 0 1.17-.83 2.12-1.89 2.12Z" />
+                    </svg>
+                  </a>
+
+                  <a
+                    href={siteConfig.contact.spotify}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title="Spotify"
+                    aria-label="Spotify"
+                    className="text-white/85 drop-shadow transition hover:scale-110 hover:text-[#1DB954]"
+                  >
+                    <svg viewBox="0 0 24 24" className="h-[17px] w-[17px]" fill="currentColor">
+                      <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Zm4.58 14.42a.62.62 0 0 1-.86.21c-2.35-1.44-5.31-1.76-8.8-.96a.62.62 0 1 1-.28-1.22c3.81-.87 7.09-.5 9.73 1.11a.62.62 0 0 1 .21.86Zm1.22-2.72a.78.78 0 0 1-1.07.26c-2.69-1.65-6.79-2.13-9.97-1.17a.78.78 0 0 1-.45-1.49c3.63-1.1 8.15-.57 11.23 1.33a.78.78 0 0 1 .26 1.07Zm.11-2.83c-3.23-1.92-8.56-2.1-11.64-1.16a.94.94 0 1 1-.54-1.8c3.54-1.07 9.42-.86 13.13 1.34a.94.94 0 0 1-.95 1.62Z" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            }
+          />
+        )}
+
+        {/* TOPBAR COMPACTA NO MOBILE (escondida na home pois subiu para a capa do Discord) E OCULTA NO MODO JOGO */}
+        {activePage !== "game" && (
+        <header
+          className={`shrink-0 items-center justify-between gap-2 lg:flex lg:flex-wrap lg:gap-3 ${
+            activePage === "home" ? "hidden" : "flex"
+          }`}
+        >
           <div className="hidden flex-wrap items-center gap-2.5 lg:flex">
             <h1 className="m-0 text-base font-extrabold uppercase tracking-wide text-[var(--fg)] sm:text-lg">
               {siteConfig.ownerName}
@@ -928,9 +1073,12 @@ export function PortfolioHub() {
             </div>
           </div>
         </header>
+        )}
 
-        {/* PÁGINAS DISTINTAS: ARQUITETURA (SOB CLIQUE SPC/DELIMA) | E-BOOKS | APPS HUB */}
-        {activePage === "architecture" ? (
+        {/* PÁGINAS DISTINTAS: JOGO NIGHTLINE GT | ARQUITETURA | E-BOOKS | APPS HUB */}
+        {activePage === "game" ? (
+          <NightlineGamePage onBack={() => setActivePage("home")} />
+        ) : activePage === "architecture" ? (
           <ArchitecturePage
             onBack={() => setActivePage("home")}
             onOpenDeLimaPreview={() => {
@@ -948,13 +1096,17 @@ export function PortfolioHub() {
             onOpenContact={() => setShowContactModal(true)}
           />
         ) : (
-        /* CORPO PRINCIPAL EM 2 COLUNAS (APPS & PWAS) */
-        <div className="grid min-h-0 flex-1 grid-cols-1 gap-3 lg:grid-cols-[minmax(0,1.75fr)_minmax(0,1fr)] lg:gap-[clamp(10px,1.1vw,18px)]">
+        /* CORPO PRINCIPAL EM 2 COLUNAS (Esquerda: Projetos + E-book | Direita: Spotify Mini + Perfil Discord em vidro) */
+        <div className="grid min-h-0 flex-1 grid-cols-1 gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(310px,355px)] xl:grid-cols-[minmax(0,1fr)_minmax(335px,375px)] lg:gap-[clamp(10px,1.1vw,18px)]">
           {/* COLUNA ESQUERDA */}
-          <div className="grid min-h-0 min-w-0 grid-rows-[auto_auto] gap-3 lg:grid-rows-[minmax(0,1.52fr)_minmax(0,1.08fr)_auto] lg:gap-[clamp(10px,1vw,14px)]">
-            {/* A) BANNER SHOWCASE PRINCIPAL */}
+          <div className="grid min-h-0 min-w-0 grid-rows-[auto_auto_auto_auto] gap-2.5 lg:grid-rows-[auto_minmax(0,1.06fr)_minmax(0,0.58fr)_auto] lg:gap-[clamp(8px,0.9vw,12px)]">
+            {/* 0) BANNER PROFISSIONAL NIGHTLINE GT (acima do card de Projetos e E-book, somente na sessão esquerda) */}
+            <NightlineBanner onPlay={() => setActivePage("game")} />
+
+            {/* A) BANNER SHOWCASE PRINCIPAL + CARD E-BOOK DO MESMO TAMANHO (50% / 50% NO DESKTOP) */}
+            <div className="contents lg:grid lg:min-h-0 lg:min-w-0 lg:grid-cols-2 lg:gap-[clamp(10px,1vw,14px)]">
             <div
-              className="flex min-h-0 min-w-0 flex-col"
+              className="order-1 flex min-h-0 min-w-0 flex-col lg:order-none"
               onMouseEnter={() => setIsHeroPaused(true)}
               onMouseLeave={() => setIsHeroPaused(false)}
             >
@@ -962,7 +1114,7 @@ export function PortfolioHub() {
               <DeLimaCard
                 onOpenPreview={() => setPreviewProject(activeProject)}
                 onOpenStory={() => setStoryProject(activeProject)}
-                navItems={allProjects.map((p) => ({
+                navItems={heroProjects.map((p) => ({
                   id: p.id,
                   name: p.name,
                 }))}
@@ -973,7 +1125,7 @@ export function PortfolioHub() {
               <ZapWrapCard
                 onOpenDetails={() => setPreviewProject(activeProject)}
                 onOpenStory={() => setStoryProject(activeProject)}
-                navItems={allProjects.map((p) => ({
+                navItems={heroProjects.map((p) => ({
                   id: p.id,
                   name: p.name,
                 }))}
@@ -984,7 +1136,7 @@ export function PortfolioHub() {
               <ZeloCard
                 onOpenPreview={() => setPreviewProject(activeProject)}
                 onOpenStory={() => setStoryProject(activeProject)}
-                navItems={allProjects.map((p) => ({
+                navItems={heroProjects.map((p) => ({
                   id: p.id,
                   name: p.name,
                 }))}
@@ -995,7 +1147,7 @@ export function PortfolioHub() {
               <ClipStickCard
                 onOpenPreview={() => setPreviewProject(activeProject)}
                 onOpenStory={() => setStoryProject(activeProject)}
-                navItems={allProjects.map((p) => ({
+                navItems={heroProjects.map((p) => ({
                   id: p.id,
                   name: p.name,
                 }))}
@@ -1006,7 +1158,7 @@ export function PortfolioHub() {
               <ClubPenguinCard
                 onOpenPreview={() => setPreviewProject(activeProject)}
                 onOpenStory={() => setStoryProject(activeProject)}
-                navItems={allProjects.map((p) => ({
+                navItems={heroProjects.map((p) => ({
                   id: p.id,
                   name: p.name,
                 }))}
@@ -1017,18 +1169,7 @@ export function PortfolioHub() {
               <AnimeVerseCard
                 onOpenPreview={() => setPreviewProject(activeProject)}
                 onOpenStory={() => setStoryProject(activeProject)}
-                navItems={allProjects.map((p) => ({
-                  id: p.id,
-                  name: p.name,
-                }))}
-                activeId={activeProject.id}
-                onSelect={(id) => setActiveId(id)}
-              />
-            ) : activeProject?.id === "watermark" ? (
-              <WatermarkCard
-                onOpenPreview={() => setPreviewProject(activeProject)}
-                onOpenStory={() => setStoryProject(activeProject)}
-                navItems={allProjects.map((p) => ({
+                navItems={heroProjects.map((p) => ({
                   id: p.id,
                   name: p.name,
                 }))}
@@ -1039,7 +1180,7 @@ export function PortfolioHub() {
               /* MÓDULO TÉCNICO MONOCROMÁTICO PLATINUM (SPC SCRAPER) */
               <div className="zl-stage-wrap">
                 <div className="zl-nav-dots">
-                  {allProjects.map((item) => {
+                  {heroProjects.map((item) => {
                     const isCurrent = item.id === activeProject.id;
                     return (
                       <button
@@ -1228,8 +1369,75 @@ export function PortfolioHub() {
             )}
             </div>
 
-            {/* B) FAIXA "PROJETOS & SISTEMAS" */}
-            <section className="flex min-h-0 flex-col gap-2">
+            {/* A2) DESTAQUE EDITORIAL E-BOOK AO LADO DO CARD DE PROJETOS (mesmo tamanho 50/50 no desktop; no mobile fica abaixo de Projetos & Sistemas) */}
+            {siteConfig.ebooks[0] && (
+              <div className="order-3 relative flex min-h-0 min-w-0 flex-col pt-3 lg:order-none lg:pt-[clamp(22px,3.8vh,46px)]">
+                <section
+                  onClick={() => setActivePage("ebooks")}
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ")
+                      setActivePage("ebooks");
+                  }}
+                  className="group relative flex min-h-[176px] flex-1 flex-col justify-between overflow-visible rounded-[24px] p-4 text-white shadow-[0_22px_50px_rgba(0,0,0,0.5)] transition-transform duration-300 hover:-translate-y-0.5 lg:min-h-0 lg:rounded-[26px] lg:p-5 cursor-pointer"
+                  style={{
+                    background:
+                      "radial-gradient(circle at 86% 20%, rgba(196, 168, 232, 0.24) 0%, transparent 50%), radial-gradient(circle at 14% 92%, rgba(232, 192, 112, 0.16) 0%, transparent 48%), linear-gradient(132deg, #170d29 0%, #0d0916 58%, #08060d 100%)",
+                  }}
+                >
+                  {/* Conteúdo à esquerda */}
+                  <div className="relative z-10 flex h-full w-[58%] min-w-0 flex-col justify-between gap-2">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-[#e8c070] px-2.5 py-0.5 text-[10px] font-extrabold text-[#0f0d14]">
+                        <span className="h-1.5 w-1.5 rounded-full bg-[#0f0d14]" />
+                        E-book
+                      </span>
+                      <span className="font-tech text-[9.5px] text-[#c4a8e8]">
+                        29 págs · 2026
+                      </span>
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <h2
+                        className="m-0 text-xl font-black leading-[1.03] text-white lg:text-[clamp(20px,1.7vw,26px)]"
+                        style={{ fontFamily: "Georgia, 'Times New Roman', serif" }}
+                      >
+                        {siteConfig.ebooks[0].title}
+                        <br />
+                        <em className="italic text-[#c4a8e8]">
+                          {siteConfig.ebooks[0].titleHighlight}
+                        </em>
+                      </h2>
+                      <p className="m-0 line-clamp-2 text-[11px] leading-snug text-[#f7f3ee]/80 lg:text-[11.5px]">
+                        Guia em 3 fases de neurociência e psicologia com
+                        Checklist Diário e Guia SOS em PDF.
+                      </p>
+                    </div>
+
+                    <div>
+                      <span className="inline-flex items-center rounded-full bg-white px-3.5 py-1.5 text-[10.5px] font-extrabold text-[#0f0d14] transition group-hover:bg-[#e8c070]">
+                        Abrir Estante ↗
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Mockup 3D saindo suavemente do card à direita */}
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/ebooks/soltar-nao-e-fraqueza/book-3d-mockup.webp"
+                    alt={`${siteConfig.ebooks[0].title} ${siteConfig.ebooks[0].titleHighlight ?? ""}`}
+                    fetchPriority="high"
+                    decoding="async"
+                    className="pointer-events-none absolute right-2 bottom-1 z-20 h-[106%] w-auto object-contain drop-shadow-[0_18px_28px_rgba(0,0,0,0.78)] transition-transform duration-300 group-hover:-translate-y-1.5 group-hover:scale-[1.03] lg:right-3 lg:bottom-1.5 lg:h-[104%]"
+                  />
+                </section>
+              </div>
+            )}
+            </div>
+
+            {/* B) FAIXA "PROJETOS & SISTEMAS" (no mobile fica entre os cards principais e o card de E-book) */}
+            <section className="order-2 flex min-h-0 flex-col gap-2 lg:order-none">
               <div className="flex shrink-0 items-center justify-between">
                 <h2 className="m-0 text-sm font-bold tracking-tight text-[var(--fg)] sm:text-base">
                   Projetos & Sistemas
@@ -1254,46 +1462,73 @@ export function PortfolioHub() {
                 </div>
               </div>
 
-              {/* Mobile: somente ícones soltos, 4 por linha, sem container traseiro */}
-              <div className="grid grid-cols-4 gap-3.5 py-1 sm:hidden">
-                {filteredProjects.map((project) => {
-                  const isActive = project.id === activeProject?.id;
-                  const meta = STATUS_META[project.status];
-                  return (
-                    <button
-                      key={project.id}
-                      type="button"
-                      aria-label={project.name}
-                      title={project.name}
-                      onClick={() => {
-                        if (isActive) {
-                          if (project.id === "spc") {
-                            setActivePage("architecture");
+              {/* Mobile: ícones menores e compactos de Apps + linha de Scripts logo abaixo */}
+              <div className="space-y-2.5 py-0.5 sm:hidden">
+                <div className="grid grid-cols-5 gap-2.5">
+                  {filteredProjects.map((project) => {
+                    const isActive = project.id === activeProject?.id;
+                    const meta = STATUS_META[project.status];
+                    return (
+                      <button
+                        key={project.id}
+                        type="button"
+                        aria-label={project.name}
+                        title={project.name}
+                        onClick={() => {
+                          if (isActive) {
+                            if (project.id === "spc") {
+                              setActivePage("architecture");
+                            } else {
+                              setPreviewProject(project);
+                            }
                           } else {
-                            setPreviewProject(project);
+                            setActiveId(project.id);
                           }
-                        } else {
-                          setActiveId(project.id);
-                        }
-                      }}
-                      className={`relative flex aspect-square items-center justify-center rounded-2xl p-0.5 transition-all duration-200 cursor-pointer ${
-                        isActive
-                          ? "opacity-100 scale-[1.08] drop-shadow-[0_10px_20px_rgba(0,0,0,0.5)]"
-                          : "opacity-60 hover:opacity-100"
-                      }`}
-                    >
-                      {renderProjectIcon(project, "h-full w-full")}
-                      <span
-                        className="absolute right-0.5 bottom-0.5 h-2 w-2 rounded-full shadow-[0_0_8px_rgba(0,0,0,0.75)]"
-                        style={{ backgroundColor: meta.color }}
-                      />
-                    </button>
-                  );
-                })}
+                        }}
+                        className={`relative mx-auto flex h-11 w-11 items-center justify-center rounded-xl p-0.5 transition-all duration-200 cursor-pointer ${
+                          isActive
+                            ? "opacity-100 scale-[1.08] drop-shadow-[0_8px_16px_rgba(0,0,0,0.5)]"
+                            : "opacity-65 hover:opacity-100"
+                        }`}
+                      >
+                        {renderProjectIcon(project, "h-full w-full")}
+                        <span
+                          className="absolute right-0 bottom-0 h-1.5 w-1.5 rounded-full shadow-[0_0_6px_rgba(0,0,0,0.75)]"
+                          style={{ backgroundColor: meta.color }}
+                        />
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {scriptProjects.length > 0 && (
+                  <div className="flex items-center gap-2 pt-0.5">
+                    <span className="font-tech shrink-0 text-[9px] uppercase tracking-wider text-[var(--muted)]">
+                      Scripts:
+                    </span>
+                    <div className="flex flex-wrap items-center gap-2">
+                      {scriptProjects.map((script) => (
+                          <button
+                            key={script.id}
+                            type="button"
+                            aria-label={script.name}
+                            title={`${script.name} · Testar & Baixar`}
+                            onClick={() => setPreviewProject(script)}
+                            className="relative flex h-9 w-9 items-center justify-center rounded-xl p-0.5 opacity-90 transition-all hover:scale-[1.06] hover:opacity-100 cursor-pointer"
+                          >
+                            {renderProjectIcon(script, "h-full w-full")}
+                            <span className="absolute -right-0.5 -bottom-0.5 flex h-3 w-3 items-center justify-center rounded-full bg-[#0084ff] text-[7.5px] font-bold text-white">
+                              ↓
+                            </span>
+                          </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
               </div>
 
-              {/* Tablet / Desktop: cards completos */}
-              <div className="hidden min-h-0 flex-1 gap-2.5 sm:grid sm:grid-cols-3">
+              {/* Tablet / Desktop: 4 cards compactos no design HubSpot com recorte côncavo no canto superior direito + botão circular ↗ */}
+              <div className="hidden min-h-0 flex-1 gap-2 sm:grid sm:grid-cols-4">
                 {visibleTiles.map((project) => {
                   const isActive = project.id === activeProject?.id;
                   const isTech = project.kind === "technical";
@@ -1315,47 +1550,120 @@ export function PortfolioHub() {
                           setActiveId(project.id);
                         }
                       }}
-                      className="game-tile relative flex min-h-[125px] flex-col justify-between overflow-hidden rounded-[22px] p-3.5 text-left lg:min-h-0 cursor-pointer"
+                      className="scoop-card group relative flex min-h-[82px] flex-col justify-between p-2 text-left lg:min-h-0 cursor-pointer"
                     >
-                      <div className="relative z-10 flex items-center justify-between gap-2">
+                      {/* Camada Liquid Glass com recorte côncavo + toque sutil da cor tema do projeto */}
+                      <span
+                        className="scoop-surface"
+                        style={{
+                          backgroundImage: `${
+                            (PROJECT_FOCUS_THEME[project.id] ?? PROJECT_FOCUS_THEME.spc).glow
+                          }, var(--tile-bg)`,
+                        }}
+                        aria-hidden="true"
+                      />
+
+                      {/* Botão circular flutuante encaixado no recorte côncavo */}
+                      <span className="scoop-orb" aria-hidden="true">
+                        ↗
+                      </span>
+
+                      {/* Ícone no topo esquerdo */}
+                      <div className="relative z-10 pr-8">
                         {project.showcase.iconSrc ? (
                           // eslint-disable-next-line @next/next/no-img-element
                           <img
                             src={project.showcase.iconSrc}
                             alt={`Ícone ${project.name}`}
-                            className="h-8 w-8 rounded-xl bg-black/40 object-cover shadow ring-1 ring-white/15"
+                            className="h-7 w-7 rounded-full bg-black/45 object-cover shadow-md ring-1 ring-white/20"
                           />
                         ) : (
-                          <span className="hub-accent-btn flex h-7 w-7 items-center justify-center rounded-full text-xs font-bold shadow">
+                          <span className="hub-accent-btn flex h-7 w-7 items-center justify-center rounded-full text-xs font-bold shadow-md">
                             {isTech ? "⌘" : "▶"}
                           </span>
                         )}
-
-                        <span className="hub-pill px-2 py-0.5 text-[10px] font-medium text-[var(--fg-soft)]">
-                          <span
-                            className="mr-1 inline-block h-1.5 w-1.5 rounded-full"
-                            style={{ backgroundColor: meta.color }}
-                          />
-                          {project.statusLabel ?? meta.label}
-                        </span>
                       </div>
 
-                      <div className="relative z-10 mt-auto space-y-0.5">
-                        <div className="flex items-center justify-between gap-2">
-                          <h3 className="m-0 truncate text-sm font-bold text-[var(--fg)]">
-                            {project.name}
-                          </h3>
-                          <span className="font-tech shrink-0 text-[9.5px] text-[var(--muted)]">
-                            {project.showcase.startedAt}
-                          </span>
-                        </div>
-                        <p className="m-0 line-clamp-2 text-[11px] leading-snug text-[var(--muted)]">
-                          {project.description}
+                      {/* Título + subtítulo curto */}
+                      <div className="relative z-10 my-auto space-y-0.5 pt-1">
+                        <h3 className="m-0 truncate text-[12px] font-bold leading-tight text-[var(--fg)]">
+                          {project.name}
+                        </h3>
+                        <p className="m-0 truncate text-[9.5px] text-[var(--muted)]">
+                          {project.language} · {project.showcase.startedAt}
                         </p>
+                      </div>
+
+                      {/* Rodapé estilo HubSpot: pill de origem/stack + indicador de status */}
+                      <div className="relative z-10 flex items-center justify-between gap-1 pt-1">
+                        <span className="hub-pill truncate px-1.5 py-0.5 text-[9px] font-medium text-[var(--fg-soft)]">
+                          {project.stackTags[0] ?? project.language}
+                        </span>
+                        <span
+                          title={project.statusLabel ?? meta.label}
+                          className="flex shrink-0 items-center gap-0.5"
+                        >
+                          <span
+                            className="h-1.5 w-1.5 rounded-full"
+                            style={{ backgroundColor: meta.color }}
+                          />
+                          <span
+                            className="h-1.5 w-1.5 rounded-full opacity-40"
+                            style={{ backgroundColor: meta.color }}
+                          />
+                        </span>
                       </div>
                     </button>
                   );
                 })}
+
+                {/* 4º slot da faixa: Card Scripts compacto no mesmo design côncavo com botão ↓ */}
+                <div className="scoop-card relative flex min-h-[82px] flex-col justify-between p-2 text-left lg:min-h-0">
+                  <span
+                    className="scoop-surface"
+                    style={{
+                      backgroundImage:
+                        "radial-gradient(65% 130% at 12% 20%, rgba(0, 132, 255, 0.24) 0%, rgba(33, 163, 102, 0.16) 55%, transparent 85%), var(--tile-bg)",
+                    }}
+                    aria-hidden="true"
+                  />
+                  <span className="scoop-orb" aria-hidden="true">
+                    ↓
+                  </span>
+
+                  <div className="relative z-10 pr-8">
+                    <span className="font-tech text-[8.5px] font-bold uppercase tracking-wider text-[var(--muted)]">
+                      Scripts
+                    </span>
+                    <h3 className="m-0 truncate text-[12px] font-bold leading-tight text-[var(--fg)]">
+                      Ferramentas
+                    </h3>
+                  </div>
+
+                  <div className="relative z-10 my-auto flex items-center gap-1.5 pt-1">
+                    {scriptProjects.map((script) => (
+                      <button
+                        key={script.id}
+                        type="button"
+                        title={`${script.name} (${script.language}) · Testar & Baixar`}
+                        aria-label={script.name}
+                        onClick={() => setPreviewProject(script)}
+                        className="relative flex h-7 w-7 shrink-0 items-center justify-center rounded-full transition-transform duration-200 hover:-translate-y-0.5 hover:scale-105 cursor-pointer"
+                      >
+                        {renderProjectIcon(script, "h-full w-full !rounded-full shadow-md")}
+                      </button>
+                    ))}
+                  </div>
+
+                  <div className="relative z-10 flex items-center justify-between gap-1 pt-1">
+                    <span className="hub-pill truncate px-1.5 py-0.5 text-[9px] font-medium text-[var(--fg-soft)]">
+                      Python · ZIP
+                    </span>
+                    <span className="font-tech text-[9px] text-[var(--muted)]">
+                      {scriptProjects.length} apps
+                    </span>
+                  </div>
+                </div>
               </div>
             </section>
 
@@ -1441,192 +1749,28 @@ export function PortfolioHub() {
             })()}
           </div>
 
-          {/* COLUNA DIREITA INTERNA */}
-          <div className="grid min-h-0 min-w-0 grid-rows-[auto_auto] gap-3 lg:grid-rows-[minmax(0,0.72fr)_minmax(0,1.28fr)] lg:gap-[clamp(10px,1vw,14px)]">
-            {/* 1. DESTAQUE EDITORIAL NA HOME — COMPACTO NO DESKTOP COM MOCKUP POP-OUT */}
-            {siteConfig.ebooks[0] && (
-              <div className="relative flex min-h-0 flex-col pt-7 lg:pt-6">
-                <section
-                  onClick={() => setActivePage("ebooks")}
-                  role="button"
-                  tabIndex={0}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" || e.key === " ")
-                      setActivePage("ebooks");
-                  }}
-                  className="group relative flex min-h-[178px] flex-1 flex-col justify-between overflow-visible rounded-[26px] p-4 text-white shadow-[0_22px_50px_rgba(0,0,0,0.52)] transition-transform duration-300 hover:-translate-y-0.5 lg:min-h-0 lg:p-4 cursor-pointer"
-                  style={{
-                    background:
-                      "radial-gradient(circle at 86% 20%, rgba(196, 168, 232, 0.24) 0%, transparent 50%), radial-gradient(circle at 14% 92%, rgba(232, 192, 112, 0.16) 0%, transparent 48%), linear-gradient(132deg, #170d29 0%, #0d0916 58%, #08060d 100%)",
-                  }}
-                >
-                  {/* Conteúdo à esquerda */}
-                  <div className="relative z-10 flex h-full w-[58%] min-w-0 flex-col justify-between gap-1.5">
-                    <div className="flex flex-wrap items-center gap-1.5">
-                      <span className="inline-flex items-center gap-1.5 rounded-full bg-[#e8c070] px-2.5 py-0.5 text-[10px] font-extrabold text-[#0f0d14]">
-                        <span className="h-1.5 w-1.5 rounded-full bg-[#0f0d14]" />
-                        E-book Editorial
-                      </span>
-                      <span className="font-tech text-[9.5px] text-[#c4a8e8]">
-                        29 págs · 2026
-                      </span>
-                    </div>
+          {/* COLUNA DIREITA INTERNA (Desktop apenas: Spotify Mini Player + Perfil Discord em vidro) */}
+          <div className="hidden min-h-0 min-w-0 lg:grid lg:grid-rows-[auto_minmax(0,1fr)] lg:gap-[clamp(8px,0.9vw,12px)]">
+            {/* 1. MINI TOCADOR SPOTIFY DIRETO (Cita - Diabi & Me Gustas Tú Slowed + Reverb) */}
+            <SpotifyMiniPlayer />
 
-                    <div className="space-y-1">
-                      <h2
-                        className="m-0 text-xl font-black leading-[1.02] text-white sm:text-[22px]"
-                        style={{ fontFamily: "Georgia, 'Times New Roman', serif" }}
-                      >
-                        {siteConfig.ebooks[0].title}
-                        <br />
-                        <em className="italic text-[#c4a8e8]">
-                          {siteConfig.ebooks[0].titleHighlight}
-                        </em>
-                      </h2>
-                      <p className="m-0 line-clamp-2 text-[11px] leading-snug text-[#f7f3ee]/80">
-                        Guia editorial em 3 fases de neurociência e psicologia
-                        com Checklist Diário e Guia SOS em PDF.
-                      </p>
-                    </div>
-
-                    <div>
-                      <span className="inline-flex items-center rounded-full bg-white px-3 py-1 text-[10.5px] font-extrabold text-[#0f0d14] transition group-hover:bg-[#e8c070]">
-                        Abrir Estante ↗
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Mockup 3D no ponto exato: apoiado perto da base e saindo suavemente no topo */}
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src="/ebooks/soltar-nao-e-fraqueza/book-3d-mockup.webp"
-                    alt={`${siteConfig.ebooks[0].title} ${siteConfig.ebooks[0].titleHighlight ?? ""}`}
-                    fetchPriority="high"
-                    decoding="async"
-                    className="pointer-events-none absolute right-3 bottom-1 z-20 h-[108%] w-auto object-contain drop-shadow-[0_18px_28px_rgba(0,0,0,0.78)] transition-transform duration-300 group-hover:-translate-y-1.5 group-hover:scale-[1.03]"
-                  />
-                </section>
-              </div>
-            )}
-
-            {/* 2. CARD "SOBRE MIM" (Perfil Pessoal Minimalista + GitHub / Steam / Discord / Spotify) */}
-            <section className="flex min-h-0 flex-col gap-2">
-              <div className="flex shrink-0 items-center justify-between">
-                <h2 className="m-0 text-sm font-bold tracking-tight text-[var(--fg)] sm:text-base">
-                  Sobre mim
-                </h2>
-                <span className="font-tech text-[10px] text-[var(--muted)]">
-                  2012 → 2026
-                </span>
-              </div>
-
-              <div className="hub-card flex min-h-0 flex-1 flex-col justify-between gap-3 p-4">
-                <div className="flex items-center gap-3">
-                  <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-2xl bg-[var(--pill-bg)] shadow-md">
-                    {githubData?.user.avatar_url ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img
-                        src={githubData.user.avatar_url}
-                        alt={siteConfig.ownerName}
-                        className="h-full w-full object-cover"
-                      />
-                    ) : (
-                      <span className="flex h-full w-full items-center justify-center text-xs font-bold">
-                        BS
-                      </span>
-                    )}
-                  </div>
-                  <div className="min-w-0">
-                    <p className="m-0 truncate text-sm font-extrabold text-[var(--fg)]">
-                      {siteConfig.ownerName}
-                    </p>
-                    <p className="font-tech mt-0.5 m-0 truncate text-[10.5px] text-[var(--muted)]">
-                      @{siteConfig.githubUsername} · Arquivo pessoal
-                    </p>
-                  </div>
-                </div>
-
-                <p className="m-0 text-xs leading-relaxed text-[var(--fg-soft)]">
-                  Comecei mexendo em blogs de Club Penguin em 2012 e hoje crio
-                  apps, PWAs, automações e e-books por curiosidade e diversão.
-                  Este espaço guarda minhas ideias tiradas do papel.
-                </p>
-
-                <div className="flex flex-wrap gap-1.5">
-                  {["React 19", "TypeScript", "Node.js", "Docker", "Editorial"].map(
-                    (tag) => (
-                      <span
-                        key={tag}
-                        className="hub-pill font-tech px-2.5 py-0.5 text-[9.5px] text-[var(--fg-soft)]"
-                      >
-                        {tag}
-                      </span>
-                    )
-                  )}
-                </div>
-
-                {/* Links pessoais minimalistas: GitHub, Steam, Discord, Spotify */}
-                <div className="flex items-center justify-between gap-2 pt-1">
-                  <a
-                    href={siteConfig.contact.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hub-pill inline-flex items-center gap-1.5 px-3 py-1.5 text-[11px] font-semibold text-[var(--fg)] no-underline transition hover:bg-[var(--surface-hover)]"
-                  >
-                    <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="currentColor">
-                      <path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.56 9.56 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.85-2.34 4.7-4.57 4.95.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z" />
-                    </svg>
-                    <span>GitHub</span>
-                  </a>
-
-                  <div className="inline-flex items-center gap-3">
-                    <a
-                      href={siteConfig.contact.steam}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      title="Steam"
-                      aria-label="Steam"
-                      className="text-[var(--muted)] transition hover:scale-110 hover:text-[#66c0f4]"
-                    >
-                      <svg viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="currentColor">
-                        <path d="M11.98 2a10 10 0 0 0-9.66 7.45l5.39 2.22a2.84 2.84 0 0 1 1.6-.49l2.4-3.47v-.05a3.79 3.79 0 1 1 3.79 3.79h-.09l-3.41 2.44a2.84 2.84 0 0 1-5.61.56l-3.92-1.62A10 10 0 1 0 11.98 2Zm-3.6 13.79-1.22-.5a2.14 2.14 0 0 0 3.92.19 2.13 2.13 0 0 0-1.15-2.79l-1.26-.52a1.6 1.6 0 0 1 2.1 2.11 1.61 1.61 0 0 1-2.39.51Zm7.12-5.65a2.53 2.53 0 1 0-2.53-2.53 2.53 2.53 0 0 0 2.53 2.53Zm0-4.42a1.89 1.89 0 1 1-1.89 1.89 1.89 1.89 0 0 1 1.89-1.89Z" />
-                      </svg>
-                    </a>
-                    <a
-                      href={siteConfig.contact.discord}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      title="Discord"
-                      aria-label="Discord"
-                      className="text-[var(--muted)] transition hover:scale-110 hover:text-[#5865F2]"
-                    >
-                      <svg viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="currentColor">
-                        <path d="M19.27 5.33C17.94 4.71 16.5 4.26 15 4a.09.09 0 0 0-.07.03c-.18.33-.39.76-.53 1.09a16.09 16.09 0 0 0-4.8 0c-.14-.34-.35-.76-.54-1.09-.01-.02-.04-.03-.07-.03-1.5.26-2.93.71-4.27 1.33-.01 0-.02.01-.03.02-2.72 4.07-3.47 8.03-3.1 11.95 0 .02.01.04.03.05 1.8 1.32 3.53 2.12 5.24 2.65.03.01.06 0 .07-.02.4-.55.76-1.13 1.07-1.74.02-.04 0-.08-.04-.09-.57-.22-1.11-.48-1.64-.78-.04-.02-.04-.08-.01-.11.11-.08.22-.17.33-.25.02-.02.05-.02.07-.01 3.44 1.57 7.15 1.57 10.55 0 .02-.01.05-.01.07.01.11.09.22.17.33.26.04.03.04.09-.01.11-.52.31-1.07.56-1.64.78-.04.01-.05.06-.04.09.32.61.68 1.19 1.07 1.74.03.02.06.03.09.02 1.72-.53 3.45-1.33 5.25-2.65.02-.01.03-.03.03-.05.44-4.53-.73-8.46-3.1-11.95-.01-.01-.02-.02-.04-.02ZM8.52 14.91c-1.03 0-1.89-.95-1.89-2.12s.84-2.12 1.89-2.12c1.06 0 1.9.96 1.89 2.12 0 1.17-.84 2.12-1.89 2.12Zm6.97 0c-1.03 0-1.89-.95-1.89-2.12s.84-2.12 1.89-2.12c1.06 0 1.9.96 1.89 2.12 0 1.17-.83 2.12-1.89 2.12Z" />
-                      </svg>
-                    </a>
-                    <a
-                      href={siteConfig.contact.spotify}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      title="Spotify"
-                      aria-label="Spotify"
-                      className="text-[var(--muted)] transition hover:scale-110 hover:text-[#1DB954]"
-                    >
-                      <svg viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="currentColor">
-                        <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Zm4.58 14.42a.62.62 0 0 1-.86.21c-2.35-1.44-5.31-1.76-8.8-.96a.62.62 0 1 1-.28-1.22c3.81-.87 7.09-.5 9.73 1.11a.62.62 0 0 1 .21.86Zm1.22-2.72a.78.78 0 0 1-1.07.26c-2.69-1.65-6.79-2.13-9.97-1.17a.78.78 0 0 1-.45-1.49c3.63-1.1 8.15-.57 11.23 1.33a.78.78 0 0 1 .26 1.07Zm.11-2.83c-3.23-1.92-8.56-2.1-11.64-1.16a.94.94 0 1 1-.54-1.8c3.54-1.07 9.42-.86 13.13 1.34a.94.94 0 0 1-.95 1.62Z" />
-                      </svg>
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </section>
+            {/* 2. CARD DE APRESENTAÇÃO ESTILO PERFIL DISCORD EM VIDRO */}
+            <DiscordProfileCard
+              avatarUrl={githubData?.user.avatar_url}
+              steamUrl={siteConfig.contact.steam}
+              spotifyUrl={siteConfig.contact.spotify}
+            />
           </div>
         </div>
         )}
       </div>
 
-      {/* 3. RAIL DIREITA (Acesso rápido de ícones no desktop) */}
-      <aside className="hub-rail hidden shrink-0 flex-col items-center justify-between py-4 lg:flex lg:w-[66px]">
+      {/* 3. RAIL DIREITA (Acesso rápido de ícones no desktop — oculta no modo jogo para dar tela máxima ao arcade) */}
+      <aside
+        className={`hub-rail hidden shrink-0 flex-col items-center justify-between py-4 lg:w-[66px] ${
+          activePage === "game" ? "lg:hidden" : "lg:flex"
+        }`}
+      >
         <div
           title={siteConfig.ownerName}
           className="relative h-11 w-11 overflow-hidden rounded-full bg-[var(--pill-bg)] shadow-[0_8px_22px_rgba(0,0,0,0.35)]"

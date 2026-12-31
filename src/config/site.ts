@@ -52,7 +52,7 @@ export interface EbookItem {
 export interface ShowcaseProject {
   id: string;
   name: string;
-  kind: "app" | "technical";
+  kind: "app" | "technical" | "script";
   isPrivate?: boolean;
   badge: string;
   platforms: string[];
@@ -122,9 +122,9 @@ export const siteConfig = {
     email: "",
     linkedin: "",
     github: "https://github.com/brendozs",
-    steam: "https://steamcommunity.com/id/brendozs",
-    discord: "https://discord.com/users/brendozs",
-    spotify: "https://open.spotify.com",
+    steam: "https://steamcommunity.com/profiles/76561198374575623/",
+    discord: "https://discord.com/users/278961913277448192",
+    spotify: "https://open.spotify.com/user/bkwla0ydm26wezcemyrmid3x7",
   },
 
   /**
@@ -384,7 +384,7 @@ export const siteConfig = {
     {
       id: "watermark",
       name: "Watermark",
-      kind: "app",
+      kind: "script",
       isPrivate: true,
       badge: "Desktop · v2",
       platforms: ["Windows", "Python"],
@@ -414,6 +414,40 @@ export const siteConfig = {
       challenge:
         "Manter a transparência alfa do logo preservada durante o redimensionamento, ajuste de opacidade e rotação diagonal repetida sobre imagens de diferentes proporções.",
       nextStep: "Versão v2 finalizada e disponibilizada para download direto no arquivo.",
+    },
+    {
+      id: "conversor-excel",
+      name: "Conversor Excel",
+      kind: "script",
+      isPrivate: true,
+      badge: "Desktop · Excel",
+      platforms: ["Windows", "Python"],
+      stackTags: ["Python", "Tkinter", "OpenPyXL", "Metrologia"],
+      description:
+        "Utilitário desktop em Python (Tkinter + OpenPyXL) para conversão de 13 unidades de pressão, cálculo de sinal (4–20mA / 0–10V / 0–5V) e geração de pontos de calibração exportados direto em .xlsx.",
+      pillText: "Testar preview",
+      chips: ["📊", "🐍", "↓ ZIP"],
+      gradient: "linear-gradient(128deg, #0b1f15 0%, #08150f 56%, #050c08 100%)",
+      accentGlow: "rgba(33, 163, 102, 0.24)",
+      iconSrc: "/projects/conversor-excel/icon-192.webp",
+      previewHtmlSrc: "/previews/conversor-excel.html",
+      downloadUrl: "/downloads/conversor-excel-v2.zip",
+      status: "finalizado",
+      statusLabel: "Finalizado · Download",
+      startedAt: "20/06/2024",
+      language: "Python",
+      why: "Automatizar conversões técnicas de pressão e geração de tabelas de pontos de temperatura/sinal (4–20mA, 0–10V e 0–5V) exportando direto para planilhas Excel (.xlsx).",
+      whyCreated:
+        "Desenvolvi este utilitário em junho de 2024 para agilizar cálculos recorrentes de instrumentação e calibração. Comecei com o Conversor.py puro em Tkinter, testei exportação com pandas/CSV (teste.py) e finalizei na última versão (teste2.py, 20/06/2024) usando OpenPyXL para gerar arquivos Excel (.xlsx) limpos e leves.",
+      builtHighlights: [
+        "Conversão instantânea entre 13 unidades de pressão (Pa, atm, bar, psi, mmHg, kgf/cm², kPa, mmca, mca, mbar, mmH2O, kgf e kgf/mm²) com botão Inverter.",
+        "Cálculo de ângulo de referência / escala secundária e conversão Faixa × Sinal (4–20mA, 0–10V e 0–5V).",
+        "Gerador de pontos de calibração de temperatura com exportação direta para Excel (.xlsx) via OpenPyXL.",
+        "Disponível para download direto (.zip) pronto para rodar em Python.",
+      ],
+      challenge:
+        "Substituir a dependência pesada de pandas por OpenPyXL puro mantendo precisão nas fórmulas de conversão e geração direta da planilha .xlsx.",
+      nextStep: "Última versão (OpenPyXL) finalizada e disponível para download direto.",
     },
     {
       id: "animeverse",

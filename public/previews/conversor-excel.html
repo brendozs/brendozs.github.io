@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conversor Excel — Preview Interativa</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      background: radial-gradient(circle at 18% 12%, #0e3822 0%, #07120c 55%, #040806 100%);
+      color: #f1f5f9;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .win {
+      width: 100%;
+      max-width: 780px;
+      background: #101914;
+      border-radius: 16px;
+      border: 1px solid rgba(33, 163, 102, 0.25);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65);
+      overflow: hidden;
+    }
+    .titlebar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      background: #0a120e;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .titlebar-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .titlebar-left img {
+      width: 18px;
+      height: 18px;
+      border-radius: 4px;
+    }
+    .dl-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #21a366;
+      color: #05130b;
+      text-decoration: none;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+    .dl-btn:hover { filter: brightness(1.1); }
+    .tabs {
+      display: flex;
+      gap: 6px;
+      padding: 12px 16px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .tab {
+      border: 0;
+      background: transparent;
+      color: #94a3b8;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-bottom: 2px solid transparent;
+      cursor: pointer;
+    }
+    .tab.active {
+      color: #34d399;
+      border-bottom-color: #21a366;
+    }
+    .pane { display: none; padding: 16px; }
+    .pane.active { display: block; }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .box {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .box h3 {
+      margin: 0 0 10px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #34d399;
+    }
+    label {
+      display: block;
+      font-size: 11px;
+      color: #cbd5e1;
+      margin: 8px 0 4px;
+    }
+    input, select {
+      width: 100%;
+      background: #0a120e;
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 13px;
+      font-family: ui-monospace, monospace;
+    }
+    .row-btns {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .btn {
+      flex: 1;
+      border: 0;
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      color: #fff;
+      background: #1e293b;
+    }
+    .btn-primary { background: #21a366; color: #04120a; }
+    .btn-blue { background: #0284c7; }
+    .result {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: rgba(33, 163, 102, 0.14);
+      border: 1px solid rgba(33, 163, 102, 0.35);
+      font-family: ui-monospace, monospace;
+      font-size: 14px;
+      font-weight: 700;
+      color: #6ee7b7;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 12px;
+      font-family: ui-monospace, monospace;
+    }
+    th, td {
+      padding: 7px 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      text-align: left;
+    }
+    th { color: #34d399; font-size: 11px; }
+    @media (max-width: 680px) {
+      body { padding: 10px; align-items: flex-start; }
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="win">
+    <div class="titlebar">
+      <div class="titlebar-left">
+        <img src="/projects/conversor-excel/icon-192.webp" alt="Conversor Excel" />
+        <span>Conversor Excel · Pressão, Temperatura &amp; Pontos (.xlsx)</span>
+      </div>
+      <a class="dl-btn" href="/downloads/conversor-excel-v2.zip" download>
+        ↓ Baixar (.zip)
+      </a>
+    </div>
+
+    <div class="tabs">
+      <button type="button" class="tab active" data-tab="pressao">Pressão (13 unidades)</button>
+      <button type="button" class="tab" data-tab="pontos">Gerador de Pontos &amp; Excel</button>
+    </div>
+
+    <div id="tab-pressao" class="pane active">
+      <div class="grid-2">
+        <div class="box">
+          <h3>Conversor de Pressão</h3>
+          <label>Valor:</label>
+          <input id="pVal" type="number" value="10" step="any" />
+          <label>De:</label>
+          <select id="pFrom"></select>
+          <label>Para:</label>
+          <select id="pTo"></select>
+          <div class="row-btns">
+            <button type="button" class="btn btn-blue" id="pInvert">Inverter ⇄</button>
+            <button type="button" class="btn btn-primary" id="pCalc">Converter</button>
+          </div>
+          <div class="result" id="pRes">10 bar = 145.0326 psi</div>
+        </div>
+
+        <div class="box">
+          <h3>Faixa × Sinal (Transmissor)</h3>
+          <label>Temperatura Mín (°C):</label>
+          <input id="tMin" type="number" value="0" />
+          <label>Temperatura Máx (°C):</label>
+          <input id="tMax" type="number" value="100" />
+          <label>Leitura do Sinal (ex: 12 mA):</label>
+          <input id="tSig" type="number" value="12" step="any" />
+          <label>Tipo de Sinal:</label>
+          <select id="tType">
+            <option value="mA">4–20 mA</option>
+            <option value="10V">0–10 Vcc</option>
+            <option value="5V">0–5 Vcc</option>
+          </select>
+          <div class="result" id="tRes">50.00 °C</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-pontos" class="pane">
+      <div class="box">
+        <h3>Gerador de Pontos de Calibração (Exporta .xlsx no app Python)</h3>
+        <div class="grid-2">
+          <div>
+            <label>Temperatura Mínima (°C):</label>
+            <input id="gMin" type="number" value="0" />
+          </div>
+          <div>
+            <label>Temperatura Máxima (°C):</label>
+            <input id="gMax" type="number" value="200" />
+          </div>
+        </div>
+        <div class="row-btns">
+          <button type="button" class="btn btn-primary" onclick="genPoints('4-20mA')">4–20 mA</button>
+          <button type="button" class="btn btn-blue" onclick="genPoints('0-10V')">0–10 Vcc</button>
+          <button type="button" class="btn" onclick="genPoints('0-5V')">0–5 Vcc</button>
+          <button type="button" class="btn" onclick="exportCsv()">Exportar CSV ↓</button>
+        </div>
+        <table>
+          <thead>
+            <tr><th>Ponto</th><th>% Faixa</th><th>Temperatura (°C)</th><th id="sigCol">Sinal (mA)</th></tr>
+          </thead>
+          <tbody id="ptsBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const UNITS = [
+      ['pa', 1], ['atm', 101325], ['bar', 100000], ['psi', 6895],
+      ['mmhg', 133.322], ['kgf/cm²', 98066.5], ['kpa', 1000],
+      ['mmca', 98.0665], ['mca', 9806.65], ['mbar', 100],
+      ['mmh2o', 1 / 0.101972], ['kgf', 9.80665], ['kgf/mm²', 9.80665e6]
+    ];
+    const mapU = Object.fromEntries(UNITS);
+    const pFrom = document.getElementById('pFrom');
+    const pTo = document.getElementById('pTo');
+    UNITS.forEach(([u]) => {
+      pFrom.add(new Option(u, u));
+      pTo.add(new Option(u, u));
+    });
+    pFrom.value = 'bar';
+    pTo.value = 'psi';
+
+    function calcPressure() {
+      const v = parseFloat(document.getElementById('pVal').value) || 0;
+      const pa = v * mapU[pFrom.value];
+      const out = pa / mapU[pTo.value];
+      document.getElementById('pRes').textContent = `${v} ${pFrom.value} = ${out.toFixed(4)} ${pTo.value}`;
+    }
+    document.getElementById('pCalc').onclick = calcPressure;
+    document.getElementById('pInvert').onclick = () => {
+      const tmp = pFrom.value; pFrom.value = pTo.value; pTo.value = tmp; calcPressure();
+    };
+    ['pVal', 'pFrom', 'pTo'].forEach(id => document.getElementById(id).addEventListener('input', calcPressure));
+
+    function calcTemp() {
+      const min = parseFloat(document.getElementById('tMin').value) || 0;
+      const max = parseFloat(document.getElementById('tMax').value) || 100;
+      const s = parseFloat(document.getElementById('tSig').value) || 0;
+      const t = document.getElementById('tType').value;
+      const frac = t === 'mA' ? (s - 4) / 16 : t === '10V' ? s / 10 : s / 5;
+      const res = min + frac * (max - min);
+      document.getElementById('tRes').textContent = `${res.toFixed(2)} °C`;
+    }
+    ['tMin', 'tMax', 'tSig', 'tType'].forEach(id => document.getElementById(id).addEventListener('input', calcTemp));
+
+    let lastRows = [];
+    function genPoints(mode) {
+      const min = parseFloat(document.getElementById('gMin').value) || 0;
+      const max = parseFloat(document.getElementById('gMax').value) || 200;
+      const sigCol = document.getElementById('sigCol');
+      sigCol.textContent = mode === '4-20mA' ? 'Corrente (mA)' : 'Tensão (Vcc)';
+      const pcts = [0, 25, 50, 75, 100];
+      lastRows = pcts.map((p, i) => {
+        const temp = min + (p / 100) * (max - min);
+        const sig = mode === '4-20mA' ? 4 + (p / 100) * 16 : mode === '0-10V' ? (p / 100) * 10 : (p / 100) * 5;
+        return [`P${i + 1}`, `${p}%`, temp.toFixed(2), sig.toFixed(2)];
+      });
+      document.getElementById('ptsBody').innerHTML = lastRows
+        .map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]} °C</td><td>${r[3]}</td></tr>`)
+        .join('');
+    }
+    function exportCsv() {
+      const csv = ['Ponto,Faixa,Temperatura_C,Sinal', ...lastRows.map(r => r.join(','))].join('\n');
+      const a = document.createElement('a');
+      a.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv);
+      a.download = 'pontos-calibracao.csv';
+      a.click();
+    }
+
+    document.querySelectorAll('.tab').forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.pane').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+      };
+    });
+
+    calcPressure();
+    calcTemp();
+    genPoints('4-20mA');
+  </script>
+</body>
+</html>

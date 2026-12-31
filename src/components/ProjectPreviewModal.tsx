@@ -7,7 +7,7 @@ interface ProjectPreviewModalProps {
   project: {
     id: string;
     name: string;
-    kind: "app" | "technical";
+    kind: "app" | "technical" | "script";
     isPrivate: boolean;
     language: string;
     stackTags: string[];

@@ -3,52 +3,52 @@
 :root,
 :root[data-t="dark"] {
   --shell-bg:
-    radial-gradient(52% 44% at 15% 10%, rgba(255, 255, 255, 0.045) 0%, transparent 62%),
-    radial-gradient(45% 38% at 86% 88%, rgba(255, 255, 255, 0.03) 0%, transparent 60%),
+    radial-gradient(52% 44% at 15% 10%, rgba(99, 102, 241, 0.1) 0%, transparent 62%),
+    radial-gradient(45% 38% at 86% 88%, rgba(56, 189, 248, 0.08) 0%, transparent 60%),
     #050507;
   --shell-solid: #050507;
-  --panel-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.055) 0%, rgba(255, 255, 255, 0.018) 52%, rgba(255, 255, 255, 0.04) 100%);
-  --panel-solid: rgba(12, 12, 16, 0.86);
-  --surface-hover: linear-gradient(145deg, rgba(255, 255, 255, 0.095) 0%, rgba(255, 255, 255, 0.035) 52%, rgba(255, 255, 255, 0.07) 100%);
+  --panel-bg: linear-gradient(145deg, rgba(129, 140, 248, 0.14) 0%, rgba(16, 20, 32, 0.62) 48%, rgba(56, 189, 248, 0.11) 100%);
+  --panel-solid: rgba(12, 14, 22, 0.88);
+  --surface-hover: linear-gradient(145deg, rgba(129, 140, 248, 0.22) 0%, rgba(22, 26, 42, 0.72) 50%, rgba(56, 189, 248, 0.18) 100%);
   --fg: #fafafa;
-  --fg-soft: #d4d4dc;
-  --muted: #8a8a96;
+  --fg-soft: #dce2f0;
+  --muted: #939bb0;
   --accent-bg: linear-gradient(135deg, #ffffff 0%, #d4d4dc 100%);
   --accent-fg: #050507;
   --border-subtle: transparent;
   --border-strong: transparent;
-  --pill-bg: rgba(255, 255, 255, 0.055);
-  --clear-rim: linear-gradient(135deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.04) 32%, rgba(255, 255, 255, 0.02) 68%, rgba(255, 255, 255, 0.24) 100%);
-  --inset-shine: inset 0 1px 1px rgba(255, 255, 255, 0.14), inset 0 -1px 1px rgba(0, 0, 0, 0.35);
+  --pill-bg: rgba(99, 102, 241, 0.12);
+  --clear-rim: linear-gradient(135deg, rgba(196, 181, 253, 0.5) 0%, rgba(56, 189, 248, 0.12) 34%, rgba(255, 255, 255, 0.03) 66%, rgba(125, 211, 252, 0.36) 100%);
+  --inset-shine: inset 0 1px 1px rgba(255, 255, 255, 0.2), inset 0 -1px 1px rgba(0, 0, 0, 0.35);
   --glass-shadow: 0 22px 48px -16px rgba(0, 0, 0, 0.72);
   --glass-shadow-active: 0 22px 48px -10px rgba(0, 0, 0, 0.85);
-  --tile-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.02) 55%, rgba(255, 255, 255, 0.045) 100%);
-  --bar-bg: linear-gradient(120deg, rgba(255, 255, 255, 0.075) 0%, rgba(255, 255, 255, 0.024) 55%, rgba(255, 255, 255, 0.05) 100%);
+  --tile-bg: linear-gradient(145deg, rgba(129, 140, 248, 0.16) 0%, rgba(18, 22, 34, 0.68) 54%, rgba(56, 189, 248, 0.12) 100%);
+  --bar-bg: linear-gradient(120deg, rgba(129, 140, 248, 0.16) 0%, rgba(16, 20, 32, 0.66) 55%, rgba(56, 189, 248, 0.12) 100%);
 }
 
 :root[data-t="light"] {
   --shell-bg:
-    radial-gradient(55% 45% at 14% 8%, rgba(255, 255, 255, 1) 0%, transparent 65%),
-    radial-gradient(48% 42% at 88% 88%, rgba(212, 212, 224, 0.45) 0%, transparent 62%),
-    #f3f3f6;
-  --shell-solid: #f3f3f6;
-  --panel-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.82) 0%, rgba(255, 255, 255, 0.48) 54%, rgba(255, 255, 255, 0.72) 100%);
-  --panel-solid: rgba(252, 252, 255, 0.9);
-  --surface-hover: linear-gradient(145deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.68) 54%, rgba(255, 255, 255, 0.86) 100%);
+    radial-gradient(55% 45% at 14% 8%, rgba(224, 231, 255, 0.75) 0%, transparent 65%),
+    radial-gradient(48% 42% at 88% 88%, rgba(186, 230, 253, 0.5) 0%, transparent 62%),
+    #f3f4f8;
+  --shell-solid: #f3f4f8;
+  --panel-bg: linear-gradient(145deg, rgba(238, 242, 255, 0.86) 0%, rgba(255, 255, 255, 0.62) 54%, rgba(224, 242, 254, 0.78) 100%);
+  --panel-solid: rgba(248, 250, 255, 0.92);
+  --surface-hover: linear-gradient(145deg, rgba(224, 231, 255, 0.94) 0%, rgba(255, 255, 255, 0.78) 54%, rgba(186, 230, 253, 0.86) 100%);
   --fg: #09090b;
   --fg-soft: #27272a;
-  --muted: #646470;
+  --muted: #5b6174;
   --accent-bg: linear-gradient(135deg, #111114 0%, #34343c 100%);
   --accent-fg: #ffffff;
   --border-subtle: transparent;
   --border-strong: transparent;
-  --pill-bg: rgba(255, 255, 255, 0.72);
-  --clear-rim: linear-gradient(135deg, rgba(255, 255, 255, 1) 0%, rgba(15, 23, 42, 0.07) 35%, rgba(15, 23, 42, 0.05) 65%, rgba(255, 255, 255, 0.95) 100%);
-  --inset-shine: inset 0 1.5px 1.5px rgba(255, 255, 255, 0.95), inset 0 -1px 1px rgba(15, 23, 42, 0.05);
+  --pill-bg: rgba(224, 231, 255, 0.68);
+  --clear-rim: linear-gradient(135deg, rgba(255, 255, 255, 1) 0%, rgba(99, 102, 241, 0.16) 35%, rgba(14, 165, 233, 0.12) 65%, rgba(255, 255, 255, 0.95) 100%);
+  --inset-shine: inset 0 1.5px 1.5px rgba(255, 255, 255, 0.95), inset 0 -1px 1px rgba(15, 23, 42, 0.06);
   --glass-shadow: 0 18px 42px -14px rgba(15, 23, 42, 0.1);
   --glass-shadow-active: 0 20px 44px -10px rgba(15, 23, 42, 0.16);
-  --tile-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.5) 58%, rgba(255, 255, 255, 0.74) 100%);
-  --bar-bg: linear-gradient(120deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.52) 60%, rgba(255, 255, 255, 0.76) 100%);
+  --tile-bg: linear-gradient(145deg, rgba(238, 242, 255, 0.88) 0%, rgba(255, 255, 255, 0.64) 58%, rgba(224, 242, 254, 0.8) 100%);
+  --bar-bg: linear-gradient(120deg, rgba(238, 242, 255, 0.9) 0%, rgba(255, 255, 255, 0.66) 60%, rgba(224, 242, 254, 0.82) 100%);
 }
 
 :root[data-t="pixel-1"],
@@ -56,9 +56,9 @@
 :root[data-t="pixel-3"],
 :root[data-t="pixel-4"] {
   --shell-solid: #0a1018;
-  --panel-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.16) 0%, rgba(16, 20, 30, 0.16) 45%, rgba(255, 255, 255, 0.08) 100%);
-  --panel-solid: rgba(12, 16, 24, 0.72);
-  --surface-hover: linear-gradient(145deg, rgba(255, 255, 255, 0.24) 0%, rgba(18, 24, 36, 0.24) 48%, rgba(255, 255, 255, 0.14) 100%);
+  --panel-bg: linear-gradient(145deg, rgba(147, 197, 253, 0.22) 0%, rgba(15, 23, 42, 0.42) 48%, rgba(167, 139, 250, 0.2) 100%);
+  --panel-solid: rgba(12, 16, 28, 0.82);
+  --surface-hover: linear-gradient(145deg, rgba(147, 197, 253, 0.32) 0%, rgba(22, 30, 52, 0.54) 50%, rgba(167, 139, 250, 0.28) 100%);
   --fg: #ffffff;
   --fg-soft: #f1f5f9;
   --muted: #d4dce8;
@@ -66,13 +66,13 @@
   --accent-fg: #090d14;
   --border-subtle: transparent;
   --border-strong: transparent;
-  --pill-bg: rgba(14, 18, 28, 0.28);
-  --clear-rim: linear-gradient(135deg, rgba(255, 255, 255, 0.78) 0%, rgba(180, 220, 255, 0.18) 28%, rgba(255, 255, 255, 0.04) 55%, rgba(232, 200, 255, 0.22) 82%, rgba(255, 255, 255, 0.65) 100%);
-  --inset-shine: inset 0 1.5px 1px rgba(255, 255, 255, 0.44), inset 1px 0 1px rgba(255, 255, 255, 0.18), inset 0 -1.5px 2px rgba(0, 0, 0, 0.28);
-  --glass-shadow: 0 22px 50px -14px rgba(0, 0, 0, 0.52);
-  --glass-shadow-active: 0 24px 52px -8px rgba(0, 0, 0, 0.68);
-  --tile-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.18) 0%, rgba(14, 18, 28, 0.18) 52%, rgba(255, 255, 255, 0.1) 100%);
-  --bar-bg: linear-gradient(120deg, rgba(255, 255, 255, 0.2) 0%, rgba(14, 18, 28, 0.18) 56%, rgba(255, 255, 255, 0.1) 100%);
+  --pill-bg: rgba(30, 41, 66, 0.44);
+  --clear-rim: linear-gradient(135deg, rgba(224, 242, 254, 0.78) 0%, rgba(147, 197, 253, 0.28) 28%, rgba(255, 255, 255, 0.06) 55%, rgba(216, 180, 254, 0.34) 82%, rgba(255, 255, 255, 0.65) 100%);
+  --inset-shine: inset 0 1.5px 1px rgba(255, 255, 255, 0.44), inset 1px 0 1px rgba(186, 230, 253, 0.22), inset 0 -1.5px 2px rgba(0, 0, 0, 0.3);
+  --glass-shadow: 0 22px 50px -14px rgba(0, 0, 0, 0.54);
+  --glass-shadow-active: 0 24px 52px -8px rgba(0, 0, 0, 0.7);
+  --tile-bg: linear-gradient(145deg, rgba(147, 197, 253, 0.24) 0%, rgba(15, 23, 42, 0.46) 52%, rgba(167, 139, 250, 0.22) 100%);
+  --bar-bg: linear-gradient(120deg, rgba(147, 197, 253, 0.24) 0%, rgba(15, 23, 42, 0.44) 56%, rgba(167, 139, 250, 0.2) 100%);
 }
 
 :root[data-t="pixel-1"] {
@@ -140,6 +140,37 @@
 
 .font-tech {
   font-family: var(--font-mono-ui), ui-monospace, Menlo, monospace;
+}
+
+@keyframes vinyl-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.vinyl-spin {
+  animation: vinyl-spin 7s linear infinite;
+}
+
+/* Scrollbar invisível no celular */
+@media (max-width: 1023px) {
+  html,
+  body,
+  .hub-shell {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar,
+  .hub-shell::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+  }
 }
 
 /* Container principal */
@@ -221,6 +252,25 @@
   box-shadow: var(--inset-shine), var(--glass-shadow);
   min-width: 0;
   min-height: 0;
+}
+
+/* Card Discord mobile no topo: vidro líquido sem bordas laterais/superior, apenas borda inferior */
+.mobile-discord-top {
+  background: var(--panel-bg);
+  backdrop-filter: blur(12px) saturate(200%) brightness(1.05);
+  -webkit-backdrop-filter: blur(12px) saturate(200%) brightness(1.05);
+  border-radius: 0 0 28px 28px;
+  border-top: 0;
+  border-left: 0;
+  border-right: 0;
+  border-bottom: 1.4px solid rgba(255, 255, 255, 0.28);
+  box-shadow: inset 0 -1px 1px rgba(255, 255, 255, 0.14), var(--glass-shadow);
+}
+
+:root[data-t^="pixel-"] .mobile-discord-top {
+  -webkit-backdrop-filter: blur(10px) saturate(210%) brightness(1.06);
+  backdrop-filter: var(--liquid-backdrop);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.35);
 }
 
 /* Refração líquida real (SVG displacement map) nos cenários ilustrados */
@@ -356,25 +406,72 @@
   }
 }
 
-/* Cards da faixa Projetos & Sistemas */
-.game-tile {
-  background: var(--tile-bg);
-  backdrop-filter: blur(26px) saturate(190%) brightness(1.05);
-  -webkit-backdrop-filter: blur(26px) saturate(190%) brightness(1.05);
-  border: 0;
-  box-shadow: var(--inset-shine), var(--glass-shadow);
-  transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+/* Cards da faixa Projetos & Sistemas (design HubSpot com recorte côncavo no canto superior direito) */
+.scoop-card {
+  position: relative;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.game-tile:hover {
+.scoop-card:hover {
   transform: translateY(-2px);
-  background: var(--surface-hover);
 }
 
-.game-tile[data-active="true"] {
-  background: var(--surface-hover);
+.scoop-card[data-active="true"] {
   transform: translateY(-2px) scale(1.015);
+}
+
+.scoop-surface {
+  position: absolute;
+  inset: 0;
+  border-radius: 18px;
+  background: var(--tile-bg);
+  backdrop-filter: blur(22px) saturate(190%) brightness(1.05);
+  -webkit-backdrop-filter: blur(22px) saturate(190%) brightness(1.05);
+  box-shadow: var(--inset-shine), var(--glass-shadow);
+  -webkit-mask-image: radial-gradient(
+    circle 22px at calc(100% - 14px) 14px,
+    transparent 21.4px,
+    #000 22.2px
+  );
+  mask-image: radial-gradient(
+    circle 22px at calc(100% - 14px) 14px,
+    transparent 21.4px,
+    #000 22.2px
+  );
+  transition: background 0.22s ease, box-shadow 0.22s ease;
+  pointer-events: none;
+}
+
+.scoop-card:hover .scoop-surface,
+.scoop-card[data-active="true"] .scoop-surface {
+  background: var(--surface-hover);
   box-shadow: var(--inset-shine), var(--glass-shadow-active);
+}
+
+.scoop-orb {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 9999px;
+  background: var(--tile-bg);
+  backdrop-filter: blur(20px) saturate(185%);
+  -webkit-backdrop-filter: blur(20px) saturate(185%);
+  box-shadow: var(--inset-shine), 0 8px 20px rgba(0, 0, 0, 0.35);
+  display: grid;
+  place-items: center;
+  color: var(--fg);
+  font-size: 11px;
+  font-weight: 700;
+  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.scoop-card:hover .scoop-orb,
+.scoop-card[data-active="true"] .scoop-orb {
+  background: var(--accent-bg);
+  color: var(--accent-fg);
+  transform: scale(1.06);
 }
 
 .hub-modal-backdrop {

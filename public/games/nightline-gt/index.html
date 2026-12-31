@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="author" content="brendo.zs" />
+    <meta
+      name="description"
+      content="NIGHTLINE GT — Corrida arcade Synthwave JDM 60 FPS em HTML5 Canvas com Modo História, 9 carros originais, Fuga Policial, 2 Jogadores e controles Mobile."
+    />
+    <meta name="theme-color" content="#0c0618" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="NIGHTLINE GT — by brendo.zs" />
+    <meta
+      property="og:description"
+      content="Corrida arcade Synthwave JDM 60 FPS com Modo História, 9 carros exclusivos, Fuga Policial e tela dividida 2P."
+    />
+    <meta property="og:image" content="portfolio/og_preview_1200x630.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <title>NIGHTLINE GT — by brendo.zs</title>
+    <link rel="manifest" href="manifest.json" />
+    <link rel="icon" href="icon.png" />
+    <link rel="apple-touch-icon" href="portfolio/app_icon_512.png" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Press+Start+2P&family=Rajdhani:wght@600;700&display=swap"
+    />
+    <link rel="stylesheet" href="css/style.css?v=3" />
+  </head>
+
+  <body translate="no">
+    <!-- Sprite de ícones SVG nítidos -->
+    <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+      <symbol id="ic-flag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square">
+        <path d="M5 3v18M5 4h13l-3 5 3 5H5"/>
+      </symbol>
+      <symbol id="ic-bolt" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M13 2L4 14h6l-1 8 11-12h-6l-1-8z"/>
+      </symbol>
+      <symbol id="ic-garage" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 14l2-5h14l2 5v5h-2v-2H5v2H3v-5z"/>
+        <circle cx="7.5" cy="14.5" r="1.5" fill="currentColor"/>
+        <circle cx="16.5" cy="14.5" r="1.5" fill="currentColor"/>
+        <path d="M6 9l1.5-3h9L18 9"/>
+      </symbol>
+      <symbol id="ic-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="3.2"/>
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+      </symbol>
+      <symbol id="ic-trophy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/>
+        <path d="M7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/>
+      </symbol>
+      <symbol id="ic-coin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <circle cx="12" cy="12" r="9"/>
+        <path d="M12 7v10M9.5 9.5h4a1.5 1.5 0 0 1 0 3h-3a1.5 1.5 0 0 0 0 3h4"/>
+      </symbol>
+      <symbol id="ic-pause" viewBox="0 0 24 24" fill="currentColor">
+        <rect x="6" y="4" width="4" height="16" rx="1"/>
+        <rect x="14" y="4" width="4" height="16" rx="1"/>
+      </symbol>
+      <symbol id="ic-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+        <path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a9.5 9.5 0 0 1 0 14"/>
+      </symbol>
+      <symbol id="ic-sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+        <path d="M22 9l-6 6M16 9l6 6"/>
+      </symbol>
+      <symbol id="ic-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M19 12H5M12 19l-7-7 7-7"/>
+      </symbol>
+    </svg>
+
+    <main class="arcade-shell">
+      <header class="top-bar">
+        <div class="brand-mini">NIGHTLINE <span>GT</span></div>
+        <div class="top-actions">
+          <div class="credits-badge">
+            <svg class="ic ic-sm"><use href="#ic-coin"/></svg>
+            <span id="creditsBadge">250</span>
+          </div>
+          <button id="btnPause" class="mini-btn icon-btn hidden" type="button" title="Pausar (P)">
+            <svg class="ic"><use href="#ic-pause"/></svg>
+            <span class="btn-label-desk">PAUSAR</span>
+          </button>
+          <button id="btnMute" class="mini-btn icon-btn" type="button" title="Som (M)">
+            <svg id="muteIcon" class="ic"><use href="#ic-sound-on"/></svg>
+            <span id="muteLabel" class="btn-label-desk">SOM</span>
+          </button>
+        </div>
+      </header>
+
+      <section class="stage-wrap">
+        <canvas id="gameCanvas" width="960" height="540"></canvas>
+
+        <!-- 1. TELA INICIAL PREMIUM -->
+        <div id="screenTitle" class="overlay title-screen">
+          <div class="title-top">
+            <div class="title-emblem">
+              <div class="title-kicker">
+                <span class="kicker-line"></span>
+                <span>BY BRENDO.ZS</span>
+                <span class="kicker-line"></span>
+              </div>
+              <h1 class="logo-title">
+                <span class="logo-main">NIGHTLINE</span>
+                <span class="logo-gt">GT</span>
+              </h1>
+              <div class="title-tagline">MIDNIGHT SYNTHWAVE STREET RACING</div>
+            </div>
+            <div class="music-pill" id="musicIndicator">
+              <span class="eq-bars"><i></i><i></i><i></i></span>
+              <span>SYNTHWAVE RADIO</span>
+            </div>
+          </div>
+
+          <div class="title-bottom">
+            <nav class="title-nav">
+              <button id="navStory" class="arc-link arc-story" type="button">
+                <span class="arc-left">
+                  <span class="nav-ic-wrap"><svg class="ic ic-nav"><use href="#ic-flag"/></svg></span>
+                  <span class="arc-text">
+                    <span class="arc-label">MODO HISTÓRIA</span>
+                    <span class="arc-desc">Campanha • 6 Capítulos</span>
+                  </span>
+                </span>
+                <small id="navStorySub" class="arc-pill">0/6</small>
+              </button>
+              <button id="navArcade" class="arc-link arc-arcade" type="button">
+                <span class="arc-left">
+                  <span class="nav-ic-wrap"><svg class="ic ic-nav"><use href="#ic-bolt"/></svg></span>
+                  <span class="arc-text">
+                    <span class="arc-label">JOGO RÁPIDO</span>
+                    <span class="arc-desc">Arcade • Polícia • 2P</span>
+                  </span>
+                </span>
+                <small class="arc-pill">PLAY</small>
+              </button>
+              <button id="navShop" class="arc-link arc-shop" type="button">
+                <span class="arc-left">
+                  <span class="nav-ic-wrap"><svg class="ic ic-nav"><use href="#ic-garage"/></svg></span>
+                  <span class="arc-label">GARAGEM</span>
+                </span>
+                <small id="navShopSub" class="arc-pill">1/9</small>
+              </button>
+              <button id="navSettings" class="arc-link" type="button">
+                <span class="arc-left">
+                  <span class="nav-ic-wrap"><svg class="ic ic-nav"><use href="#ic-gear"/></svg></span>
+                  <span class="arc-label">CONFIG</span>
+                </span>
+                <small class="arc-pill">OPÇÕES</small>
+              </button>
+              <button id="navRecords" class="arc-link" type="button">
+                <span class="arc-left">
+                  <span class="nav-ic-wrap"><svg class="ic ic-nav"><use href="#ic-trophy"/></svg></span>
+                  <span class="arc-label">RANKING</span>
+                </span>
+                <small class="arc-pill">TOP</small>
+              </button>
+            </nav>
+
+            <button id="titleCarQuickShop" class="title-car-dock" type="button" title="Abrir Garagem">
+              <div class="dock-glow"></div>
+              <div id="titleCarPreview" class="title-car-preview"></div>
+              <div class="title-car-meta">
+                <span class="dock-kicker">CARRO ATIVO</span>
+                <div id="titleCarName" class="title-car-name">POPULAR 1.0</div>
+                <div id="titleCarTag" class="dock-spec">175 KM/H • CLASSE D</div>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- 2. TELA MODO HISTÓRIA -->
+        <div id="screenStory" class="overlay hidden">
+          <div class="screen-panel">
+            <div class="screen-header">
+              <h2><svg class="ic ic-title"><use href="#ic-flag"/></svg> MODO HISTÓRIA</h2>
+              <button class="secondary-btn compact-btn icon-btn" data-back="title" type="button">
+                <svg class="ic ic-sm"><use href="#ic-back"/></svg> VOLTAR
+              </button>
+            </div>
+
+            <div id="chapterGrid" class="chapter-grid"></div>
+
+            <div class="story-card">
+              <div class="story-card-top">
+                <span id="storyTitle" class="story-title"></span>
+                <span id="storyReward" class="story-reward"></span>
+              </div>
+              <p id="storyDialogue" class="story-dialogue"></p>
+              <div id="storyGoal" class="story-goal"></div>
+            </div>
+
+            <div class="screen-footer">
+              <div class="equipped-chip">
+                <svg class="ic ic-sm"><use href="#ic-garage"/></svg>
+                <b id="storyCarName">POPULAR 1.0</b>
+                <button class="mini-btn" data-goto="shop" type="button">TROCAR</button>
+              </div>
+              <button id="btnStartStory" class="primary-btn" type="button">INICIAR CAPÍTULO</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. TELA JOGO RÁPIDO (ARCADE) -->
+        <div id="screenArcade" class="overlay hidden">
+          <div class="screen-panel">
+            <div class="screen-header">
+              <h2><svg class="ic ic-title"><use href="#ic-bolt"/></svg> JOGO RÁPIDO</h2>
+              <button class="secondary-btn compact-btn icon-btn" data-back="title" type="button">
+                <svg class="ic ic-sm"><use href="#ic-back"/></svg> VOLTAR
+              </button>
+            </div>
+
+            <div>
+              <div class="section-label">1. MODO</div>
+              <div id="modeGrid" class="card-grid mode-grid"></div>
+            </div>
+
+            <div id="modeDesc" class="mode-desc"></div>
+
+            <div>
+              <div class="section-label">2. PISTA / BIOMA</div>
+              <div id="biomeGrid" class="card-grid biome-grid"></div>
+            </div>
+
+            <div class="screen-footer">
+              <div class="equipped-chip">
+                <svg class="ic ic-sm"><use href="#ic-garage"/></svg>
+                <b id="arcadeCarName">POPULAR 1.0</b>
+                <button class="mini-btn" data-goto="shop" type="button">GARAGEM</button>
+                <span id="p2Wrap" class="hidden">
+                  &nbsp;P2:
+                  <select id="p2CarSelect" class="retro-select"></select>
+                </span>
+              </div>
+              <button id="btnStartArcade" class="primary-btn" type="button">CORRER AGORA</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. TELA GARAGEM & LOJA -->
+        <div id="screenShop" class="overlay hidden">
+          <div class="screen-panel shop-panel">
+            <div class="screen-header">
+              <h2><svg class="ic ic-title"><use href="#ic-garage"/></svg> GARAGEM &amp; LOJA</h2>
+              <div class="top-actions">
+                <div class="credits-badge">
+                  <svg class="ic ic-sm"><use href="#ic-coin"/></svg>
+                  <span id="shopCredits">250</span>
+                </div>
+                <button class="secondary-btn compact-btn icon-btn" data-back="title" type="button">
+                  <svg class="ic ic-sm"><use href="#ic-back"/></svg> VOLTAR
+                </button>
+              </div>
+            </div>
+
+            <div id="shopGrid" class="shop-grid"></div>
+          </div>
+        </div>
+
+        <!-- 5. TELA CONFIGURAÇÕES -->
+        <div id="screenSettings" class="overlay hidden">
+          <div class="screen-panel settings-panel">
+            <div class="screen-header">
+              <h2><svg class="ic ic-title"><use href="#ic-gear"/></svg> CONFIGURAÇÕES</h2>
+              <button class="secondary-btn compact-btn icon-btn" data-back="title" type="button">
+                <svg class="ic ic-sm"><use href="#ic-back"/></svg> VOLTAR
+              </button>
+            </div>
+
+            <div class="settings-block">
+              <div class="section-label">DIFICULDADE (ARCADE)</div>
+              <div id="diffGrid" class="diff-wrap"></div>
+            </div>
+
+            <div class="settings-block">
+              <div class="section-label">ÁUDIO SYNTHWAVE &amp; EFEITOS</div>
+              <div class="diff-wrap">
+                <button id="btnSettingsAudio" class="pill-btn active" type="button">SOM: LIGADO</button>
+              </div>
+            </div>
+
+            <div class="settings-block">
+              <div class="section-label">CONTROLES TOUCH (CELULAR)</div>
+              <div id="touchModeGrid" class="diff-wrap"></div>
+            </div>
+
+            <div class="settings-block">
+              <div class="section-label">CONTROLES TECLADO</div>
+              <p class="settings-text">
+                <b>1P:</b> SETAS ou WASD • SHIFT (Nitro) • ESPAÇO (Drift) • P (Pausa)<br />
+                <b>2P:</b> P1 WASD + Shift + Espaço • P2 SETAS + Enter + Ctrl
+              </p>
+            </div>
+
+            <div class="settings-block danger-block">
+              <div class="section-label" style="color:#ff3b5c">DADOS SALVOS</div>
+              <div class="diff-wrap">
+                <button id="btnResetRecords" class="mini-btn" type="button">LIMPAR RECORDES</button>
+                <button id="btnResetProfile" class="mini-btn danger-btn" type="button">RESETAR PROGRESSO</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. TELA HALL DA FAMA -->
+        <div id="screenRecords" class="overlay hidden">
+          <div class="modal-card">
+            <h2><svg class="ic ic-title"><use href="#ic-trophy"/></svg> HALL DA FAMA</h2>
+            <p id="recordsSubtitle" class="modal-sub"></p>
+            <div id="recordsBody" class="records-list"></div>
+            <div class="modal-actions">
+              <button class="primary-btn" data-back="title" type="button">VOLTAR</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- PAUSA -->
+        <div id="pauseOverlay" class="overlay hidden">
+          <div class="modal-card">
+            <h2><svg class="ic ic-title"><use href="#ic-pause"/></svg> PAUSADO</h2>
+            <p class="modal-sub">Pressione P ou ESC para continuar.</p>
+            <div class="modal-actions">
+              <button id="btnResume" class="primary-btn" type="button">CONTINUAR</button>
+              <button id="btnRestartPause" class="secondary-btn" type="button">REINICIAR</button>
+              <button id="btnMenuPause" class="secondary-btn" type="button">INÍCIO</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- RESULTADO -->
+        <div id="resultOverlay" class="overlay hidden">
+          <div class="modal-card">
+            <h2 id="resultTitle">CORRIDA CONCLUÍDA!</h2>
+            <p id="resultSubtitle" class="modal-sub"></p>
+            <div id="resultStats" class="res-stats"></div>
+            <div class="modal-actions">
+              <button id="btnNextChapter" class="primary-btn hidden" type="button">PRÓXIMO CAPÍTULO</button>
+              <button id="btnPlayAgain" class="primary-btn" type="button">JOGAR NOVAMENTE</button>
+              <button id="btnOpenShopResult" class="secondary-btn icon-btn" type="button">
+                <svg class="ic ic-sm"><use href="#ic-garage"/></svg> GARAGEM
+              </button>
+              <button id="btnBackMenu" class="secondary-btn" type="button">INÍCIO</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTROLES TOUCH DEDICADOS (SEMPRE FORA DA TELA DO JOGO) -->
+      <div id="touchControls" class="touch-controls hidden">
+        <div class="touch-left">
+          <button class="touch-btn steer-btn" data-key="ArrowLeft" type="button" aria-label="Esquerda">◀</button>
+          <button class="touch-btn steer-btn" data-key="ArrowRight" type="button" aria-label="Direita">▶</button>
+        </div>
+        <div class="touch-right">
+          <div class="touch-row">
+            <button class="touch-btn drift-btn" data-key="Space" type="button">DRIFT</button>
+            <button class="touch-btn nitro-btn" data-key="ShiftLeft" type="button">NITRO</button>
+          </div>
+          <div class="touch-row">
+            <button class="touch-btn brake-btn" data-key="ArrowDown" type="button">FREIO</button>
+            <button class="touch-btn gas-btn" data-key="ArrowUp" type="button">ACEL</button>
+          </div>
+        </div>
+      </div>
+
+      <footer id="controlsBar" class="controls-bar"></footer>
+    </main>
+
+    <script src="js/config.js?v=3"></script>
+    <script src="js/storage.js?v=3"></script>
+    <script src="js/audio.js?v=3"></script>
+    <script src="js/track.js?v=3"></script>
+    <script src="js/renderer.js?v=3"></script>
+    <script src="js/engine.js?v=3"></script>
+    <script src="js/main.js?v=3"></script>
+  </body>
+</html>
